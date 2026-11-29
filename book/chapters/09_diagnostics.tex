@@ -13,13 +13,13 @@ An SRD ordering is only as trustworthy as its stability under the choices and pe
 \paragraph{Measurement noise.} \code{noise\_robustness} perturbs the data with Gaussian noise proportional to the spread of every column and reports, for every solution, the distribution of its SRD, its rank stability, and the probability that the best solution stays best.
 \pysnippet{examples/08_diagnostics/plot_01_influence_sensitivity.py}{sensitivity}
 
-\exfig{08_diagnostics/plot_01_influence_sensitivity_1}[Influence and noise robustness]{Five simulated methods of similar quality (20 objects). Left: change of the normalized SRD values when each object is left out (twelve most influential objects). Right: SRD values under 10\% measurement noise.}{diag:influence}
+\exfig{08_diagnostics/plot_01_influence_sensitivity_1}[Influence and noise robustness]{Five simulated methods of similar quality (20 objects). Left: change of the scaled SRD values when each object is left out (twelve most influential objects). Right: SRD values under 10\% measurement noise.}{diag:influence}
 
 \paragraph{Power.} A ``random'' verdict may simply mean too few objects. \Cref{sec:valid:power} gives the power of CRRN as a function of the number of objects and of the correlation with the reference; \code{diagnostics.required\_n} tells how many objects a planned comparison needs.
 
 \section{Simplification: fewer criteria}\label{sec:diag:reduce}
 
-A decision problem with many criteria is easier to communicate when the criteria that do not change the fused reference are removed. \code{reduce\_criteria} eliminates criteria greedily: at every step it drops the criterion whose removal changes the reference ranking least, measured by the normalized SRD between the references with and without it, and it stops when the change would exceed a tolerance. In the spirit of P-PFA (\cref{sec:dec:promethee}) and of the SRD-based selection of objectives before NMF (\cref{sec:dec:nmf}), the result is a smaller set of criteria with essentially the same consensus.
+A decision problem with many criteria is easier to communicate when the criteria that do not change the fused reference are removed. \code{reduce\_criteria} eliminates criteria greedily: at every step it drops the criterion whose removal changes the reference ranking least, measured by the scaled SRD between the references with and without it, and it stops when the change would exceed a tolerance. In the spirit of P-PFA (\cref{sec:dec:promethee}) and of the SRD-based selection of objectives before NMF (\cref{sec:dec:nmf}), the result is a smaller set of criteria with essentially the same consensus.
 \pysnippet{examples/08_diagnostics/plot_02_reduction_and_report.py}{reduce}
 
 \section{The one-call report}\label{sec:diag:report}
@@ -41,7 +41,7 @@ The following list collects the decisions and checks discussed in the book; it c
 \item \textbf{Design.} Do factors such as validation variant, preprocessing or metric matter? Use SRD-ANOVA (\cref{sec:valid:anova}).
 \item \textbf{Consensus.} When several MCDM methods are involved, report a tested consensus rather than one method's ranking (\cref{sec:dec:fair}).
 \item \textbf{Stability.} Do a few objects or measurement noise drive the result (\cref{sec:diag:sensitivity})?
-\item \textbf{Visualization.} SRD plot with XX1, Med and XX19; heatmap or map when the solutions form groups; parallel coordinates for many variables (\cref{ch:viz}).
+\item \textbf{Visualization.} SRD plot with the 5\% and 95\% points (drawn as the pairs of attainable values that bracket them) and the median; heatmap or map when the solutions form groups; parallel coordinates for many variables (\cref{ch:viz}).
 \item \textbf{Reproducibility.} Report the software version, the reference rule, the tie convention, the null distribution and the random seeds.
 \end{enumerate}
 

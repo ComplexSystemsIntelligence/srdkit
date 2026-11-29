@@ -32,17 +32,19 @@ def plot_cv(cv, ax=None, test: str | None = "wilcoxon", whiskers: str = "range",
             ax.plot([i], [cv.full[c] * k], marker="D", color=VERM, ms=4)
     ax.set_xticks(pos)
     ax.set_xticklabels(s.index, rotation=90, fontsize=8)
-    ax.set_ylabel("SRD (%)" if percent else "normalized SRD")
+    ax.set_ylabel("SRD (%)" if percent else "scaled SRD")
     ax.set_xlim(-0.6, f.shape[1] - 0.4)
     if test is not None and f.shape[1] > 1:
         try:
             t = cv.test(test=test, pairs="consecutive", alpha=alpha)
             top = f.to_numpy().max()
+            # with many solutions the marks alternate between two heights so that they never touch
+            stagger = len(t) > 7
             for i, row in enumerate(t.itertuples()):
-                y = top * 1.04
+                y = top * (1.04 + (0.06 if (stagger and i % 2) else 0.0))
                 ax.plot([i + 0.1, i + 0.9], [y, y], color=GRAY, lw=0.8)
                 ax.text(i + 0.5, y, row.mark, ha="center", va="bottom", fontsize=7, color=INK)
-            ax.set_ylim(top=top * 1.12)
+            ax.set_ylim(top=top * (1.19 if stagger else 1.12))
         except ValueError:
             pass
     despine(ax)
@@ -104,7 +106,7 @@ def plot_anova_means(data: pd.DataFrame, factor: str, by: str | None = None, res
                     label=None if g is None else str(g))
     ax.set_xticks(x)
     ax.set_xticklabels(levels, rotation=90, fontsize=8)
-    ax.set_ylabel("SRD (%)" if percent else "normalized SRD")
+    ax.set_ylabel("SRD (%)" if percent else "scaled SRD")
     if by is not None:
         ax.legend(title=by, fontsize=7, title_fontsize=7, frameon=False)
     despine(ax)
@@ -112,7 +114,7 @@ def plot_anova_means(data: pd.DataFrame, factor: str, by: str | None = None, res
 
 
 def plot_influence(influence: dict, ax=None, top: int = 25, cmap=BRAND_HEAT):
-    """Heatmap of the leave-one-object-out changes of the normalized SRD (largest absolute effects first)."""
+    """Heatmap of the leave-one-object-out changes of the scaled SRD (largest absolute effects first)."""
     D = influence["delta"]
     score = D.abs().max(axis=1).sort_values(ascending=False)
     D = D.loc[score.index[:top]]

@@ -169,7 +169,7 @@ def segment_rankings(seq, n_segments: int | None = None, max_segments: int = 8, 
 
 
 def change_score(seq, window: int = 5, ascending: bool = True) -> pd.Series:
-    """Normalized SRD between the mean-rank consensus of ``window`` rankings before and after every time point."""
+    """Scaled SRD between the mean-rank consensus of ``window`` rankings before and after every time point."""
     R = _rank_rows(seq, ascending)
     T, n = R.shape
     out = np.full(T, np.nan)
@@ -186,7 +186,7 @@ def local_srd_profile(X, reference="mean", window: int | None = None, step: int 
 
     The objects are sorted by the reference; for every window of ``window``
     consecutive objects the columns and the reference are re-ranked inside the
-    window and the normalized SRD is computed. Returns a DataFrame indexed by the
+    window and the scaled SRD is computed. Returns a DataFrame indexed by the
     mean reference value of the windows.
     """
     df = as_frame(X)

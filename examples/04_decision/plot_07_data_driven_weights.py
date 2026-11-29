@@ -56,7 +56,7 @@ print(sw)
 print(sw.history.round(3))
 # [/snippet:selfweight]
 
-fig, axs = plt.subplots(1, 3, figsize=(13, 3.6), gridspec_kw={"width_ratios": [1.1, 1.1, 1]})
+fig, axs = plt.subplots(1, 3, figsize=(13, 4.6), gridspec_kw={"width_ratios": [1.1, 1.1, 1]})
 viz.plot_srd(res, res.validate(), ax=axs[0], title="row maximum")
 viz.plot_srd(sw.result, sw.result.validate(), ax=axs[1], title="self-weighted reference")
 viz.plot_weights(sw.weights, ax=axs[2], groups=sk.weights.group_srd_values(sw.result.percent, k=3))

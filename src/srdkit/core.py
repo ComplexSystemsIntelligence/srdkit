@@ -9,10 +9,14 @@ Let :math:`\mathbf{X}\in\mathbb{R}^{n\times m}` hold :math:`m` solutions
 
 the city-block (:math:`L_1`) distance of the rank vectors (Héberger, 2010).
 Without ties it is Spearman's footrule; the maximum, attained by the reversed
-ranking, is :math:`\lfloor n^2/2\rfloor`, so that the normalized value
+ranking, is :math:`\lfloor n^2/2\rfloor` (:math:`n^2/2` for even and
+:math:`(n^2-1)/2` for odd :math:`n`), so that the scaled value
 :math:`\mathrm{SRD}_j/\lfloor n^2/2\rfloor` lies in :math:`[0,1]` and is usually
-reported in percent. The smaller the SRD, the closer the solution to the
-reference.
+reported in percent (SRD%). In the literature it is often called the
+*normalized* SRD; the attribute names of srdkit keep that word. Without ties
+SRD is always even, so the scaled values form a lattice with step
+:math:`2/\lfloor n^2/2\rfloor`, which differs for even and odd :math:`n`.
+The smaller the SRD, the closer the solution to the reference.
 
 :func:`srd` computes the values together with everything that later steps need
 (ranks, signed rank differences, the reference); :func:`pairwise_srd` takes every
@@ -75,12 +79,17 @@ class SRDResult:
     # ------------------------------------------------------------------ views
     @property
     def normalized(self) -> pd.Series:
-        """SRD divided by :attr:`srd_max` (between 0 and 1)."""
+        """SRD divided by :attr:`srd_max` (between 0 and 1), the *scaled* SRD."""
         return self.srd / self.srd_max if self.srd_max > 0 else self.srd * 0.0
 
     @property
+    def scaled(self) -> pd.Series:
+        """Alias of :attr:`normalized`: SRD scaled by its maximum (between 0 and 1)."""
+        return self.normalized
+
+    @property
     def percent(self) -> pd.Series:
-        """Normalized SRD in percent."""
+        """Scaled SRD in percent (SRD%)."""
         return 100.0 * self.normalized
 
     @property
@@ -103,7 +112,7 @@ class SRDResult:
         return list(self.srd.index)
 
     def to_frame(self, sort: bool = True) -> pd.DataFrame:
-        """Table of SRD, normalized SRD and SRD% (sorted by SRD when ``sort``)."""
+        """Table of SRD, scaled SRD and SRD% (sorted by SRD when ``sort``)."""
         df = pd.DataFrame({"SRD": self.srd, "SRD_norm": self.normalized, "SRD%": self.percent})
         df.index.name = "solution"
         return df.sort_values("SRD", kind="stable") if sort else df

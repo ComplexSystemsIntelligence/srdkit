@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use srdkit, please cite it as below, together with the original publications of the methods you use."
 type: software
 title: "srdkit: sum of ranking differences in Python"
-version: "1.0"
+version: "1.1"
 date-released: 2026-11-29
-doi: 10.5281/zenodo.24650551
+doi: 10.5281/zenodo.24650550
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24650551

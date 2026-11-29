@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
 
-from ._style import BRAND, GRAY, INK, REFERENCE_COLOR, VERM, ax_or_new, cat_colors, despine
+from ._style import BRAND, GRAY, INK, REFERENCE_COLOR, VERM, ax_or_new, cat_colors, despine, place_labels
 
 
 def plot_local_profile(profile: pd.DataFrame, ax=None, xxlines=None):
@@ -74,11 +74,13 @@ def plot_gaia(gaia, ax=None, labels_alternatives: bool = False, phi=None, top: i
     if top is not None:
         L = L.loc[(L ** 2).sum(axis=1).sort_values(ascending=False).index[:top]]
     sc_len = np.abs(S).max() / max(np.abs(L.to_numpy()).max(), 1e-12) * 0.9
+    tips, names = [], []
     for name, (x, y) in L.iterrows():
         if x == 0 and y == 0:
             continue
         ax.annotate("", xy=(x * sc_len, y * sc_len), xytext=(0, 0), arrowprops={"arrowstyle": "->", "color": BRAND, "lw": 1.0})
-        ax.text(x * sc_len * 1.06, y * sc_len * 1.06, str(name), fontsize=7, color=BRAND)
+        tips.append((x * sc_len, y * sc_len))
+        names.append(name)
     st = np.asarray(gaia.decision_stick[:2]) * sc_len
     ax.annotate("", xy=(st[0], st[1]), xytext=(0, 0), arrowprops={"arrowstyle": "-|>", "color": VERM, "lw": 2.0})
     ex = gaia.explained
@@ -87,6 +89,12 @@ def plot_gaia(gaia, ax=None, labels_alternatives: bool = False, phi=None, top: i
     ax.set_aspect("equal", adjustable="datalim")
     ax.set_title("sparse GAIA plane" if gaia.sparse else "GAIA plane", fontsize=9, loc="left")
     despine(ax)
+    # criteria with (nearly) the same axis share one label; the others never overlap
+    allpts = np.vstack([S, np.asarray(tips).reshape(-1, 2), np.zeros((1, 2))])
+    pad = 0.12 * np.ptp(allpts, axis=0).max()
+    ax.update_datalim(np.vstack([allpts.min(axis=0) - pad, allpts.max(axis=0) + pad]))
+    ax.autoscale_view()
+    ax._srdkit_relabel = place_labels(ax, tips, names, fontsize=7, color=BRAND)
     return ax
 
 

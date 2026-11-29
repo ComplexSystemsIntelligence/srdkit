@@ -19,9 +19,9 @@ The value alone is not the end of the analysis. A value is informative only if i
 
 \section{The method at work}\label{sec:intro:example}
 
-\Cref{fig:intro:first} shows the classical SRD plot of a small, invented example: five methods estimate a property of eight samples whose reference values are known. Every method is a vertical line at its normalized SRD (in percent of $\lfloor n^2/2\rfloor=32$), the height of the line repeating the value. Method M1 reproduces the order of the reference exactly; M2 swaps two neighbouring pairs; M3 is noisier; M4 is almost random; M5 reverses the order. The black curve is the cumulative distribution of SRD for random rankings of eight objects, computed exactly, and the dotted lines mark its 5\%, 50\% and 95\% points (XX1, Med and XX19). M1, M2 and M3 lie to the left of XX1: they are significantly closer to the reference than a random ranking. M4 lies between XX1 and XX19 and cannot be told from a random ranking. M5 lies beyond XX19: its ranking is significantly reversed.
+\Cref{fig:intro:first} shows the classical SRD plot of a small, invented example: five methods estimate a property of eight samples whose reference values are known. Every method is a vertical line at its scaled SRD (in percent of $\lfloor n^2/2\rfloor=32$), the height of the line repeating the value. Method M1 reproduces the order of the reference exactly; M2 swaps two neighbouring pairs; M3 is noisier; M4 is almost random; M5 reverses the order. The black curve is the cumulative distribution of SRD for random rankings of eight objects, computed exactly. The distribution is discrete --- SRD takes only even values, here in steps of $2/32$ --- so its 5\% and 95\% points (called XX1 and XX19 in the SRD literature) fall between two attainable values; each is drawn as a pair of dashed lines, and the dotted line is the median. M1, M2 and M3 lie to the left of the 5\% point: they are significantly closer to the reference than a random ranking. M4 lies between the 5\% and 95\% points and cannot be told from a random ranking. M5 lies beyond the 95\% point: its ranking is significantly reversed.
 
-\exfig{01_basics/plot_01_first_srd_1}[The classical SRD plot]{The classical SRD plot of the illustrative example (eight samples, five methods, external reference). Lines are coloured by the verdict of the randomization test: better than random (blue), random (gray), reversed (vermilion). The black curve is the exact cumulative distribution of SRD for random rankings; XX1, Med and XX19 are its 5\%, 50\% and 95\% points.}{intro:first}
+\exfig{01_basics/plot_01_first_srd_1}[The classical SRD plot]{The classical SRD plot of the illustrative example (eight samples, five methods, external reference). Lines are coloured by the verdict of the randomization test: better than random (blue), random (gray), reversed (vermilion). The black curve is the exact cumulative distribution of SRD for random rankings; the dashed pairs are the attainable values on both sides of its 5\% and 95\% points (XX1 and XX19), the dotted line its median.}{intro:first}
 
 In \code{srdkit} the whole analysis takes three lines:
 \pysnippet{examples/01_basics/plot_01_first_srd.py}{compute}
@@ -54,13 +54,14 @@ SRD-ANOVA, validation variants & R\'acz et al.\ 2015, 2019 \cite{racz:2015:qsar,
 Model-merit fusion & Kalivas, H\'eberger and Andries 2015 \cite{kalivas:2015:merits} & \code{merit\_fusion}\\
 SRD with GPCM & Andri\'c and H\'eberger 2015 \cite{andric:2015:lipophilicity} & \code{gpcm\_ranking}\\
 Consensus outlier detection & Brownfield and Kalivas 2017 \cite{brownfield:2017:outliers} & \code{consensus\_outliers}\\
+Inversion numbers (Kendall distance) for method discrimination & Koziol 2013 \cite{koziol:2013:inversion} & \code{distance="kendall"}, \code{kendall\_null\_exact}\\
 Cayley--footrule combination & Sipos et al.\ 2018 \cite{sipos:2018:cayley} & \code{distances.cayley\_footrule}\\
 Post-Pareto analysis & Louren\c{c}o and Lebensztajn 2018 \cite{lourenco:2018:postpareto} & \code{post\_pareto\_srd}\\
 One-class decisions with ROC & Lemos and Kalivas 2020 \cite{lemos:2020:oneclass} & \code{srd\_roc}\\
 SRD as MCDM tool, transposed problem & Gere et al.\ 2021, 2022 \cite{gere:2021:foodchem,gere:2022:nfl} & \code{srd}, \code{mcda\_scores}\\
 SRD-ordered parallel coordinates, deviation angle & Ipkovich, H\'eberger and Abonyi 2021 \cite{ipkovich:2021:parcoord} & \code{parcoord.angle\_order}, \code{viz.plot\_parallel}\\
 P-SRD, P-PFA, P-sPCA (Promethee--GAIA) & Abonyi et al.\ 2022 \cite{abonyi:2022:promethee} & \code{p\_srd}, \code{promethee.p\_pfa}, \code{gaia}\\
-NMF-SRD many-objective ranking & Abonyi et al.\ 2023 \cite{abonyi:2023:nmf} & \code{nmf\_srd\_ranking}\\
+NMF-SRD many-objective ranking, Leiden Ranking & Abonyi et al.\ 2023 \cite{abonyi:2023:nmf} & \code{nmf\_srd\_ranking}, \code{datasets.load\_leiden\_ranking}\\
 uSRD (utility functions) & Ipkovich et al.\ 2024 \cite{ipkovich:2024:usrd} & \code{usrd}, \code{utility}\\
 Dietterich, Alpaydin, Wilcoxon CV tests & Sziklai, Baranyi and H\'eberger 2025 \cite{sziklai:2025:cv} & \code{cross\_validate(scheme="5x2")}, \code{CVResult.test}\\
 DnE and DnM (non-ranking SRD) & H\'eberger 2026 \cite{heberger:2026:dne} & \code{dne}, \code{dnm}, \code{value\_crrn}, \code{cross\_validate(measure="dne")}\\
@@ -69,7 +70,9 @@ SRD-derived weights, weighted reference & Gere, Szak\'al and H\'eberger 2022 \ci
 Consensus framework of seven methods & H\'eberger 2026 \cite{heberger:2026:dma} & \code{fair\_comparison}, \code{method\_ranks}\\
 GPCM with Williams' $t$ test (WtpW) & H\'eberger and Rajk\'o 2002 \cite{heberger:2002:gpcm}; Steiger 1980 \cite{steiger:1980:correlations} & \code{gpcm.williams\_t}, \code{gpcm\_ranking(test="williams")}\\
 Power--weakness ratio, sPWR (DRAPE core) & Todeschini et al.\ 2019 \cite{todeschini:2019:drape}; Consonni et al.\ 2026 \cite{consonni:2026:spwr} & \code{pwr}, \code{spwr}, \code{pwr\_sequence}\\
-rSRD features (tie options, heatmap, CV plots) & Sziklai et al.\ 2026 \cite{sziklai:2026:rsrd} & \code{distribution}, \code{pairwise\_srd}, \code{viz}\\
+rSRD features (tie options, heatmap, CV plots), football example & Sziklai et al.\ 2026 \cite{sziklai:2026:rsrd} & \code{distribution}, \code{pairwise\_srd}, \code{viz}, \code{datasets.load\_bundesliga}\\
+Pareto solution with desirable properties, SRD pruning & Costa and Louren\c{c}o 2026 \cite{costa:2026:pareto} & \code{post\_pareto\_srd}, \code{mcda}\\
+Sums of absolute rank differences over groups (SARD), anomaly detection & Zafari, Ekin and Ruggeri 2026 \cite{zafari:2026:sard} & outlook (\cref{sec:dec:multiway})\\
 \end{longtable}}
 
 \section{What is new in this book}\label{sec:intro:new}
@@ -78,9 +81,11 @@ Besides implementing the published methods, the package and the book contribute 
 \begin{itemize}
 \item An \textbf{exact null distribution of SRD for any $n$ and any tie pattern} of the solution and of the reference (\cref{sec:valid:exact}), computed by a transfer-matrix dynamic programme; it replaces enumeration (feasible for about a dozen objects) and simulation, and it yields integer counts that sum to $n!$.
 \item \textbf{Exact moments for tied data} from Hoeffding's combinatorial central limit theorem, giving a tie-aware normal approximation (\cref{sec:valid:moments}).
+\item The 5\% and 95\% points of the discrete null distribution reported as the \textbf{pairs of attainable values that bracket them}, with their midpoint as the percentile estimate, both in tables and on SRD plots (\cref{sec:valid:crrn}).
+\item A \textbf{brute-force check of the metric axioms} of rank distances and of the distances derived from correlation coefficients (\cref{sec:fam:distances}).
 \item New references: the \textbf{footrule-optimal consensus} computed exactly as an assignment problem, the \textbf{Kemeny consensus}, and \textbf{leave-one-out references} that remove the self-influence of a solution on a fused reference (\cref{sec:found:reference}).
 \item The exact link between SRD and Promethee stated as a proposition with proof (\cref{sec:dec:promethee}).
-\item \textbf{Soft ranks}, weighted SRD with \textbf{exact normalization} by a maximum-cost assignment, exact null distributions of the Kendall, Cayley and Hamming variants, a permutation null and cross-validation for DnE and DnM (\cref{ch:family}).
+\item \textbf{Soft ranks}, weighted SRD with \textbf{exact scaling} by a maximum-cost assignment, exact null distributions of the Kendall, Cayley and Hamming variants, a permutation null and cross-validation for DnE and DnM (\cref{ch:family}).
 \item The \textbf{corrected resampled $t$-test}, the Friedman test with the \textbf{critical-difference diagram} and a \textbf{compact letter display} for cross-validated SRD values (\cref{sec:valid:cv}); a \textbf{power analysis} of CRRN (\cref{sec:valid:power}).
 \item The \textbf{SRD map} and the \textbf{SRD constellation} (\cref{sec:viz:maps}); travelling-salesman orderings of parallel coordinates that minimize the summed SRD or the exact number of crossings (\cref{sec:viz:parcoord}).
 \item \textbf{Segmentation of ranking sequences} into regimes and \textbf{range-dependent agreement} profiles (\cref{ch:seg}).
@@ -126,11 +131,11 @@ $d_{ij}=r_{ij}-q_i$ & signed rank difference; $\abs{d_{ij}}$ is a contribution &
 $\SRD_j$ & sum of ranking differences of solution $j$ & \code{result.srd}\\
 $\lfloor n^2/2\rfloor$ & maximum of SRD without ties & \code{srd\_max(n)}\\
 $D$ & SRD of a random ranking (null distribution) & \code{SRDDistribution}\\
-XX1, Med, XX19 & 5\%, 50\% and 95\% points of the null distribution & \code{percentiles()}\\
+XX1, Med, XX19 & 5\%, 50\% and 95\% points of the null distribution (XX1 and XX19: the first and nineteenth vigintile) & \code{percentiles()}, \code{brackets()}\\
 $\phi_k$, $\phi$ & unicriterion and global net flow of Promethee & \code{promethee\_flows}\\
 \bottomrule\end{tabular}}
 \end{table}
 
-\paragraph{Conventions.} Ranks are ascending (1 for the smallest value) and equal values receive mid-ranks unless stated otherwise; the direction does not matter as long as the solutions and the reference are ranked the same way. Normalized SRD values are reported as fractions or in percent of $\lfloor n^2/2\rfloor$. Objects are 0-indexed in the code and numbered from 1 in the book.
+\paragraph{Conventions.} Ranks are ascending (1 for the smallest value) and equal values receive mid-ranks unless stated otherwise; the direction does not matter as long as the solutions and the reference are ranked the same way. Scaled SRD values are reported as fractions or in percent of $\lfloor n^2/2\rfloor$. Objects are 0-indexed in the code and numbered from 1 in the book.
 
 \paragraph{Installation.} \code{pip install srdkit} installs the package with its dependencies (NumPy, SciPy, pandas and Matplotlib); the optional extras \code{srdkit[excel]} and \code{srdkit[ml]} add the readers of spreadsheet files and scikit-learn interoperability. The example scripts of \code{examples/} produce every computed figure of the book and run as notebooks.

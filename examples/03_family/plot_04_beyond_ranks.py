@@ -46,7 +46,7 @@ print(table.sort_values("SRD%"))
 print("distinct values:", {k: table[k].nunique() for k in table})
 # [/snippet:degenerate]
 
-fig, axs = plt.subplots(1, 3, figsize=(13, 3.8))
+fig, axs = plt.subplots(1, 3, figsize=(13, 4.8))
 viz.plot_srd(s, s.validate(), ax=axs[0], title="SRD (row maximum)")
 viz.plot_srd(e, e.validate(n_sim=200_000, random_state=1), ax=axs[1], title="DnE")
 viz.plot_srd(m, m.validate(n_sim=200_000, random_state=1), ax=axs[2], title="DnM")
@@ -77,7 +77,7 @@ robust = pd.DataFrame(robust).T
 print(robust.round(3))
 # [/snippet:constant]
 
-fig, axs = plt.subplots(1, 3, figsize=(13, 3.6))
+fig, axs = plt.subplots(1, 3, figsize=(13, 4.6))
 viz.plot_srd(s_c, ax=axs[0], title="SRD, constant benchmark")
 viz.plot_srd(e_c, e_c.validate(n_sim=100_000, random_state=2), ax=axs[1], title="DnE, constant benchmark")
 xx = np.arange(len(robust))

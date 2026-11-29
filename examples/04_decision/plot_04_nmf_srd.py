@@ -3,9 +3,9 @@ Many-objective ranking with NMF and SRD
 =======================================
 
 With many objectives almost every alternative is Pareto optimal. Abonyi,
-Ipkovich, Dörgő and Héberger (2023) aggregate the objectives by non-negative
-matrix factorization — whose non-negative loadings never mix conflicting
-objectives — and rank the alternatives by the layers of non-dominated sorting of
+Ipkovich, Dörg\u0151 and Héberger (2023) aggregate the objectives by non-negative
+matrix factorization --- whose non-negative loadings never mix conflicting
+objectives --- and rank the alternatives by the layers of non-dominated sorting of
 the NMF scores. SRD with the row-maximum reference removes the objectives that
 rank the alternatives randomly or reversely. PCA, by contrast, mixes negatively
 correlated objectives into the same component.

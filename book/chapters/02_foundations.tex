@@ -1,6 +1,6 @@
 \chapter{Foundations}\label{ch:found}
 \begin{roadmap}
-This chapter defines the sum of ranking differences with all its ingredients. It starts from the data matrix and the two ways of reading it, treats the rank transformation and ties, and then the reference: the classical data-fusion rules and the consensus and leave-one-out references added by \code{srdkit}. The definition follows with its normalization and its basic properties --- the maximum, invariances, the expected value of random rankings and the relation to Spearman's and Kendall's statistics. The chapter ends with the SRD procedure as an algorithm and its use in code.
+This chapter defines the sum of ranking differences with all its ingredients. It starts from the data matrix and the two ways of reading it, treats the rank transformation and ties, and then the reference: the classical data-fusion rules and the consensus and leave-one-out references added by \code{srdkit}. The definition follows with its scaling and its basic properties --- the maximum, invariances, the expected value of random rankings and the relation to Spearman's and Kendall's statistics. The chapter ends with the SRD procedure as an algorithm and its use in code.
 \end{roadmap}
 
 \section{Objects and solutions}\label{sec:found:data}
@@ -33,14 +33,14 @@ SRD measures every solution against a reference $\vy$, which plays the role of t
 
 \pysnippet{examples/01_basics/plot_02_references.py}{references}
 
-\section{Definition and normalization}\label{sec:found:definition}
+\section{Definition and scaling}\label{sec:found:definition}
 
 \begin{definition}[Sum of ranking differences]\label{def:found:srd}
 Let $r_{ij}$ be the rank of object $i$ in column $j$ of $\mX$ and $q_i$ the rank of object $i$ in the reference $\vy$. The sum of ranking differences of solution $j$ is
 \[
   \SRD_j=\sum_{i=1}^{n}\abs{r_{ij}-q_i}.
 \]
-Its normalized value is $\SRD_j/\lfloor n^2/2\rfloor$, usually reported in percent.
+Its \emph{scaled} value is $\SRD_j/\lfloor n^2/2\rfloor$, usually reported in percent (SRD\%).
 \end{definition}
 
 The signed differences $d_{ij}=r_{ij}-q_i$ are kept by \code{srdkit} (\code{result.differences}); their absolute values are the contributions of the objects to SRD and show which objects a solution misplaces (\cref{sec:viz:contrib}). \Cref{fig:found:matching} illustrates the definition: every object is a line from its position in the reference to its position in the solution, and SRD is the total vertical length of the lines.
@@ -60,7 +60,7 @@ The signed differences $d_{ij}=r_{ij}-q_i$ are kept by \code{srdkit} (\code{resu
     \fill[fcbrand] (4.2,7-\r) circle (2.2pt);
     \node[font=\scriptsize, anchor=east] at (-0.85,7-\q) {\o};}
   \node[align=left, font=\small, anchor=west] at (5.6,4.6) {$\abs{d}$: A 1, B 1, C 0,\\D 2, E 1, F 1};
-  \node[align=left, font=\small, anchor=west] at (5.6,2.8) {$\SRD=6$, $\lfloor 6^2/2\rfloor=18$\\normalized SRD $=33.3\%$};
+  \node[align=left, font=\small, anchor=west] at (5.6,2.8) {$\SRD=6$, $\lfloor 6^2/2\rfloor=18$\\scaled SRD $=33.3\%$};
 \end{tikzpicture}
 \caption{SRD as the total vertical displacement of the objects between the reference ranking (left) and the ranking of a solution (right). Object D, moved by two positions, contributes most.}\label{fig:found:matching}
 \end{figure}
@@ -72,15 +72,19 @@ For rankings without ties, $\SRD\le\lfloor n^2/2\rfloor$, with equality for the 
 $\sum_i\abs{r_i-q_i}=\sum_i\max(r_i,q_i)-\sum_i\min(r_i,q_i)$. The $2n$ numbers $r_1,\dots,r_n,q_1,\dots,q_n$ contain every integer $1,\dots,n$ twice; the first sum is at most the sum of the $n$ largest of them and the second at least the sum of the $n$ smallest. The difference of these two sums is $n^2/2$ for even and $(n^2-1)/2$ for odd $n$, i.e.\ $\lfloor n^2/2\rfloor$. The reversed ranking pairs the largest values with the smallest ones and attains the bound.
 \end{proof}
 
-With ties the bound $\lfloor n^2/2\rfloor$ may not be attainable. \code{srdkit} uses it by default, which keeps normalized values comparable across solutions; \code{normalization="attainable"} divides by the largest value reachable with the observed tie patterns (a maximum-cost assignment), and \code{normalization="leader"} by the largest SRD of the compared solutions, the ``compare with leader'' scaling used by H\'eberger \cite{heberger:2026:dne}.
+The scaled value is often called the \emph{normalized} SRD in the literature, and the attribute and argument names of \code{srdkit} (\code{normalized}, \code{normalization}) keep that word. We say \emph{scaled}, because normalization usually means scaling to unit length; SRD\% is a fraction of the largest attainable value.
+
+\paragraph{A discrete scale.} Without ties SRD is always an even number: the rank differences sum to zero, and $\abs{d}$ has the parity of $d$, so $\sum_i\abs{d_i}$ has the parity of $\sum_i d_i=0$. The attainable values are $0,2,4,\dots,\lfloor n^2/2\rfloor$, and the scaled values form a lattice with step $2/\lfloor n^2/2\rfloor$. The step depends on the parity of $n$: for $n=9$ the maximum is 40 and SRD\% moves in steps of 5\%, for $n=10$ the maximum is 50 and the step is 4\%. Percentages computed for different $n$ therefore live on different grids, and two solutions are separated only if their SRD values differ by at least one step. With mid-ranks SRD can also take values in between.
+
+With ties the bound $\lfloor n^2/2\rfloor$ may not be attainable. \code{srdkit} uses it by default, which keeps scaled values comparable across solutions; \code{normalization="attainable"} divides by the largest value reachable with the observed tie patterns (a maximum-cost assignment), and \code{normalization="leader"} by the largest SRD of the compared solutions, the ``compare with leader'' scaling used by H\'eberger \cite{heberger:2026:dne}.
 
 \section{Properties}\label{sec:found:properties}
 
-\paragraph{A distance of rankings.} Without ties SRD is Spearman's footrule \cite{spearman:1906:footrule,diaconis:1977:footrule}, a metric on the set of permutations: it is non-negative, symmetric, zero only for identical rankings and satisfies the triangle inequality. With ties and with the normalization the metric properties may be lost, as H\'eberger \cite{heberger:2026:dne} pointed out; for the analysis of solutions against a fixed reference this is immaterial, and the pairwise SRD matrix of \cref{sec:viz:heatmap} remains a meaningful dissimilarity.
+\paragraph{A distance of rankings.} Only without ties is SRD Spearman's footrule \cite{spearman:1906:footrule,diaconis:1977:footrule}, a metric on the set of permutations: it is non-negative, symmetric, zero only for identical rankings and satisfies the triangle inequality. With ties SRD is the city-block distance of the mid-rank vectors: it remains a metric on these vectors, but it is no longer the footrule of two permutations, its maximum is not always attainable, and with the ``compare with leader'' scaling the metric properties may be lost, as H\'eberger \cite{heberger:2026:dne} pointed out. For the analysis of solutions against a fixed reference this is immaterial, and the pairwise SRD matrix of \cref{sec:viz:heatmap} remains a meaningful dissimilarity. SRD is moreover more than a distance: it comes with two validation steps, which the footrule as a coefficient does not have \cite{abonyi:2023:nmf}.
 
-\paragraph{Random rankings.} For a uniformly random ranking the expected value of SRD is $(n^2-1)/3$ and its variance $(n+1)(2n^2+7)/45$ (Diaconis and Graham \cite{diaconis:1977:footrule}). Normalized by $\lfloor n^2/2\rfloor$ the expectation tends to $2/3$: a solution with a normalized SRD around 67\% ranks the objects no better than chance. The exact distribution is the subject of \cref{sec:valid:exact}.
+\paragraph{Random rankings.} For a uniformly random ranking the expected value of SRD is $(n^2-1)/3$ and its variance $(n+1)(2n^2+7)/45$ (Diaconis and Graham \cite{diaconis:1977:footrule}). Scaled by $\lfloor n^2/2\rfloor$ the expectation is exactly $2/3$ for odd $n$ and $\tfrac23(1-1/n^2)$ for even $n$: a solution with a scaled SRD around 67\% ranks the objects no better than chance. Spearman's footrule coefficient $1-3\SRD/(n^2-1)=1-\SRD/\E\SRD$ is therefore a chance-corrected measure of agreement, zero for random rankings, as Berry and Mielke showed \cite{berry:1997:footrule}. The exact distribution is the subject of \cref{sec:valid:exact}.
 
-\paragraph{Relation to rank correlations.} Spearman's $\rho=1-6\sum_i d_i^2/(n(n^2-1))$ uses squared rank differences and therefore weighs large displacements more heavily than SRD. Kendall's $\tau$ counts discordant pairs; the following inequality bounds SRD by the Kendall distance $K$, the number of discordant pairs.
+\paragraph{Relation to rank correlations.} Spearman's $\rho=1-6\sum_i d_i^2/(n(n^2-1))$ uses squared rank differences and therefore weighs large displacements more heavily than SRD. Kendall's $\tau$ counts discordant pairs; the following inequality bounds SRD by the Kendall distance $K$, the number of discordant pairs, which is also the number of inversions of the relative permutation. Koziol \cite{koziol:2013:inversion} described the inversion number and its distribution as a companion of SRD for method discrimination. Distances derived from the correlation coefficients are discussed in \cref{sec:fam:distances}.
 
 \begin{proposition}[Diaconis and Graham \cite{diaconis:1977:footrule}]\label{prop:found:dg}
 For permutations $\sigma,\pi$ of $n$ objects, $K(\sigma,\pi)\le\SRD(\sigma,\pi)\le 2K(\sigma,\pi)$.
@@ -97,8 +101,8 @@ Empirically, SRD has been found slightly stricter than Spearman's and Kendall's 
 \KwOut{SRD values, their verdicts and uncertainties}
 fuse the reference $\vy$ from the rows of $\mX$ unless it is given\;
 rank every column of $\mX$ and the reference (mid-ranks for ties)\;
-\For{$j=1,\dots,m$}{$\SRD_j\leftarrow\sum_i\abs{r_{ij}-q_i}$; normalize by $\lfloor n^2/2\rfloor$\;}
-\textbf{CRRN:} locate every value in the null distribution of random rankings; below XX1: better than random, above XX19: reversed\;
+\For{$j=1,\dots,m$}{$\SRD_j\leftarrow\sum_i\abs{r_{ij}-q_i}$; scale by $\lfloor n^2/2\rfloor$\;}
+\textbf{CRRN:} locate every value in the null distribution of random rankings; below its 5\% point: better than random, above its 95\% point: reversed\;
 \textbf{cross-validation:} repeat steps 1--3 on subsets of the rows; test the differences of neighbouring solutions\;
 \end{algobox}
 
@@ -109,5 +113,5 @@ rank every column of $\mX$ and the reference (mid-ranks for ties)\;
 \end{apibox}
 
 \begin{summarybox}{Foundations}
-SRD ranks every solution and the reference and sums the absolute rank differences; normalized by $\lfloor n^2/2\rfloor$ it lies between 0 (identical order) and 1 (reversed order), and random rankings give about 2/3. Ties get mid-ranks. The reference is a gold standard or is fused from the data (mean, median, minimum, maximum, a rule per row, or a consensus ranking); leave-one-out references remove the self-influence of a solution. SRD is invariant to monotone transformations of the columns, and two validation steps --- CRRN and cross-validation --- complete it.
+SRD ranks every solution and the reference and sums the absolute rank differences; scaled by $\lfloor n^2/2\rfloor$ it lies between 0 (identical order) and 1 (reversed order), on a lattice with step $2/\lfloor n^2/2\rfloor$ that differs for odd and even $n$, and random rankings give about 2/3. Ties get mid-ranks. The reference is a gold standard or is fused from the data (mean, median, minimum, maximum, a rule per row, or a consensus ranking); leave-one-out references remove the self-influence of a solution. SRD is invariant to monotone transformations of the columns, and two validation steps --- CRRN and cross-validation --- complete it.
 \end{summarybox}

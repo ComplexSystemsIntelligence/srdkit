@@ -2,13 +2,13 @@
 Regimes of a ranking sequence
 =============================
 
-The same objects ranked at consecutive times — league tables, yearly indicator
-rankings, process states — often switch between stable regimes. srdkit segments
+The same objects ranked at consecutive times --- league tables, yearly indicator
+rankings, process states --- often switch between stable regimes. srdkit segments
 the sequence exactly by dynamic programming; the cost of a segment is the summed
 SRD of its rankings from the segment's footrule-optimal consensus, computed as an
 assignment problem. A permutation test on the cost reduction selects the number
-of segments. The change score — the SRD between the consensus of the windows
-before and after a time point — is a quick profile.
+of segments. The change score --- the SRD between the consensus of the windows
+before and after a time point --- is a quick profile.
 """
 
 import matplotlib.pyplot as plt

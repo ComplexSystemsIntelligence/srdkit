@@ -525,8 +525,10 @@ tr#TBL-3-10- {border-bottom:0.12193em solid #000}
 #listing-5{background-color:#F4F6F8;}
 #listing-5{border: 1px solid #7392AC;}
 tr#TBL-4-1- {border-top:0.12193em solid #000;} 
-tr#TBL-4-1- {border-bottom:0.07622em solid #000}
-tr#TBL-4-27- {border-bottom:0.12193em solid #000}
+td#TBL-4-2-4{border-bottom:0.04572em solid #000}
+td#TBL-4-3-7{border-bottom:0.04572em solid #000}
+tr#TBL-4-4- {border-bottom:0.07622em solid #000}
+tr#TBL-4-30- {border-bottom:0.12193em solid #000}
 #listing-6{background-color:#F4F6F8;}
 #listing-6{border: 1px solid #7392AC;}
 #listing-7{background-color:#F4F6F8;}
@@ -541,11 +543,11 @@ tr#TBL-4-27- {border-bottom:0.12193em solid #000}
 #listing-11{border: 1px solid #7392AC;}
 #listing-12{background-color:#F4F6F8;}
 #listing-12{border: 1px solid #7392AC;}
-#listing-13{background-color:#F4F6F8;}
-#listing-13{border: 1px solid #7392AC;}
 tr#TBL-5-1- {border-top:0.12193em solid #000;} 
 tr#TBL-5-1- {border-bottom:0.07622em solid #000}
-tr#TBL-5-9- {border-bottom:0.12193em solid #000}
+tr#TBL-5-8- {border-bottom:0.12193em solid #000}
+#listing-13{background-color:#F4F6F8;}
+#listing-13{border: 1px solid #7392AC;}
 #listing-14{background-color:#F4F6F8;}
 #listing-14{border: 1px solid #7392AC;}
 #listing-15{background-color:#F4F6F8;}
@@ -554,6 +556,9 @@ tr#TBL-5-9- {border-bottom:0.12193em solid #000}
 #listing-16{border: 1px solid #7392AC;}
 #listing-17{background-color:#F4F6F8;}
 #listing-17{border: 1px solid #7392AC;}
+tr#TBL-6-1- {border-top:0.12193em solid #000;} 
+tr#TBL-6-1- {border-bottom:0.07622em solid #000}
+tr#TBL-6-9- {border-bottom:0.12193em solid #000}
 #listing-18{background-color:#F4F6F8;}
 #listing-18{border: 1px solid #7392AC;}
 #listing-19{background-color:#F4F6F8;}
@@ -594,9 +599,20 @@ tr#TBL-5-9- {border-bottom:0.12193em solid #000}
 #listing-36{border: 1px solid #7392AC;}
 #listing-37{background-color:#F4F6F8;}
 #listing-37{border: 1px solid #7392AC;}
-td#TBL-7-1-1{border-bottom:0.12193em solid #000}
-td#TBL-7-3-1{border-bottom:0.07622em solid #000}
-td#TBL-7-11-1{border-bottom:0.12193em solid #000}
+#listing-38{background-color:#F4F6F8;}
+#listing-38{border: 1px solid #7392AC;}
+#listing-39{background-color:#F4F6F8;}
+#listing-39{border: 1px solid #7392AC;}
+#listing-40{background-color:#F4F6F8;}
+#listing-40{border: 1px solid #7392AC;}
+#listing-41{background-color:#F4F6F8;}
+#listing-41{border: 1px solid #7392AC;}
+#listing-42{background-color:#F4F6F8;}
+#listing-42{border: 1px solid #7392AC;}
+#listing-43{background-color:#F4F6F8;}
+#listing-43{border: 1px solid #7392AC;}
+#listing-44{background-color:#F4F6F8;}
+#listing-44{border: 1px solid #7392AC;}
 td#TBL-8-1-1{border-bottom:0.12193em solid #000}
 td#TBL-8-3-1{border-bottom:0.07622em solid #000}
 td#TBL-8-11-1{border-bottom:0.12193em solid #000}
@@ -681,12 +697,12 @@ td#TBL-34-11-1{border-bottom:0.12193em solid #000}
 td#TBL-35-1-1{border-bottom:0.12193em solid #000}
 td#TBL-35-3-1{border-bottom:0.07622em solid #000}
 td#TBL-35-11-1{border-bottom:0.12193em solid #000}
-td#TBL-36-2-1{border-bottom:0.12193em solid #000}
-td#TBL-36-4-1{border-bottom:0.07622em solid #000}
-td#TBL-36-12-1{border-bottom:0.12193em solid #000}
-td#TBL-37-1-1{border-bottom:0.12193em solid #000}
-td#TBL-37-3-1{border-bottom:0.07622em solid #000}
-td#TBL-37-11-1{border-bottom:0.12193em solid #000}
+td#TBL-36-1-1{border-bottom:0.12193em solid #000}
+td#TBL-36-3-1{border-bottom:0.07622em solid #000}
+td#TBL-36-11-1{border-bottom:0.12193em solid #000}
+td#TBL-37-2-1{border-bottom:0.12193em solid #000}
+td#TBL-37-4-1{border-bottom:0.07622em solid #000}
+td#TBL-37-12-1{border-bottom:0.12193em solid #000}
 td#TBL-38-1-1{border-bottom:0.12193em solid #000}
 td#TBL-38-3-1{border-bottom:0.07622em solid #000}
 td#TBL-38-11-1{border-bottom:0.12193em solid #000}
@@ -708,5 +724,8 @@ td#TBL-43-11-1{border-bottom:0.12193em solid #000}
 td#TBL-44-1-1{border-bottom:0.12193em solid #000}
 td#TBL-44-3-1{border-bottom:0.07622em solid #000}
 td#TBL-44-11-1{border-bottom:0.12193em solid #000}
+td#TBL-45-1-1{border-bottom:0.12193em solid #000}
+td#TBL-45-3-1{border-bottom:0.07622em solid #000}
+td#TBL-45-11-1{border-bottom:0.12193em solid #000}
 /* end css.sty */
 

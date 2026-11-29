@@ -14,7 +14,7 @@ The functions below implement this idea in several variants:
 
 * :func:`srd_weights` --- weights of the columns from their SRD ranking or SRD
   grouping (reversed group rank as in the paper, reversed rank, or the
-  complement of the normalized SRD);
+  complement of the scaled SRD);
 * :func:`group_srd_values` --- one-dimensional grouping of SRD values by
   explicit cut points, by the largest gaps or by the optimal partition into
   ``k`` groups (Fisher's exact 1-D clustering);

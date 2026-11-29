@@ -27,7 +27,7 @@ val = res.validate()
 print(val.table.round(3))
 # [/snippet:mcda]
 
-fig, axs = plt.subplots(1, 2, figsize=(11, 4.0))
+fig, axs = plt.subplots(1, 2, figsize=(11, 5.0))
 viz.plot_srd(res, val, ax=axs[0], title="MCDM methods vs consensus")
 viz.plot_heatmap(sk.pairwise_srd(S), ax=axs[1], cluster=True, annotate=False)
 fig.tight_layout()

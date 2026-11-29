@@ -72,8 +72,8 @@ print(sk.analyze(X, reference=y).to_markdown())   # the whole analysis as a repo
 
 ## Citing
 
-K. Héberger, Á. Ipkovich, J. Abonyi, *srdkit: sum of ranking differences in Python*, version 1.0, 2026,
-[doi:10.5281/zenodo.24650551](https://doi.org/10.5281/zenodo.24650551) (all versions: [doi:10.5281/zenodo.24650550](https://doi.org/10.5281/zenodo.24650550)).
+K. Héberger, Á. Ipkovich, J. Abonyi, *srdkit: sum of ranking differences in Python*, 2026,
+[doi:10.5281/zenodo.24650550](https://doi.org/10.5281/zenodo.24650550) (all versions; version 1.0: [doi:10.5281/zenodo.24650551](https://doi.org/10.5281/zenodo.24650551)).
 Please cite also the original publications of the methods you use; see `CITATION.cff` and the
 [citing page](https://complexsystemsintelligence.github.io/srdkit/citing.html).
 

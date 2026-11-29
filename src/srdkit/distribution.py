@@ -87,7 +87,13 @@ class SRDDistribution:
 
     @property
     def normalized_values(self) -> np.ndarray:
+        """Support divided by ``scale`` (the *scaled* SRD values, between 0 and 1)."""
         return self.values / self.scale if self.scale > 0 else self.values
+
+    @property
+    def scaled_values(self) -> np.ndarray:
+        """Alias of :attr:`normalized_values`: SRD scaled by its maximum (multiply by 100 for SRD%)."""
+        return self.normalized_values
 
     @property
     def mean(self) -> float:
@@ -121,9 +127,77 @@ class SRDDistribution:
         v = self.values[np.clip(idx, 0, self.values.size - 1)]
         return v / self.scale if normalized else v
 
-    def percentiles(self, normalized: bool = True) -> dict:
-        """The XX1 (5%), Q1, Med, Q3 and XX19 (95%) points used on SRD plots."""
-        return {k: float(self.ppf(q, normalized=normalized)) for k, q in PERCENTILES.items()}
+    def brackets(self, alpha: float = 0.05, normalized: bool = True) -> dict:
+        r"""Attainable values that bracket the :math:`\alpha` and :math:`1-\alpha` points.
+
+        The distribution is discrete, so a 5% point is in general not attainable: it
+        lies between two neighbouring support values. For the lower tail the *outer*
+        value is the largest :math:`d` with :math:`P(D\le d)\le\alpha` (certainly
+        significant, "certainly below 5%") and the *inner* value is the next support
+        point (no longer significant). For the upper tail the outer value is the
+        smallest :math:`d` with :math:`P(D\ge d)\le\alpha` and the inner value the
+        previous support point. CRRN calls a solution similar (reversed) exactly when
+        its value is at or beyond the outer value of the lower (upper) tail. An outer
+        value that does not exist (very small ``n``) is ``nan``.
+
+        Returns ``{"lower": (outer, inner), "upper": (inner, outer)}``.
+        """
+        v = self.values
+        c = np.cumsum(self.probs)
+        tail = np.cumsum(self.probs[::-1])[::-1]
+        lo_sig = np.flatnonzero(c <= alpha + 1e-12)
+        if lo_sig.size:
+            lo_out = v[lo_sig[-1]]
+            lo_in = v[min(lo_sig[-1] + 1, v.size - 1)]
+        else:
+            lo_out, lo_in = np.nan, v[0]
+        hi_sig = np.flatnonzero(tail <= alpha + 1e-12)
+        if hi_sig.size:
+            hi_out = v[hi_sig[0]]
+            hi_in = v[max(hi_sig[0] - 1, 0)]
+        else:
+            hi_out, hi_in = np.nan, v[-1]
+        f = (1.0 / self.scale) if (normalized and self.scale > 0) else 1.0
+        return {"lower": (float(lo_out * f), float(lo_in * f)), "upper": (float(hi_in * f), float(hi_out * f))}
+
+    def percentiles(self, normalized: bool = True, method: str = "mid") -> dict:
+        r"""The 5%, 25%, 50%, 75% and 95% points used on SRD plots.
+
+        The keys keep the names of the SRD literature: ``XX1`` (5%, the first
+        vigintile), ``Q1``, ``Med``, ``Q3`` and ``XX19`` (95%). Because the
+        distribution is discrete a percentile falls between two attainable values;
+        ``method`` decides which number represents it:
+
+        * ``"mid"`` (default): the midpoint of the two attainable values that
+          bracket it (:meth:`brackets` for the 5% and 95% points), the best single
+          estimate of the percentile line;
+        * ``"outer"``: the attainable value that is still significant at 5% (for
+          ``Q1``, ``Med``, ``Q3`` the same as ``"mid"``);
+        * ``"ppf"``: the smallest attainable value with :math:`P(D\le d)\ge q`
+          (the convention of srdkit 1.0).
+        """
+        if method == "ppf":
+            return {k: float(self.ppf(q, normalized=normalized)) for k, q in PERCENTILES.items()}
+        if method not in ("mid", "outer"):
+            raise ValueError("method must be 'mid', 'outer' or 'ppf'")
+        f = (1.0 / self.scale) if (normalized and self.scale > 0) else 1.0
+        c = np.cumsum(self.probs)
+        out = {}
+        for k, q in PERCENTILES.items():
+            below = np.flatnonzero(c <= q + 1e-12)
+            above = np.flatnonzero(c >= q - 1e-12)
+            a = self.values[below[-1]] if below.size else self.values[0]
+            b = self.values[above[0]] if above.size else self.values[-1]
+            out[k] = float(0.5 * (a + b) * f)
+        alpha = PERCENTILES["XX1"]
+        br = self.brackets(alpha, normalized=normalized)
+        lo, hi = br["lower"], br["upper"]
+        if method == "mid":
+            out["XX1"] = float(np.nanmean(lo)) if np.isfinite(lo[0]) else float(lo[1])
+            out["XX19"] = float(np.nanmean(hi)) if np.isfinite(hi[1]) else float(hi[0])
+        else:
+            out["XX1"], out["XX19"] = lo[0], hi[1]
+        return out
 
     def pvalues(self, d, normalized: bool = False):
         """Lower and upper tail probabilities (similar-to-reference and reversed)."""
@@ -167,6 +241,15 @@ class NormalSRD(SRDDistribution):
     def ppf(self, q, normalized: bool = False):
         v = stats.norm.ppf(np.asarray(q, dtype=float), self.mu, self.sigma)
         return v / self.scale if normalized else v
+
+    def brackets(self, alpha: float = 0.05, normalized: bool = True) -> dict:
+        """Continuous approximation: both bracketing values coincide with the percentile."""
+        a = float(self.ppf(alpha, normalized=normalized))
+        b = float(self.ppf(1 - alpha, normalized=normalized))
+        return {"lower": (a, a), "upper": (b, b)}
+
+    def percentiles(self, normalized: bool = True, method: str = "mid") -> dict:
+        return {k: float(self.ppf(q, normalized=normalized)) for k, q in PERCENTILES.items()}
 
 
 # --------------------------------------------------------------------------- exact DP

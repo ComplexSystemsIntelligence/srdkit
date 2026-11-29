@@ -262,9 +262,10 @@
   includerangemarker=false,
   morekeywords={self,None,True,False},
   literate={→}{{$\rightarrow$}}1 {⇒}{{$\Rightarrow$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
-           {∅}{{$\emptyset$}}1 {▶}{{$\blacktriangleright$}}1 {–}{{--}}1 {—}{{---}}1 {×}{{$\times$}}1
-           {±}{{$\pm$}}1 {−}{{$-$}}1 {σ}{{$\sigma$}}1 {λ}{{$\lambda$}}1 {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {≥}{{$\geq$}}1 {≤}{{$\leq$}}1 {ñ}{{\~n}}1
-           {é}{{\'e}}1 {á}{{\'a}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ö}{{\"o}}1 {ő}{{\H{o}}}1 {ú}{{\'u}}1 {ü}{{\"u}}1,
+           {∅}{{$\emptyset$}}1 {▶}{{$\blacktriangleright$}}1 {×}{{$\times$}}1
+           {±}{{$\pm$}}1 {−}{{$-$}}1 {σ}{{$\sigma$}}1 {λ}{{$\lambda$}}1 {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {≥}{{$\geq$}}1 {≤}{{$\leq$}}1,
+  % accented letters and dashes are typeset by XeLaTeX directly: literate replacements of
+  % them leaked into the output from the skipped lines of a line range (the docstrings)
 }
 \lstset{style=fcpython}
 

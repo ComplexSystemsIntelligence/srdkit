@@ -95,7 +95,7 @@ class CovatResult:
 def covat(X, measure: str = "srd", ties: str = "average") -> CovatResult:
     """SRD (or DnE/DnM) of every pair of columns, ordered by increasing column sums.
 
-    ``measure``: ``"srd"`` (normalized SRD in percent), ``"dne"`` or ``"dnm"``
+    ``measure``: ``"srd"`` (scaled SRD in percent), ``"dne"`` or ``"dnm"``
     (in percent). The column with the smallest sum is the most similar to all
     others; HM in the consensus framework ranks the alternatives by these sums.
     """

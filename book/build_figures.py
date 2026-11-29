@@ -36,22 +36,37 @@ def _book_fonts(fig) -> None:
     from matplotlib.text import Text
 
     w = fig.get_size_inches()[0]
-    if w <= TEXT_WIDTH_IN * 1.15:
-        return
-    k = min(1.6, (TARGET_PT / 8.5) * w / TEXT_WIDTH_IN)
-    if k <= 1.02:
-        return
-    for t in fig.findobj(Text):
-        t.set_fontsize(t.get_fontsize() * k)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        try:
-            if fig.get_layout_engine() is None:
-                fig.tight_layout()
-            else:
-                fig.get_layout_engine().execute(fig)
-        except Exception:  # pragma: no cover - layouts that cannot be tightened
-            pass
+    k = min(1.6, (TARGET_PT / 8.5) * w / TEXT_WIDTH_IN) if w > TEXT_WIDTH_IN * 1.15 else 1.0
+    if k > 1.02:
+        for t in fig.findobj(Text):
+            t.set_fontsize(t.get_fontsize() * k)
+    else:
+        k = 1.0
+
+    def layout():
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            try:
+                from matplotlib.layout_engine import PlaceHolderLayoutEngine
+
+                eng = fig.get_layout_engine()
+                if eng is None or isinstance(eng, PlaceHolderLayoutEngine):
+                    # a placeholder (left by tight_layout() or twinx) would do nothing
+                    fig.tight_layout(w_pad=1.5)
+                else:
+                    eng.execute(fig)
+            except Exception:  # pragma: no cover - layouts that cannot be tightened
+                pass
+
+    if k > 1.0:
+        layout()
+    # plots whose label layout depends on the font size and the final geometry
+    # (srdkit.viz.plot_srd) recompute it; two passes let the geometry settle
+    hooks = [ax._srdkit_relabel for ax in fig.axes if hasattr(ax, "_srdkit_relabel")]
+    for _ in range(2 if hooks else 0):
+        for h in hooks:
+            h(k)
+        layout()
 
 
 def build(script: pathlib.Path) -> list[pathlib.Path]:

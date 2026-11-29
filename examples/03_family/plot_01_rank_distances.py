@@ -46,6 +46,27 @@ for name in ("footrule", "kendall", "spearman", "cayley", "ulam", "hamming"):
 print(pd.DataFrame(rows, index=X.columns).T)
 
 # %%
+# Which distances are metrics?
+# ----------------------------
+# Distances derived from correlation coefficients are not interchangeable.
+# ``check_metric`` compares all permutations of five objects and all weak orders
+# (rankings with ties, as mid-ranks) of four objects and counts the violated
+# triangle inequalities and the pairs of different rankings at distance zero.
+# [snippet:metric]
+cd = sk.distances.correlation_distance
+candidates = {"SRD (footrule)": "footrule", "sum d^2 (Spearman)": "spearman", "(1-rho)/2": cd("spearman", "half"),
+              "sqrt((1-rho)/2)": cd("spearman", "sqrt"), "1-|rho|": cd("spearman", "abs"),
+              "(1-tau)/2": cd("kendall", "half"), "Kemeny (Kendall)": "kendall", "1-tau^2": cd("kendall", "square")}
+rows = []
+for label, dist in candidates.items():
+    a = sk.distances.check_metric(dist, n=5)
+    b = sk.distances.check_metric(dist, n=4, ties=True)
+    rows.append({"distance": label, "metric (no ties)": a["metric"], "triangle viol.": a["triangle_violations"],
+                 "zero pairs": a["zero_pairs"], "metric (ties)": b["metric"]})
+print(pd.DataFrame(rows).set_index("distance"))
+# [/snippet:metric]
+
+# %%
 # Agreement of the family members
 # -------------------------------
 # Kendall's and the footrule distance are always within a factor of two

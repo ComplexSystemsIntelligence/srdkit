@@ -7,7 +7,7 @@ crossing for every discordant pair of objects, so the order of the axes decides
 how readable the plot is. Ipkovich, Héberger and Abonyi (2021) place the axes by
 SRD from the reference and decide the side of every axis by the deviation angle
 seen from the reference. srdkit adds travelling-salesman orders that minimize the
-summed SRD — or directly the number of crossings — of adjacent axes. Data: the
+summed SRD --- or directly the number of crossings --- of adjacent axes. Data: the
 emission indicators of 146 countries, total emissions per capita as reference.
 """
 

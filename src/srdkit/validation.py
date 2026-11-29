@@ -142,7 +142,7 @@ CV_SCHEMES = ("random", "kfold", "contiguous", "loo", "bootstrap", "5x2")
 class CVResult:
     """Cross-validated SRD values.
 
-    ``folds`` is a DataFrame (folds x solutions) of normalized SRD values computed
+    ``folds`` is a DataFrame (folds x solutions) of scaled SRD values computed
     on the retained rows of every fold. For the 5x2 scheme ``complement`` holds
     the values on the complementary halves.
     """
@@ -457,7 +457,7 @@ def cross_validate(X, reference="mean", scheme: str = "random", n_folds: int = 7
 # =========================================================================== bootstrap and helpers
 def bootstrap_srd(X, reference="mean", n_boot: int = 1000, alpha: float = 0.05, ties: str = "average", random_state=None,
                   **srd_kwargs) -> pd.DataFrame:
-    """Percentile bootstrap confidence intervals of the normalized SRD values (rows resampled)."""
+    """Percentile bootstrap confidence intervals of the scaled SRD values (rows resampled)."""
     df = as_frame(X)
     n = df.shape[0]
     rng = as_rng(random_state)
@@ -475,7 +475,7 @@ def bootstrap_srd(X, reference="mean", n_boot: int = 1000, alpha: float = 0.05, 
 
 
 def classify(srd_norm, n: int, alpha: float = 0.05) -> list[str]:
-    """Verdicts (similar/random/reversed) of normalized SRD values for ``n`` objects without ties."""
+    """Verdicts (similar/random/reversed) of scaled SRD values for ``n`` objects without ties."""
     d = null_distribution(n=n)
     out = []
     for s in np.atleast_1d(srd_norm):
@@ -485,15 +485,25 @@ def classify(srd_norm, n: int, alpha: float = 0.05) -> list[str]:
 
 
 def percentile_table(n_values=range(3, 41)) -> pd.DataFrame:
-    """Exact XX1, Q1, Med, Q3 and XX19 points (normalized) of SRD without ties for a range of ``n``.
+    """Exact 5%, 25%, 50%, 75% and 95% points (scaled SRD) without ties for a range of ``n``.
 
-    This replaces the printed tables of the random-number distributions.
+    This replaces the printed tables of the random-number distributions. The
+    distribution is discrete: besides the midpoint estimates (columns ``XX1``,
+    ``Q1``, ``Med``, ``Q3``, ``XX19``, see :meth:`SRDDistribution.percentiles`)
+    the table gives the attainable values that bracket the 5% and 95% points
+    (``XX1_out``/``XX1_in`` and ``XX19_in``/``XX19_out``, see
+    :meth:`SRDDistribution.brackets`), the lattice step ``2/floor(n^2/2)`` and
+    the scaled mean and standard deviation.
     """
     rows = []
     for n in n_values:
         d = null_distribution(n=int(n))
         p = d.percentiles(normalized=True)
-        rows.append({"n": int(n), **p, "mean": d.mean / d.scale, "std": d.std / d.scale})
+        br = d.brackets(0.05, normalized=True)
+        rows.append({"n": int(n), "step": 2.0 / d.scale if d.scale > 0 else np.nan, **p,
+                     "XX1_out": br["lower"][0], "XX1_in": br["lower"][1],
+                     "XX19_in": br["upper"][0], "XX19_out": br["upper"][1],
+                     "mean": d.mean / d.scale, "std": d.std / d.scale})
     return pd.DataFrame(rows).set_index("n")
 
 

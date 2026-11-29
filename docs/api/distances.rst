@@ -17,6 +17,7 @@ Functions
 
    footrule
    spearman
+   euclidean
    kendall
    cayley
    ulam
@@ -25,6 +26,8 @@ Functions
    lp_distance
    topk_footrule
    cayley_footrule
+   correlation_distance
+   check_metric
    get_distance
    distance_max
    distance_matrix

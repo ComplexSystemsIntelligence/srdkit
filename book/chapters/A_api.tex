@@ -28,8 +28,8 @@ Name & Kind & Description \\\midrule\endfirsthead
 \code{CRRNResult} & class & Outcome of the comparison of ranks with random numbers \\
 \code{cross\_validate} & function & Cross-validated SRD values \\
 \code{CVResult} & class & Cross-validated SRD values \\
-\code{bootstrap\_srd} & function & Percentile bootstrap confidence intervals of the normalized SRD values (rows resampled) \\
-\code{percentile\_table} & function & Exact XX1, Q1, Med, Q3 and XX19 points (normalized) of SRD without ties for a range of n \\
+\code{bootstrap\_srd} & function & Percentile bootstrap confidence intervals of the scaled SRD values (rows resampled) \\
+\code{percentile\_table} & function & Exact 5\%, 25\%, 50\%, 75\% and 95\% points (scaled SRD) without ties for a range of n \\
 \code{srd\_anova} & function & Factorial ANOVA (type II sums of squares) \\
 \code{weighted\_srd} & function & Weighted SRD of every column \\
 \code{topk\_srd} & function & SRD restricted to the top-\emph{k} positions (Fagin et al. location parameter k+1) \\
@@ -53,18 +53,18 @@ Name & Kind & Description \\\midrule\endfirsthead
 \code{nondominated\_layers} & function & Non-dominated sorting: layer index of every solution (0 = Pareto front), maximization by default \\
 \code{post\_pareto\_srd} & function & Post-Pareto selection with SRD \\
 \code{segment\_rankings} & function & Optimal segmentation of a sequence of rankings into stable regimes \\
-\code{change\_score} & function & Normalized SRD between the mean-rank consensus of window rankings before and after every time point \\
+\code{change\_score} & function & Scaled SRD between the mean-rank consensus of window rankings before and after every time point \\
 \code{local\_srd\_profile} & function & Sliding-window SRD along the reference \\
 \code{displacement\_segmentation} & function & Segments of the reference range with homogeneous displacement of one solution \\
 \code{srd\_map} & function & Classical MDS map of the solutions and the reference (columns dim1, dim2; the reference is centred) \\
-\code{constellation} & function & Polar SRD constellation: radius = normalized SRD from the reference, angle = signed deviation angle \\
+\code{constellation} & function & Polar SRD constellation: radius = scaled SRD from the reference, angle = signed deviation angle \\
 \code{rank\_profile} & function & Long table (object, solution, rank, reference rank, difference) for bump charts and further analysis \\
 \code{soft\_srd} & function & SRD on soft ranks (expected ranks under Gaussian error with relative standard deviation sigma) \\
 \code{srd\_linkage} & function & Hierarchical clustering of the solutions; returns (linkage matrix, labels) \\
 \code{srd\_clusters} & function & Flat clusters (labels 1..k) of the solutions from the hierarchical tree \\
 \code{representative\_solutions} & function & The k most representative solutions (medoids) and the group of every solution \\
 \code{similarity\_groups} & function & Pairs of solutions whose mutual SRD is significantly small (better than random at level alpha) \\
-\code{object\_influence} & function & Leave-one-object-out influence on the normalized SRD values \\
+\code{object\_influence} & function & Leave-one-object-out influence on the scaled SRD values \\
 \code{reference\_sensitivity} & function & SRD of every solution under several references and the concordance of the resulting orders \\
 \code{noise\_robustness} & function & Stability of the SRD order under Gaussian noise added to every value \\
 \code{power\_analysis} & function & Probability that a solution is found better than random (below XX1) by CRRN \\
@@ -154,10 +154,10 @@ Name & Kind & Description \\\midrule\endfirsthead
 \code{crrn} & function & Comparison of ranks with random numbers (randomization test of SRD) \\
 \code{CVResult} & class & Cross-validated SRD values \\
 \code{cross\_validate} & function & Cross-validated SRD values \\
-\code{bootstrap\_srd} & function & Percentile bootstrap confidence intervals of the normalized SRD values (rows resampled) \\
+\code{bootstrap\_srd} & function & Percentile bootstrap confidence intervals of the scaled SRD values (rows resampled) \\
 \code{compact\_letters} & function & Compact letter display by the insert-and-absorb algorithm (Piepho, 2004) \\
-\code{classify} & function & Verdicts (similar/random/reversed) of normalized SRD values for n objects without ties \\
-\code{percentile\_table} & function & Exact XX1, Q1, Med, Q3 and XX19 points (normalized) of SRD without ties for a range of n \\
+\code{classify} & function & Verdicts (similar/random/reversed) of scaled SRD values for n objects without ties \\
+\code{percentile\_table} & function & Exact 5\%, 25\%, 50\%, 75\% and 95\% points (scaled SRD) without ties for a range of n \\
 \code{PERCENTILES} & constant & dict constant \\
 \code{VERDICTS} & constant & tuple constant \\
 \end{longtable}
@@ -182,6 +182,7 @@ Name & Kind & Description \\\midrule\endfirsthead
 \bottomrule\endfoot
 \code{footrule} & function & Spearman's footrule (SRD): sum of absolute rank differences \\
 \code{spearman} & function & Sum of squared rank differences (the numerator of Spearman's rho) \\
+\code{euclidean} & function & Euclidean ($L_2$) rank distance, the square root of the Spearman distance (a metric) \\
 \code{kendall} & function & Kendall (Kemeny) distance: discordant pairs, and 1/2 for every pair tied in exactly one ranking \\
 \code{cayley} & function & Cayley distance: minimum number of transpositions turning one ranking into the other \\
 \code{ulam} & function & Ulam distance: n minus the length of the longest increasing subsequence \\
@@ -190,6 +191,8 @@ Name & Kind & Description \\\midrule\endfirsthead
 \code{lp\_distance} & function & The $L_p$ rank distance (sum |r - q|\textasciicircum{}p)\textasciicircum{}(1/p) as a function \\
 \code{topk\_footrule} & function & Footrule between two top-\emph{k} lists with location parameter $\ell$ (Fagin et al., 2003) \\
 \code{cayley\_footrule} & function & Convex combination of the normalized footrule and Cayley distances (between 0 and 1) \\
+\code{correlation\_distance} & function & A distance derived from a rank correlation coefficient, as a function f(r, q) \\
+\code{check\_metric} & function & Brute-force check of the metric axioms of a rank distance for small n \\
 \code{get\_distance} & function & Return (function, name) for a distance name or callable \\
 \code{distance\_max} & function & Largest value of a rank distance for n objects without ties (normalizing constant) \\
 \code{distance\_matrix} & function & Pairwise distance matrix between the columns of a rank matrix \\
@@ -404,7 +407,7 @@ Name & Kind & Description \\\midrule\endfirsthead
 \code{segment\_costs} & function & Cost matrix C[a, b] = summed footrule of the rankings R[a:b] from their consensus \\
 \code{RankingSegmentation} & class & Result of segment\_rankings \\
 \code{segment\_rankings} & function & Optimal segmentation of a sequence of rankings into stable regimes \\
-\code{change\_score} & function & Normalized SRD between the mean-rank consensus of window rankings before and after every time point \\
+\code{change\_score} & function & Scaled SRD between the mean-rank consensus of window rankings before and after every time point \\
 \code{local\_srd\_profile} & function & Sliding-window SRD along the reference \\
 \code{piecewise\_constant} & function & Least-squares optimal piecewise-constant segmentation of a 1-D signal (boundaries, segment means) \\
 \code{displacement\_segmentation} & function & Segments of the reference range with homogeneous displacement of one solution \\
@@ -417,7 +420,7 @@ Name & Kind & Description \\\midrule\endfirsthead
 \bottomrule\endfoot
 \code{classical\_mds} & function & Classical (Torgerson) MDS of a distance matrix; coordinates and eigenvalues \\
 \code{srd\_map} & function & Classical MDS map of the solutions and the reference (columns dim1, dim2; the reference is centred) \\
-\code{constellation} & function & Polar SRD constellation: radius = normalized SRD from the reference, angle = signed deviation angle \\
+\code{constellation} & function & Polar SRD constellation: radius = scaled SRD from the reference, angle = signed deviation angle \\
 \code{rank\_profile} & function & Long table (object, solution, rank, reference rank, difference) for bump charts and further analysis \\
 \code{soft\_srd} & function & SRD on soft ranks (expected ranks under Gaussian error with relative standard deviation sigma) \\
 \code{srd\_fingerprint} & function & Per-object contribution profile of every solution (objects x solutions), optionally as shares of SRD \\
@@ -442,9 +445,9 @@ Name & Kind & Description \\\midrule\endfirsthead
 \toprule Name & Kind & Description \\\midrule\endhead
 \bottomrule\endfoot
 \code{kendall\_w} & function & Kendall's coefficient of concordance of rankings in the columns of orders (rows = items) \\
-\code{object\_influence} & function & Leave-one-object-out influence on the normalized SRD values \\
+\code{object\_influence} & function & Leave-one-object-out influence on the scaled SRD values \\
 \code{reference\_sensitivity} & function & SRD of every solution under several references and the concordance of the resulting orders \\
-\code{tie\_sensitivity} & function & Normalized SRD under different tie conventions \\
+\code{tie\_sensitivity} & function & Scaled SRD under different tie conventions \\
 \code{noise\_robustness} & function & Stability of the SRD order under Gaussian noise added to every value \\
 \code{power\_analysis} & function & Probability that a solution is found better than random (below XX1) by CRRN \\
 \code{required\_n} & function & Smallest number of objects for which a solution with correlation rho is detected with the given power \\
@@ -482,6 +485,9 @@ Name & Kind & Description \\\midrule\endfirsthead
 \code{small\_example} & function & An illustrative table: five methods estimate a property of eight samples; the last vector is the reference \\
 \code{calibration\_merits} & function & Merits of ridge-regression calibration models along the ridge path (rows = merits, columns = models) \\
 \code{outlier\_measures} & function & Outlier measures (rows) of simulated samples (columns) with planted outliers \\
+\code{load\_bundesliga} & function & Game statistics of the 18 Bundesliga teams in the 2020/21 season \\
+\code{load\_leiden\_ranking} & function & Indicators of the 1176 universities of the CWTS Leiden Ranking 2020 \\
+\code{LEIDEN\_GROUPS} & constant & dict constant \\
 \code{make\_method\_comparison} & function & Methods measuring a latent property with increasing noise \\
 \code{make\_ranking\_sequence} & function & A sequence of T rankings of n objects with regime changes at change\_points \\
 \code{make\_decision\_problem} & function & Alternatives on criteria driven by n\_groups latent factors \\
@@ -503,10 +509,10 @@ Name & Kind & Description \\\midrule\endfirsthead
 \code{plot\_cv} & function & Box plots of cross-validated SRD values in the order of their medians \\
 \code{plot\_cd} & function & Critical difference diagram (Dem\v{s}ar, 2006) from friedman \\
 \code{plot\_anova\_means} & function & Means with 95\% confidence intervals of the SRD values by factor (and lines by by) \\
-\code{plot\_influence} & function & Heatmap of the leave-one-object-out changes of the normalized SRD (largest absolute effects first) \\
+\code{plot\_influence} & function & Heatmap of the leave-one-object-out changes of the scaled SRD (largest absolute effects first) \\
 \code{plot\_power} & function & Power curves of the CRRN test (rows = n, columns = correlation with the reference) \\
 \code{plot\_srd\_map} & function & Scatter of an srd\_map embedding; the reference is a green star at the origin \\
-\code{plot\_constellation} & function & Polar SRD constellation: the reference at the centre, every solution at its exact normalized SRD \\
+\code{plot\_constellation} & function & Polar SRD constellation: the reference at the centre, every solution at its exact scaled SRD \\
 \code{plot\_dendrogram} & function & Dendrogram of the solutions from pairwise SRD-type dissimilarities \\
 \code{plot\_parallel} & function & Parallel coordinates of the ranks with SRD-based axis order (Ipkovich, H\'{e}berger and Abonyi, 2021) \\
 \code{plot\_local\_profile} & function & Sliding-window SRD of the solutions along the reference (output of local\_srd\_profile) \\

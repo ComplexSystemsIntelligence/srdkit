@@ -63,7 +63,7 @@ def anova(data: pd.DataFrame, response: str = "srd", factors=None, interactions:
     data : DataFrame
         Long table, one row per observation.
     response : str
-        Response column (normalized SRD values).
+        Response column (scaled SRD values).
     factors : list of str
         Factor columns; all object/categorical columns except the response by default.
     interactions : int, optional

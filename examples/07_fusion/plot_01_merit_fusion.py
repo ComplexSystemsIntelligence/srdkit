@@ -26,7 +26,7 @@ print("selected model:", out["best"])
 print("equivalent models:", out["equivalent"])
 # [/snippet:merits]
 
-fig, axs = plt.subplots(1, 2, figsize=(11, 4.0))
+fig, axs = plt.subplots(1, 2, figsize=(11, 5.0))
 viz.plot_srd(out["srd"], out["srd"].validate(), ax=axs[0], title="SRD of the candidate models")
 viz.plot_cv(out["cv"], ax=axs[1])
 fig.tight_layout()

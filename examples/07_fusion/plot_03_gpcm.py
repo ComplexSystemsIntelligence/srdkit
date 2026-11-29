@@ -6,7 +6,7 @@ GPCM (Rajkó and Héberger, 2001; Héberger and Rajkó, 2002) compares predictor
 pairwise against a response with a conditional exact test on the counts of
 object pairs in which each predictor follows or contradicts the response. It is
 a non-parametric companion of SRD; with the gold standard as response both give
-an ordering of the solutions (Andrić et al., 2015). With Williams' t test of two
+an ordering of the solutions (Andri\u0107 et al., 2015). With Williams' t test of two
 dependent correlations instead of the exact test, the probability-weighted
 ordering is the WtpW member of Héberger's (2026) consensus framework.
 """

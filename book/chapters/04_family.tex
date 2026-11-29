@@ -1,6 +1,6 @@
 \chapter{The SRD family}\label{ch:family}
 \begin{roadmap}
-SRD makes three choices: it transforms the data into ranks, it measures the disagreement with the reference by the footrule, and it treats every object and every rank position equally. Changing any of these choices gives a relative of SRD. This chapter goes through the family: other distances between rankings, weighted and top-$k$ versions, soft ranks for noisy data, the value-based DnE and DnM that leave the ranks altogether, and the utility-based uSRD that makes the transformation and the reference explicit decisions. For every member the question is the same: what does it gain, what does it give up, and how is it validated?
+SRD makes three choices: it transforms the data into ranks (mid-ranks for ties), it measures the disagreement with the reference by the sum of absolute rank differences --- the city-block distance of the rank vectors, which is Spearman's footrule when there are no ties --- and it treats every object and every rank position equally. Changing any of these choices gives a relative of SRD. This chapter goes through the family: other distances between rankings, weighted and top-$k$ versions, soft ranks for noisy data, the value-based DnE and DnM that leave the ranks altogether, and the utility-based uSRD that makes the transformation and the reference explicit decisions. For every member the question is the same: what does it gain, what does it give up, and how is it validated?
 \end{roadmap}
 
 \section{Other distances between rankings}\label{sec:fam:distances}
@@ -8,14 +8,31 @@ SRD makes three choices: it transforms the data into ranks, it measures the disa
 The footrule is one of several classical distances between permutations \cite{diaconis:1977:footrule,mallows:1957:ranking}. With $\vr$ the ranks of a solution and $\vq$ those of the reference,
 \begin{itemize}
 \item the \textbf{footrule} $\sum_i\abs{r_i-q_i}$ (SRD) weighs a displacement by its size;
-\item the \textbf{Spearman distance} $\sum_i(r_i-q_i)^2$ penalizes large displacements more;
-\item the \textbf{Kendall distance} counts the discordant pairs; a pair tied in exactly one of the rankings counts one half (Kemeny's convention \cite{kemeny:1959:mathematics});
+\item the \textbf{Spearman distance} $\sum_i(r_i-q_i)^2$ penalizes large displacements more, and its square root, the \textbf{Euclidean distance} of the rank vectors, is a metric;
+\item the \textbf{Kendall distance} counts the discordant pairs, the inversion number of the relative permutation \cite{koziol:2013:inversion}; a pair tied in exactly one of the rankings counts one half (Kemeny's convention \cite{kemeny:1959:mathematics});
 \item the \textbf{Cayley distance} is the least number of transpositions that turns one ranking into the other, $n$ minus the number of cycles of the relative permutation;
 \item the \textbf{Ulam distance} is $n$ minus the length of the longest increasing subsequence, the number of objects that have to be moved;
 \item the \textbf{Hamming distance} counts the misplaced objects, and the \textbf{Chebyshev distance} is the largest displacement.
 \end{itemize}
-All of them are available in \code{srd(..., distance=...)}, in \code{pairwise\_srd} and in \code{crrn}; \code{distances.distance\_max} gives the normalizing maxima. The distances respond to different kinds of error. In the example below one ranking has six local errors (neighbours swapped), the other a single global one (the first object moved to the end); the footrule and Kendall's distance see them as comparable, Cayley and Hamming find the local errors much worse, Ulam the global one.
+All of them are available in \code{srd(..., distance=...)}, in \code{pairwise\_srd} and in \code{crrn}; \code{distances.distance\_max} gives the maxima used for scaling. The distances respond to different kinds of error. In the example below one ranking has six local errors (neighbours swapped), the other a single global one (the first object moved to the end); the footrule and Kendall's distance see them as comparable, Cayley and Hamming find the local errors much worse, Ulam the global one.
 \pysnippet{examples/03_family/plot_01_rank_distances.py}{kinds}
+
+\paragraph{Distances from correlation coefficients.} A rank correlation coefficient $c$ ($\rho$ or $\tau$) can be turned into a distance in several ways, and the choices are not equivalent \cite{berry:1997:footrule}. The coefficients lie in $[-1,1]$; rescaled to $[0,1]$ as $(c+1)/2$, one minus the rescaled value is $(1-c)/2$, and $1-c$, $1-\abs{c}$ and $1-c^2$ are also in use. \Cref{tab:fam:corrdist} lists their properties. Without ties $1-\rho=6\sum_i d_i^2/(n(n^2-1))$ is proportional to the squared Euclidean distance of the rank vectors, and a squared Euclidean distance violates the triangle inequality; only $\sqrt{(1-\rho)/2}$ is a metric. $(1-\tau)/2$ is the number of discordant pairs divided by $n(n-1)/2$, the scaled Kendall distance, a metric for permutations; with ties the $\tau_b$ version loses the triangle inequality, while Kemeny's half-counting distance keeps it. $1-\abs{c}$ and $1-c^2$ measure the strength of association regardless of its sign: they give distance zero to a ranking and its reverse and are not metrics. \code{distances.correlation\_distance} implements all variants, and \code{distances.check\_metric} verifies the statements by brute force over all permutations ($n=5$) and all weak orders ($n=4$):
+\pysnippet{examples/03_family/plot_01_rank_distances.py}{metric}
+
+\begin{table}[htbp]\centering\small
+\caption{Distances derived from rank correlation coefficients. ``Metric'': non-negative, symmetric, zero only for identical rankings, triangle inequality; checked by \code{check\_metric} for all permutations of five and all weak orders of four objects. ``Triangle'': the triangle inequality is violated; ``reverse'': a ranking and its reverse are at distance zero.}\label{tab:fam:corrdist}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}lll@{}}\toprule
+distance & range & without ties & with ties\\\midrule
+SRD, $\sum_i\abs{d_i}$ & $[0,\lfloor n^2/2\rfloor]$ & metric & metric\\
+$\sum_i d_i^2$; $1-\rho$; $(1-\rho)/2$ & $[0,1]$ for $(1-\rho)/2$ & triangle & triangle\\
+$\sqrt{\sum_i d_i^2}$; $\sqrt{(1-\rho)/2}$ & $[0,1]$ for the latter & metric & metric\\
+$(1-\tau)/2$ & $[0,1]$ & metric & triangle ($\tau_b$)\\
+Kemeny distance & $[0,n(n-1)/2]$ & metric & metric\\
+$1-\abs{\rho}$; $1-\rho^2$ & $[0,1]$ & reverse, triangle & reverse, triangle\\
+$1-\abs{\tau}$; $1-\tau^2$ & $[0,1]$ & reverse & reverse, triangle\\
+\bottomrule\end{tabular}
+\end{table}
 
 Diaconis and Graham proved that the footrule $D$ and the Kendall distance $I$ satisfy $I\le D\le2I$ \cite{diaconis:1977:footrule}, which explains why SRD and Kendall's $\tau$ usually agree \cite{heberger:2012:qsrr,sipos:2018:cayley}; \cref{fig:fam:distances} shows the two pairwise matrices of a method comparison side by side. Sipos et al.\ proposed a convex combination of the Cayley distance and the footrule to capture both kinds of error \cite{sipos:2018:cayley} (\code{distances.cayley\_footrule}).
 
@@ -29,7 +46,7 @@ SRD treats every rank position alike. Many problems are top-heavy: in virtual sc
 \begin{equation}\label{eq:fam:weighted}
   w_i\,\abs{P(a)-P(b)},\qquad P(a)=\sum_{l\le a}\delta_l ,
 \end{equation}
-and mid-ranks are interpolated linearly. \code{weighted\_srd} offers uniform, linear, reciprocal and DCG position weights (the discount $1/\log_2(l+1)$ of discounted cumulative gain) and arbitrary object weights; with unit weights it is SRD. The normalization is new: instead of an approximate bound the weighted distance is divided by its \emph{largest attainable value}, which is a maximum-cost assignment of the solution's values to the reference positions and is found exactly by the Hungarian algorithm \cite{kuhn:1955:hungarian}. The top-$k$ footrule of Fagin, Kumar and Sivakumar \cite{fagin:2003:topk} ignores everything below position $k$; objects outside the top $k$ of one list are placed at a common location $\ell$ (by default $k+1$).
+and mid-ranks are interpolated linearly. \code{weighted\_srd} offers uniform, linear, reciprocal and DCG position weights (the discount $1/\log_2(l+1)$ of discounted cumulative gain) and arbitrary object weights; with unit weights it is SRD. The scaling is new: instead of an approximate bound the weighted distance is divided by its \emph{largest attainable value}, which is a maximum-cost assignment of the solution's values to the reference positions and is found exactly by the Hungarian algorithm \cite{kuhn:1955:hungarian}. The top-$k$ footrule of Fagin, Kumar and Sivakumar \cite{fagin:2003:topk} ignores everything below position $k$; objects outside the top $k$ of one list are placed at a common location $\ell$ (by default $k+1$).
 
 \pysnippet{examples/03_family/plot_02_weighted_and_topk.py}{weighted}
 The two simulated methods of the example have the same SRD; the DCG weights and the top-5 footrule separate the method that errs at the top from the one that errs at the bottom. Weights are a modelling decision, and Sziklai et al.\ \cite{sziklai:2026:rsrd} warn that they bring subjectivity into the comparison and reduce the power of the randomization test; the permutation null of \code{weighted\_srd(...).validate()} accounts for the weights exactly but cannot restore the lost power.
@@ -42,7 +59,7 @@ Ranks jump. Two solutions whose values differ by less than the measurement error
 \begin{equation}\label{eq:fam:soft}
   \E r_i = 1+\sum_{k\ne i}\Phi\!\left(\frac{x_i-x_k}{\sigma\sqrt2}\right),
 \end{equation}
-because $x_i-x_k$ then has standard deviation $\sigma\sqrt2$. The soft rank interpolates smoothly between the ordinary rank ($\sigma\to0$) and the mid-rank of a complete tie ($\sigma\to\infty$), and SRD on soft ranks is a continuous function of the data (new). \code{soft\_rank\_matrix} computes \cref{eq:fam:soft} with $\sigma$ relative to the range of every column; \code{srd(X, soft\_sigma=...)} and \code{soft\_srd} use it. Soft SRD is useful for sensitivity studies and as a smooth objective; the null distribution is obtained by permutation.
+where $\Phi$ is the standard normal distribution function: $\Phi\bigl((x_i-x_k)/(\sigma\sqrt2)\bigr)$ is the probability that the noisy value of object $i$ exceeds that of object $k$, because $x_i-x_k$ then has standard deviation $\sigma\sqrt2$. The kernel follows from the Gaussian error model; a logistic kernel, as used in differentiable sorting, would correspond to logistic errors and gives nearly the same soft ranks. The soft rank interpolates smoothly between the ordinary rank ($\sigma\to0$) and the mid-rank of a complete tie ($\sigma\to\infty$), and SRD on soft ranks is a continuous function of the data (new). \code{soft\_rank\_matrix} computes \cref{eq:fam:soft} with $\sigma$ relative to the range of every column; \code{srd(X, soft\_sigma=...)} and \code{soft\_srd} use it. Soft SRD is useful for sensitivity studies and as a smooth objective; the null distribution is obtained by permutation.
 
 \section{Leaving the ranks: DnE and DnM}\label{sec:fam:value}
 
@@ -69,11 +86,11 @@ both between 0 and 1 \cite{heberger:2026:dne}. The columns are compared with the
 
 The permutations of the ranks have no counterpart for real values. H\'eberger fills the interval $[T_{\min},T_{\max}]$ with uniformly distributed random numbers: a random column is drawn many times, its DnE and DnM against the fixed reference are computed, and the empirical distribution takes the place of the exact SRD distribution \cite{heberger:2026:dne}. Half a million random columns make the error of the 5\% limit negligible, and even a thousand suffice when the limit is read from the cumulative frequencies. The distributions are slightly distorted: over sixteen data sets the median of DnE was about 54\% and that of DnM about 46\%, against the 50\% that a symmetric distribution would give, while the median of the exact SRD distribution was close to its asymptotic value of two thirds. Because only the 5\% point is used for the decision, the distortion does not affect the test. \code{value\_crrn} (and \code{validate()} of a value-based result) implements this test; as an addition, \code{value\_null(method="permutation")} reassigns the column's own values to the rows at random, which keeps their empirical distribution and is exact by enumeration for up to eight objects (\cref{fig:fam:valuenull}).
 
-The interpretation of the upper tail changes. For SRD a value above XX19 means a reversed ranking. For DnE and DnM it means a column that lies unusually far from the reference --- a rare, outlying column --- because the measures do not know the direction of the deviation \cite{heberger:2026:dne}.
+The interpretation of the upper tail changes. For SRD a value above the 95\% point (XX19) means a reversed ranking. For DnE and DnM it means a column that lies unusually far from the reference --- a rare, outlying column --- because the measures do not know the direction of the deviation \cite{heberger:2026:dne}.
 
 \pysnippet{examples/03_family/plot_03_dne_dnm.py}{dne}
 
-\exfig{03_family/plot_03_dne_dnm_1}[SRD and DnE of nine MCDM methods]{SRD (left) and DnE (right) of nine simulated MCDM methods ranking five alternatives, reference: row average. The bars are the normalized values in percent; the curve is the cumulative null distribution with the XX1, Med and XX19 lines. DnE spreads the methods out where SRD produces ties.}{fam:dne}
+\exfig{03_family/plot_03_dne_dnm_1}[SRD and DnE of nine MCDM methods]{SRD (left) and DnE (right) of nine simulated MCDM methods ranking five alternatives, reference: row average. The bars are the scaled values in percent; the curve is the cumulative null distribution with the XX1, Med and XX19 lines. DnE spreads the methods out where SRD produces ties.}{fam:dne}
 
 \exfig[0.7\textwidth]{03_family/plot_03_dne_dnm_2}[Null distributions of DnE/DnM]{Cumulative null distributions of DnM for the data of \cref{fig:fam:dne}: uniform filling of $[T_{\min},T_{\max}]$ (H\'eberger's randomization test) and the exact permutation distribution of one column's values (new).}{fam:valuenull}
 
@@ -105,7 +122,7 @@ Needs a common scale & no & yes & yes\\
 Separates equal-SRD solutions & --- & yes & yes\\
 Works with a constant benchmark & no & yes & yes\\
 Randomization test & exact & uniform fill & uniform fill\\
-Above XX19 means & reversed ranking & outlying column & outlying column\\
+Above the 95\% point means & reversed ranking & outlying column & outlying column\\
 Robust to a single outlier & largely & no & partly\\
 Cross-validation, Wilcoxon, ANOVA & yes & yes & yes\\\bottomrule
 \end{tabular}
@@ -129,5 +146,5 @@ The paper analysed greenhouse-gas emission indicators of countries. The example 
 \exfig{04_decision/plot_01_usrd_emissions_2}[Utility functions and uSRD]{Left: three utilities of energy emissions (reversed, so that low emission is desirable). Right: uSRD of the six utilities against their additive aggregate, the clean development utility.}{fam:usrd}
 
 \begin{summarybox}{The SRD family}
-Other rank distances (Spearman, Kendall, Cayley, Ulam, Hamming, Chebyshev) respond to different kinds of error and have exact null distributions where classical combinatorics provides them. Weighted and top-$k$ footrules emphasize the top of the ranking at the price of subjectivity and power; their exact normalization comes from a maximum-cost assignment. Soft ranks make SRD continuous under measurement error. DnE and DnM keep the randomization test and the cross-validation of SRD while discriminating more finely and working with unrankable benchmarks, but they need a common scale, read the upper tail as outliers rather than reversals, and are sensitive to single outliers. uSRD makes the transformation and the reference explicit utility functions.
+Other rank distances (Spearman, Kendall, Cayley, Ulam, Hamming, Chebyshev) respond to different kinds of error and have exact null distributions where classical combinatorics provides them. Weighted and top-$k$ footrules emphasize the top of the ranking at the price of subjectivity and power; their exact scaling comes from a maximum-cost assignment. Soft ranks make SRD continuous under measurement error. DnE and DnM keep the randomization test and the cross-validation of SRD while discriminating more finely and working with unrankable benchmarks, but they need a common scale, read the upper tail as outliers rather than reversals, and are sensitive to single outliers. uSRD makes the transformation and the reference explicit utility functions.
 \end{summarybox}

@@ -43,9 +43,9 @@ def kendall_w(orders: pd.DataFrame) -> float:
 
 
 def object_influence(X, reference="mean", ties: str = "average") -> dict:
-    """Leave-one-object-out influence on the normalized SRD values.
+    """Leave-one-object-out influence on the scaled SRD values.
 
-    Returns ``delta`` (objects x solutions: change of normalized SRD when the
+    Returns ``delta`` (objects x solutions: change of scaled SRD when the
     object is removed), ``order_changes`` (number of pairs of solutions whose order
     flips) and ``best_changes`` (whether the best solution changes).
     """
@@ -83,7 +83,7 @@ def reference_sensitivity(X, references=("mean", "median", "min", "max", "borda"
 
 
 def tie_sensitivity(X, reference="mean", methods=("average", "min", "max", "dense")) -> pd.DataFrame:
-    """Normalized SRD under different tie conventions."""
+    """Scaled SRD under different tie conventions."""
     df = as_frame(X)
     return pd.DataFrame({m: srd(df, reference=reference, ties=m).normalized for m in methods})
 
@@ -94,7 +94,7 @@ def noise_robustness(X, reference="mean", noise: float = 0.05, n_rep: int = 500,
     ``noise`` is the standard deviation as a fraction of each column's standard
     deviation. Returns the probability that each solution is the best, the mean
     and standard deviation of its rank among the solutions, and the distribution of
-    its normalized SRD.
+    its scaled SRD.
     """
     df = as_frame(X)
     rng = as_rng(random_state)
@@ -162,7 +162,7 @@ def reduce_criteria(X, reference="mean", tolerance: float = 0.05, min_keep: int 
     """Greedy backward elimination of criteria that do not change the fused reference.
 
     In every step the criterion whose removal changes the ranking of the reference
-    least (normalized SRD between the reduced and the full reference) is dropped,
+    least (scaled SRD between the reduced and the full reference) is dropped,
     as long as that change stays below ``tolerance``. Returns the kept criteria and
     the elimination path.
     """

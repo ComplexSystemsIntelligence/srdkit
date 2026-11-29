@@ -23,7 +23,7 @@
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 9</span><br/><a id="x11-810009"></a>Diagnostics, simplification and reporting</h2>
+<h2 class="chapterHead"><span class="titlemark">Chapter 9</span><br/><a id="x11-870009"></a>Diagnostics, simplification and reporting</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   An SRD ordering is only as trustworthy as its stability under the choices and
 perturbations it depends on: a few influential objects, the rule that fused the
@@ -34,21 +34,21 @@ that bundles the standard analysis. It closes with a checklist for SRD
 studies.
 </p>
 </div>
-<h3 class="sectionHead"><span class="titlemark">9.1   </span> <a id="x11-820009.1"></a>Influence and sensitivity</h3>
-<!-- l. 8 --><p class="noindent"><span class="paragraphHead"><a id="x11-83000"></a><span class="ec-lmbx-10x-x-109">Influential objects.</span></span>
+<h3 class="sectionHead"><span class="titlemark">9.1   </span> <a id="x11-880009.1"></a>Influence and sensitivity</h3>
+<!-- l. 8 --><p class="noindent"><span class="paragraphHead"><a id="x11-89000"></a><span class="ec-lmbx-10x-x-109">Influential objects.</span></span>
 <span class="ec-lmtt-10x-x-109">object_influence</span> leaves out every object in turn and records how much
 each SRD value changes and whether the order of the solutions changes. A
 conclusion that rests on one or two objects deserves suspicion; the influence
-matrix (<span class="ec-lmtt-10x-x-109">viz.plot_influence</span>) shows which objects they are (fig. <a href="#x11-85009r1">9.1</a>).
-</p><!-- l. 9 --><pre class="lstinputlisting" id="listing-34"><span class="label"><a id="x11-83002r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">inf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.object_influence(X, reference=truth)</span> 
-</span><span class="label"><a id="x11-83003r23"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">objects</span></span><span style="color:#008662"> <span class="ec-lmtt-9">that change the order:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">inf[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">order_changes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">][</span></span><span style="color:#000000"><span class="ec-lmtt-9">inf</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">order_changes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt; 0].to_dict())</span></span>
+matrix (<span class="ec-lmtt-10x-x-109">viz.plot_influence</span>) shows which objects they are (fig. <a href="#x11-91009r1">9.1</a>).
+</p><!-- l. 9 --><pre class="lstinputlisting" id="listing-41"><span class="label"><a id="x11-89002r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">inf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.object_influence(X, reference=truth)</span> 
+</span><span class="label"><a id="x11-89003r23"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">objects</span></span><span style="color:#008662"> <span class="ec-lmtt-9">that change the order:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">inf[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">order_changes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">][</span></span><span style="color:#000000"><span class="ec-lmtt-9">inf</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">order_changes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt; 0].to_dict())</span></span>
    </pre>
-<!-- l. 11 --><p class="noindent"><span class="paragraphHead"><a id="x11-84000"></a><span class="ec-lmbx-10x-x-109">The reference rule.</span></span>
+<!-- l. 11 --><p class="noindent"><span class="paragraphHead"><a id="x11-90000"></a><span class="ec-lmbx-10x-x-109">The reference rule.</span></span>
    When the reference is fused from the data, the choice of the rule is part of the
 analysis. <span class="ec-lmtt-10x-x-109">reference_sensitivity</span> computes SRD under several references (mean,
 median, minimum, maximum, mean rank, footrule consensus) and summarizes
 the agreement of the resulting orders by Kendall’s coefficient of concordance
-<!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> [<a id="x11-84001"></a><a href="bibliography.html#cite.0@kendall:1939:mrankings">67</a>];
+<!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> [<a id="x11-90001"></a><a href="bibliography.html#cite.0@kendall:1939:mrankings">72</a>];
                                                                      
 
                                                                      
@@ -57,105 +57,106 @@ close to one means that the conclusion does not depend on the rule. Tie
 conventions are checked by <span class="ec-lmtt-10x-x-109">diagnostics.tie_sensitivity</span> in the same
 way.
 </p>
-<!-- l. 13 --><p class="noindent"><span class="paragraphHead"><a id="x11-85000"></a><span class="ec-lmbx-10x-x-109">Measurement noise.</span></span>
+<!-- l. 13 --><p class="noindent"><span class="paragraphHead"><a id="x11-91000"></a><span class="ec-lmbx-10x-x-109">Measurement noise.</span></span>
 <span class="ec-lmtt-10x-x-109">noise_robustness</span> perturbs the data with Gaussian noise proportional to the
 spread of every column and reports, for every solution, the distribution of its
 SRD, its rank stability, and the probability that the best solution stays best.
-</p><!-- l. 14 --><pre class="lstinputlisting" id="listing-35"><span class="label"><a id="x11-85002r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.reference_sensitivity(X)</span> 
-</span><span class="label"><a id="x11-85003r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">srd</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x11-85004r32"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Kendall</span></span><span style="color:#008662"><span class="ec-lmtt-9">’</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"> <span class="ec-lmtt-9">W:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kendall_w</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span> 
-</span><span class="label"><a id="x11-85005r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">nr</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.noise_robustness(X, reference=truth, noise=0.1, n_rep=300, random_state=0)</span> 
-</span><span class="label"><a id="x11-85006r34"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">nr</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">table</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+</p><!-- l. 14 --><pre class="lstinputlisting" id="listing-42"><span class="label"><a id="x11-91002r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.reference_sensitivity(X)</span> 
+</span><span class="label"><a id="x11-91003r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">srd</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-91004r32"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Kendall</span></span><span style="color:#008662"><span class="ec-lmtt-9">’</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"> <span class="ec-lmtt-9">W:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kendall_w</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span> 
+</span><span class="label"><a id="x11-91005r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">nr</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.noise_robustness(X, reference=truth, noise=0.1, n_rep=300, random_state=0)</span> 
+</span><span class="label"><a id="x11-91006r34"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">nr</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">table</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
 <figure class="figure">
-<!-- l. 16 --><p class="noindent"><img alt="Figure 9.1" class="exfig" src="figures/08_diagnostics/plot_01_influence_sensitivity_1.png"/> <a id="x11-85009r1"></a>
+<!-- l. 16 --><p class="noindent"><img alt="Figure 9.1" class="exfig" src="figures/08_diagnostics/plot_01_influence_sensitivity_1.png"/> <a id="x11-91009r1"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.1. </span></span><span class="content"><span class="ec-lmr-10">Five simulated methods of similar quality (20 objects). Left: change
-of the normalized SRD values when each object is left out (twelve most influential
-objects). Right: SRD values under 10% measurement noise.</span> </span></figcaption><!-- tex4ht:label?: x11-85009r1  -->
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.1. </span></span><span class="content"><span class="ec-lmr-10">Five simulated methods of similar quality (20 objects). Left: change of
+the scaled SRD values when each object is left out (twelve most influential objects).
+Right: SRD values under 10% measurement noise.</span> </span></figcaption><!-- tex4ht:label?: x11-91009r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/08_diagnostics/plot_01_influence_sensitivity.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_diagnostics/plot_01_influence_sensitivity.html" target="_blank" rel="noopener">Example <code>plot_01_influence_sensitivity.py</code> in the gallery</a></p></figure>
-<!-- l. 18 --><p class="noindent"><span class="paragraphHead"><a id="x11-86000"></a><span class="ec-lmbx-10x-x-109">Power.</span></span>
-   A “random” verdict may simply mean too few objects. Section <a href="03-validation.html#x5-390003.6">3.6</a> gives the
+<!-- l. 18 --><p class="noindent"><span class="paragraphHead"><a id="x11-92000"></a><span class="ec-lmbx-10x-x-109">Power.</span></span>
+   A “random” verdict may simply mean too few objects. Section <a href="03-validation.html#x5-400003.6">3.6</a> gives the
 power of CRRN as a function of the number of objects and of the correlation
 with the reference; <span class="ec-lmtt-10x-x-109">diagnostics.required_n</span> tells how many objects a planned
 comparison needs.
 </p><!-- l. 20 --><p class="noindent">
 </p>
-<h3 class="sectionHead"><span class="titlemark">9.2   </span> <a id="x11-870009.2"></a>Simplification: fewer criteria</h3>
+<h3 class="sectionHead"><span class="titlemark">9.2   </span> <a id="x11-930009.2"></a>Simplification: fewer criteria</h3>
 <!-- l. 22 --><p class="noindent">A decision problem with many criteria is easier to communicate when the criteria
 that do not change the fused reference are removed. <span class="ec-lmtt-10x-x-109">reduce_criteria</span>
-eliminates criteria greedily: at every step it drops the criterion whose removal
-changes the reference ranking least, measured by the normalized SRD
+eliminates criteria greedily: at every step it drops the criterion whose
+removal changes the reference ranking least, measured by the scaled SRD
 between the references with and without it, and it stops when the change
-would exceed a tolerance. In the spirit of P-PFA (section <a href="05-srd-in-decision-making.html#x7-560005.2">5.2</a>) and of
-the SRD-based selection of objectives before NMF (section <a href="05-srd-in-decision-making.html#x7-570005.3">5.3</a>), the
+would exceed a tolerance. In the spirit of P-PFA (section <a href="05-srd-in-decision-making.html#x7-590005.2">5.2</a>) and of
+the SRD-based selection of objectives before NMF (section <a href="05-srd-in-decision-making.html#x7-600005.3">5.3</a>), the
 result is a smaller set of criteria with essentially the same consensus.
-</p><!-- l. 23 --><pre class="lstinputlisting" id="listing-36"><span class="label"><a id="x11-87002r18"></a></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.datasets.make_decision_problem(n_alternatives=40, n_criteria=12, n_groups=3, random_state=2)</span> 
-</span><span class="label"><a id="x11-87003r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">red</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.reduce_criteria(D, reference=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">tolerance=0.15)</span> 
-</span><span class="label"><a id="x11-87004r20"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kept</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">red[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kept</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
-<span class="label"><a id="x11-87005r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">red</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">path</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+</p><!-- l. 23 --><pre class="lstinputlisting" id="listing-43"><span class="label"><a id="x11-93002r18"></a></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.datasets.make_decision_problem(n_alternatives=40, n_criteria=12, n_groups=3, random_state=2)</span> 
+</span><span class="label"><a id="x11-93003r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">red</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.reduce_criteria(D, reference=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">tolerance=0.15)</span> 
+</span><span class="label"><a id="x11-93004r20"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kept</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">red[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kept</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x11-93005r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">red</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">path</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
 <!-- l. 25 --><p class="noindent">
 </p>
-<h3 class="sectionHead"><span class="titlemark">9.3   </span> <a id="x11-880009.3"></a>The one-call report</h3>
+<h3 class="sectionHead"><span class="titlemark">9.3   </span> <a id="x11-940009.3"></a>The one-call report</h3>
 <!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10x-x-109">analyze</span> runs the standard analysis in one call: SRD, the exact CRRN test,
 eight-fold cross-validation with Wilcoxon tests of neighbouring solutions
 and the compact letter display. The returned <span class="ec-lmtt-10x-x-109">SRDReport</span> prints as text,
-exports Markdown and HTML, and draws a summary figure (fig. <a href="#x11-88008r2">9.2</a>).
-</p><!-- l. 28 --><pre class="lstinputlisting" id="listing-37"><span class="label"><a id="x11-88002r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = sk.datasets.small_example()</span> 
-</span><span class="label"><a id="x11-88003r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rep</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.analyze(X, reference=y)</span> 
-</span><span class="label"><a id="x11-88004r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rep</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_markdown</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x11-88005r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= rep.plot()</span></span>
+exports Markdown and HTML, and draws a summary figure (fig. <a href="#x11-94008r2">9.2</a>).
+</p><!-- l. 28 --><pre class="lstinputlisting" id="listing-44"><span class="label"><a id="x11-94002r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = sk.datasets.small_example()</span> 
+</span><span class="label"><a id="x11-94003r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rep</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.analyze(X, reference=y)</span> 
+</span><span class="label"><a id="x11-94004r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rep</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_markdown</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-94005r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= rep.plot()</span></span>
    </pre>
 <figure class="figure">
-<!-- l. 30 --><p class="noindent"><img alt="Figure 9.2" class="exfig" src="figures/08_diagnostics/plot_02_reduction_and_report_1.png"/> <a id="x11-88008r2"></a>
+<!-- l. 30 --><p class="noindent"><img alt="Figure 9.2" class="exfig" src="figures/08_diagnostics/plot_02_reduction_and_report_1.png"/> <a id="x11-94008r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.2. </span></span><span class="content"><span class="ec-lmr-10">Summary figure of </span><span class="ec-lmtt-10">analyze</span> <span class="ec-lmr-10">for the illustrative example: SRD plot
 with CRRN verdicts, cross-validated SRD values with Wilcoxon tests, and the letter
-display.</span> </span></figcaption><!-- tex4ht:label?: x11-88008r2  -->
+display.</span> </span></figcaption><!-- tex4ht:label?: x11-94008r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/08_diagnostics/plot_02_reduction_and_report.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_diagnostics/plot_02_reduction_and_report.html" target="_blank" rel="noopener">Example <code>plot_02_reduction_and_report.py</code> in the gallery</a></p></figure>
-<h3 class="sectionHead"><span class="titlemark">9.4   </span> <a id="x11-890009.4"></a>A checklist for SRD studies</h3>
+<h3 class="sectionHead"><span class="titlemark">9.4   </span> <a id="x11-950009.4"></a>A checklist for SRD studies</h3>
 <!-- l. 34 --><p class="noindent">The following list collects the decisions and checks discussed in the book; it can
 serve as a template for the methods section of an SRD study.
      </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Orientation.  </span>What  are  the  objects  (rows)  and  the  solutions
      (columns)?  Would  the  transposed  problem  also  be  meaningful
-     (section <a href="05-srd-in-decision-making.html#x7-540005.1">5.1</a>)?
+     (section <a href="05-srd-in-decision-making.html#x7-570005.1">5.1</a>)?
      </dd><dt class="enumerate-enumitem">
    2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Reference.  </span>Is  there  a  gold  standard?  If  not,  which  fusion  rule
      follows from the meaning of the rows: minimum for errors, maximum
      for  accuracies,  a  mixture,  mean,  median  or  a  consensus  ranking
-     (section <a href="02-foundations.html#x4-160002.3">2.3</a>)? Is the conclusion stable under other rules (section <a href="#x11-820009.1">9.1</a>)?
+     (section <a href="02-foundations.html#x4-160002.3">2.3</a>)? Is the conclusion stable under other rules (section <a href="#x11-880009.1">9.1</a>)?
      </dd><dt class="enumerate-enumitem">
    3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Transformation. </span>Are  ranks  appropriate,  or  does  the  size  of  the
-     differences matter (DnE, DnM, uSRD; sections <a href="04-the-srd-family.html#x6-450004.4">4.4</a> and <a href="04-the-srd-family.html#x6-520004.5">4.5</a>)? Are ties
+     differences matter (DnE, DnM, uSRD; sections <a href="04-the-srd-family.html#x6-480004.4">4.4</a> and <a href="04-the-srd-family.html#x6-550004.5">4.5</a>)? Are ties
      handled by mid-ranks?
      </dd><dt class="enumerate-enumitem">
    4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Randomization  test.  </span>Which  solutions  are  better  than  random,
      which are reversed? Use the exact distribution for the given tie pattern
-     (section <a href="03-validation.html#x5-300003.2">3.2</a>); report the number of objects and, if relevant, the power
-     (section <a href="03-validation.html#x5-390003.6">3.6</a>).
+     (section <a href="03-validation.html#x5-310003.2">3.2</a>); report the number of objects and, if relevant, the power
+     (section <a href="03-validation.html#x5-400003.6">3.6</a>).
      </dd><dt class="enumerate-enumitem">
    5. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Uncertainties. </span>Which cross-validation scheme and number of folds
      (eight folds with Wilcoxon’s test as the default, Alpaydin’s test when
-     false positives are costly; section <a href="03-validation.html#x5-350003.4">3.4</a>)? Are the differences significant,
+     false positives are costly; section <a href="03-validation.html#x5-360003.4">3.4</a>)? Are the differences significant,
      and how are multiple comparisons handled?
      </dd><dt class="enumerate-enumitem">
    6. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Design. </span>Do factors such as validation variant, preprocessing or metric
-     matter? Use SRD-ANOVA (section <a href="03-validation.html#x5-380003.5">3.5</a>).
+     matter? Use SRD-ANOVA (section <a href="03-validation.html#x5-390003.5">3.5</a>).
      </dd><dt class="enumerate-enumitem">
    7. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Consensus. </span>When several MCDM methods are involved, report a
-     tested consensus rather than one method’s ranking (section <a href="05-srd-in-decision-making.html#x7-620005.6">5.6</a>).
+     tested consensus rather than one method’s ranking (section <a href="05-srd-in-decision-making.html#x7-670005.7">5.7</a>).
      </dd><dt class="enumerate-enumitem">
    8. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Stability. </span>Do a few objects or measurement noise drive the result
-     (section <a href="#x11-820009.1">9.1</a>)?
+     (section <a href="#x11-880009.1">9.1</a>)?
                                                                      
 
                                                                      
      </dd><dt class="enumerate-enumitem">
-   9. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Visualization. </span>SRD plot with XX1, Med and XX19; heatmap or map
-     when the solutions form groups; parallel coordinates for many variables
-     (chapter <a href="06-visualization.html#x8-670006">6</a>).
+   9. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Visualization. </span>SRD plot with the 5% and 95% points (drawn as the
+     pairs of attainable values that bracket them) and the median; heatmap
+     or map when the solutions form groups; parallel coordinates for many
+     variables (chapter <a href="06-visualization.html#x8-730006">6</a>).
      </dd><dt class="enumerate-enumitem">
   10. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Reproducibility. </span>Report the software version, the reference rule, the
      tie convention, the null distribution and the random seeds.</dd></dl>
@@ -172,8 +173,8 @@ the decisions an SRD study should state.
 <!-- l. 36 --><p class="indent"> <a id="tailmain_webch9.html"></a> </p>
 <nav class='pager'><a class='prev' href='08-srd-as-a-fusion-tool.html'><small>Previous</small>SRD as a fusion tool</a><a class='next' href='a-api-reference.html'><small>Next</small>API reference</a></nav>
 </main>
-<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x11-820009.1'>9.1 Influence and sensitivity</a></li><li><a href='#x11-870009.2'>9.2 Simplification: fewer criteria</a></li><li><a href='#x11-880009.3'>9.3 The one-call report</a></li><li><a href='#x11-890009.4'>9.4 A checklist for SRD studies</a></li></ul></nav></aside>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x11-880009.1'>9.1 Influence and sensitivity</a></li><li><a href='#x11-930009.2'>9.2 Simplification: fewer criteria</a></li><li><a href='#x11-940009.3'>9.3 The one-call report</a></li><li><a href='#x11-950009.4'>9.4 A checklist for SRD studies</a></li></ul></nav></aside>
 </div>
-<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650551' target="_blank" rel="noopener">doi:10.5281/zenodo.24650551</a></footer>
+<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650550' target="_blank" rel="noopener">doi:10.5281/zenodo.24650550</a></footer>
 </body>
 </html>

@@ -4,7 +4,7 @@ Leaving the ranks: DnE and DnM
 
 Ranking discards the size of the differences. Héberger (2026) defined two
 value-based relatives of SRD: the sum of Euclidean distance differences (DnE)
-and the sum of absolute Manhattan distance differences (DnM), normalized by the
+and the sum of absolute Manhattan distance differences (DnM), scaled by the
 largest possible deviation of every row within the range of the extended matrix.
 Their randomization test fills that range with uniform random numbers. They
 discriminate more finely than SRD but need the columns on a common scale. Here
@@ -46,7 +46,7 @@ ve = sk.value_crrn(e, n_sim=100_000, random_state=0)
 print(ve.table.round(4))
 # [/snippet:dne]
 
-fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.6))
 viz.plot_srd(s, s.validate(), ax=axs[0], title="SRD")
 viz.plot_srd(e, ve, ax=axs[1], title="DnE")
 fig.tight_layout()

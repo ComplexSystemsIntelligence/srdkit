@@ -8,7 +8,7 @@ representations make that space visible:
   pairwise SRD matrix including the reference; distances on the map approximate
   the SRD values between any two solutions;
 * the **SRD constellation** (:func:`constellation`): a polar layout in which the
-  reference sits at the origin and every solution at its *exact* normalized SRD
+  reference sits at the origin and every solution at its *exact* scaled SRD
   from the reference (the radius); the angles are the deviation angles of
   Ipkovich, Héberger and Abonyi (2021), measured from the best solution and signed
   so that the planar distances reproduce the pairwise SRD values as well as
@@ -58,7 +58,7 @@ def srd_map(X, reference="mean", ties: str = "average", n_components: int = 2, d
 
 
 def constellation(X, reference="mean", ties: str = "average", anchor: str | None = None) -> pd.DataFrame:
-    """Polar SRD constellation: radius = normalized SRD from the reference, angle = signed deviation angle.
+    """Polar SRD constellation: radius = scaled SRD from the reference, angle = signed deviation angle.
 
     Returns a table with ``radius``, ``angle`` (degrees), ``x`` and ``y``; the
     reference is the origin. ``anchor`` (default: the best solution with a positive

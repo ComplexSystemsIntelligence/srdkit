@@ -99,17 +99,21 @@ two solutions differ.
 </p>
 <h3 class="sectionHead"><span class="titlemark">1.2   </span> <a id="x3-70001.2"></a>The method at work</h3>
 <!-- l. 22 --><p class="noindent">Figure <a href="#x3-7001r1">1.1</a> shows the classical SRD plot of a small, invented example: five
-methods estimate a property of eight samples whose reference values are known.
-Every method is a vertical line at its normalized SRD (in percent of
+methods estimate a property of eight samples whose reference values are
+known. Every method is a vertical line at its scaled SRD (in percent of
 <!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo><mo class="MathClass-rel" stretchy="false">=</mo> <mn>32</mn></mrow></math>), the
 height of the line repeating the value. Method M1 reproduces the order of the
 reference exactly; M2 swaps two neighbouring pairs; M3 is noisier; M4 is almost
-random; M5 reverses the order. The black curve is the cumulative distribution of
-SRD for random rankings of eight objects, computed exactly, and the dotted
-lines mark its 5%, 50% and 95% points (XX1, Med and XX19). M1, M2 and M3
-lie to the left of XX1: they are significantly closer to the reference than a
-random ranking. M4 lies between XX1 and XX19 and cannot be told
-from a random ranking. M5 lies beyond XX19: its ranking is significantly
+random; M5 reverses the order. The black curve is the cumulative distribution
+of SRD for random rankings of eight objects, computed exactly. The
+distribution is discrete — SRD takes only even values, here in steps of
+<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>32</mn></mrow></math> — so
+its 5% and 95% points (called XX1 and XX19 in the SRD literature) fall
+between two attainable values; each is drawn as a pair of dashed lines,
+and the dotted line is the median. M1, M2 and M3 lie to the left of the
+5% point: they are significantly closer to the reference than a random
+ranking. M4 lies between the 5% and 95% points and cannot be told from a
+random ranking. M5 lies beyond the 95% point: its ranking is significantly
 reversed.
 </p>
 <figure class="figure">
@@ -118,19 +122,20 @@ reversed.
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1. </span></span><span class="content"><span class="ec-lmr-10">The classical SRD plot of the illustrative example (eight samples, five
 methods, external reference). Lines are coloured by the verdict of the randomization
 test: better than random (blue), random (gray), reversed (vermilion). The black
-curve is the exact cumulative distribution of SRD for random rankings; XX1, Med
-and XX19 are its 5%, 50% and 95% points.</span> </span></figcaption><!-- tex4ht:label?: x3-7001r1  -->
+curve is the exact cumulative distribution of SRD for random rankings; the dashed
+pairs are the attainable values on both sides of its 5% and 95% points (XX1 and
+XX19), the dotted line its median.</span> </span></figcaption><!-- tex4ht:label?: x3-7001r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/01_basics/plot_01_first_srd.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_01_first_srd.html" target="_blank" rel="noopener">Example <code>plot_01_first_srd.py</code> in the gallery</a></p></figure>
-<!-- l. 26 --><p class="indent">   In <span class="ec-lmtt-10x-x-109">srdkit</span> the whole analysis takes three lines:  </p><!-- l. 27 --><pre class="lstinputlisting" id="listing-1"><span class="label"><a id="x3-7003r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = sk.datasets.small_example()</span> 
-</span><span class="label"><a id="x3-7004r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.srd(X, reference=y)</span>          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">an external reference (gold standard)</span> 
-</span><span class="label"><a id="x3-7005r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x3-7006r27"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ranks</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of M2:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.ranks[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">tolist</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x3-7007r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reference</span></span><span style="color:#008662"> <span class="ec-lmtt-9">ranks:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.reference_ranks.tolist())</span> 
-</span><span class="label"><a id="x3-7008r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"><span class="ec-lmtt-9">differences</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of M2:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.contributions[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">tolist</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+<!-- l. 26 --><p class="indent">   In <span class="ec-lmtt-10x-x-109">srdkit</span> the whole analysis takes three lines:  </p><!-- l. 27 --><pre class="lstinputlisting" id="listing-1"><span class="label"><a id="x3-7003r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = sk.datasets.small_example()</span> 
+</span><span class="label"><a id="x3-7004r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.srd(X, reference=y)</span>          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">an external reference (gold standard)</span> 
+</span><span class="label"><a id="x3-7005r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-7006r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ranks</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of M2:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.ranks[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">tolist</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-7007r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reference</span></span><span style="color:#008662"> <span class="ec-lmtt-9">ranks:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.reference_ranks.tolist())</span> 
+</span><span class="label"><a id="x3-7008r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"><span class="ec-lmtt-9">differences</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of M2:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.contributions[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">tolist</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
-<!-- l. 28 --><p class="noindent">and the randomization test and the plot two more:  </p><!-- l. 29 --><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x3-7012r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">val</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.validate()</span>                    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">comparison of ranks with random numbers</span> 
-</span><span class="label"><a id="x3-7013r42"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">val</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x3-7014r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ax</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= viz.plot_srd(res, val)</span></span>
+<!-- l. 28 --><p class="noindent">and the randomization test and the plot two more:  </p><!-- l. 29 --><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x3-7012r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">val</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.validate()</span>                    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">comparison of ranks with random numbers</span> 
+</span><span class="label"><a id="x3-7013r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">val</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-7014r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ax</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= viz.plot_srd(res, val)</span></span>
    </pre>
 <h3 class="sectionHead"><span class="titlemark">1.3   </span> <a id="x3-80001.3"></a>A short history of SRD</h3>
 <!-- l. 33 --><p class="noindent">SRD first appeared in analytical chemistry [<a id="x3-8001"></a><a href="bibliography.html#cite.0@heberger:2010:srd">1</a>], where comparing methods
@@ -308,213 +313,266 @@ detection</span> </p></td><td class="td11" id="TBL-2-21-2" style="text-align:lef
   [</span><a id="x3-8035"></a><a href="bibliography.html#cite.0@brownfield:2017:outliers"><span class="ec-lmr-10">11</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-21-3" style="text-align:left;">
 <!-- l. 56 --><p class="noindent"><span class="ec-lmtt-10">consensus_outliers</span> </p></td>
 </tr><tr id="TBL-2-22-"><td class="td01" id="TBL-2-22-1" style="text-align:left;">
-<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Cayley–footrule
-combination</span> </p></td><td class="td11" id="TBL-2-22-2" style="text-align:left;">
-<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Sipos
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Inversion
+numbers
+(Kendall
+distance)
+for
+method
+discrimination</span> </p></td><td class="td11" id="TBL-2-22-2" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Koziol
+  2013
+  [</span><a id="x3-8036"></a><a href="bibliography.html#cite.0@koziol:2013:inversion"><span class="ec-lmr-10">27</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-22-3" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10">distance="kendall"</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">kendall_null_exact</span> </p></td>
+</tr><tr id="TBL-2-23-"><td class="td01" id="TBL-2-23-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Cayley–footrule
+combination</span> </p></td><td class="td11" id="TBL-2-23-2" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Sipos
   et
   al. 2018
-  [</span><a id="x3-8036"></a><a href="bibliography.html#cite.0@sipos:2018:cayley"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-22-3" style="text-align:left;">
-<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10">distances.cayley_footrule</span> </p> </td>
-</tr><tr id="TBL-2-23-"><td class="td01" id="TBL-2-23-1" style="text-align:left;">
-<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Post-Pareto
-analysis</span> </p></td><td class="td11" id="TBL-2-23-2" style="text-align:left;">
-<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Lourenço
+  [</span><a id="x3-8037"></a><a href="bibliography.html#cite.0@sipos:2018:cayley"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-23-3" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10">distances.cayley_footrule</span> </p> </td>
+</tr><tr id="TBL-2-24-"><td class="td01" id="TBL-2-24-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Post-Pareto
+analysis</span> </p></td><td class="td11" id="TBL-2-24-2" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Lourenço
   and
   Lebensztajn
   2018
-  [</span><a id="x3-8037"></a><a href="bibliography.html#cite.0@lourenco:2018:postpareto"><span class="ec-lmr-10">13</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-23-3" style="text-align:left;">
-<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10">post_pareto_srd</span> </p></td>
-</tr><tr id="TBL-2-24-"><td class="td01" id="TBL-2-24-1" style="text-align:left;">
-<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">One-class
+  [</span><a id="x3-8038"></a><a href="bibliography.html#cite.0@lourenco:2018:postpareto"><span class="ec-lmr-10">13</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-24-3" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10">post_pareto_srd</span> </p></td>
+</tr><tr id="TBL-2-25-"><td class="td01" id="TBL-2-25-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">One-class
 decisions
 with
-ROC</span> </p></td><td class="td11" id="TBL-2-24-2" style="text-align:left;">
-<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Lemos
+ROC</span> </p></td><td class="td11" id="TBL-2-25-2" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">Lemos
   and
   Kalivas
   2020
-  [</span><a id="x3-8038"></a><a href="bibliography.html#cite.0@lemos:2020:oneclass"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-24-3" style="text-align:left;">
-<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10">srd_roc</span> </p></td>
-</tr><tr id="TBL-2-25-"><td class="td01" id="TBL-2-25-1" style="text-align:left;">
-<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">SRD
+  [</span><a id="x3-8039"></a><a href="bibliography.html#cite.0@lemos:2020:oneclass"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-25-3" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">srd_roc</span> </p></td>
+</tr><tr id="TBL-2-26-"><td class="td01" id="TBL-2-26-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">SRD
 as
 MCDM
 tool,
 transposed
-problem</span> </p></td><td class="td11" id="TBL-2-25-2" style="text-align:left;">
-<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">Gere
+problem</span> </p></td><td class="td11" id="TBL-2-26-2" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">Gere
   et
   al. 2021,
   2022
-  [</span><a id="x3-8039"></a><a href="bibliography.html#cite.0@gere:2021:foodchem"><span class="ec-lmr-10">20</span></a><span class="ec-lmr-10">,</span>
-<a id="x3-8040"></a><a href="bibliography.html#cite.0@gere:2022:nfl"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-25-3" style="text-align:left;">
-<!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">srd</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8040"></a><a href="bibliography.html#cite.0@gere:2021:foodchem"><span class="ec-lmr-10">20</span></a><span class="ec-lmr-10">,</span>
+<a id="x3-8041"></a><a href="bibliography.html#cite.0@gere:2022:nfl"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-26-3" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-10">srd</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">mcda_scores</span> </p></td>
-</tr><tr id="TBL-2-26-"><td class="td01" id="TBL-2-26-1" style="text-align:left;">
-<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">SRD-ordered
+</tr><tr id="TBL-2-27-"><td class="td01" id="TBL-2-27-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">SRD-ordered
 parallel
 coordinates,
 deviation
-angle</span> </p></td><td class="td11" id="TBL-2-26-2" style="text-align:left;">
-<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">Ipkovich,
+angle</span> </p></td><td class="td11" id="TBL-2-27-2" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">Ipkovich,
   Héberger
   and
   Abonyi
   2021
-  [</span><a id="x3-8041"></a><a href="bibliography.html#cite.0@ipkovich:2021:parcoord"><span class="ec-lmr-10">9</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-26-3" style="text-align:left;">
-<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-10">parcoord.angle_order</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8042"></a><a href="bibliography.html#cite.0@ipkovich:2021:parcoord"><span class="ec-lmr-10">9</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-27-3" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-10">parcoord.angle_order</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">viz.plot_parallel</span> </p></td>
-</tr><tr id="TBL-2-27-"><td class="td01" id="TBL-2-27-1" style="text-align:left;">
-<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">P-SRD,
+</tr><tr id="TBL-2-28-"><td class="td01" id="TBL-2-28-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">P-SRD,
 P-PFA,
 P-sPCA
-(Promethee–GAIA)</span> </p></td><td class="td11" id="TBL-2-27-2" style="text-align:left;">
-<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">Abonyi
-  et
-  al. 2022
-  [</span><a id="x3-8042"></a><a href="bibliography.html#cite.0@abonyi:2022:promethee"><span class="ec-lmr-10">7</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-27-3" style="text-align:left;">
-<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-10">p_srd</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">promethee.p_pfa</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">gaia</span> </p></td>
-</tr><tr id="TBL-2-28-"><td class="td01" id="TBL-2-28-1" style="text-align:left;">
-<!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">NMF-SRD
-many-objective
-ranking</span> </p></td><td class="td11" id="TBL-2-28-2" style="text-align:left;">
+(Promethee–GAIA)</span> </p></td><td class="td11" id="TBL-2-28-2" style="text-align:left;">
 <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Abonyi
   et
-  al. 2023
-  [</span><a id="x3-8043"></a><a href="bibliography.html#cite.0@abonyi:2023:nmf"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-28-3" style="text-align:left;">
-<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-10">nmf_srd_ranking</span> </p></td>
+  al. 2022
+  [</span><a id="x3-8043"></a><a href="bibliography.html#cite.0@abonyi:2022:promethee"><span class="ec-lmr-10">7</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-28-3" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-10">p_srd</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">promethee.p_pfa</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">gaia</span> </p></td>
 </tr><tr id="TBL-2-29-"><td class="td01" id="TBL-2-29-1" style="text-align:left;">
-<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">uSRD
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">NMF-SRD
+many-objective
+ranking,
+Leiden
+Ranking</span> </p></td><td class="td11" id="TBL-2-29-2" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">Abonyi
+  et
+  al. 2023
+  [</span><a id="x3-8044"></a><a href="bibliography.html#cite.0@abonyi:2023:nmf"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-29-3" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmtt-10">nmf_srd_ranking</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">datasets.load_leiden_ranking</span> </p> </td>
+</tr><tr id="TBL-2-30-"><td class="td01" id="TBL-2-30-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">uSRD
 (utility
-functions)</span> </p></td><td class="td11" id="TBL-2-29-2" style="text-align:left;">
-<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">Ipkovich
+functions)</span> </p></td><td class="td11" id="TBL-2-30-2" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Ipkovich
   et
   al. 2024
-  [</span><a id="x3-8044"></a><a href="bibliography.html#cite.0@ipkovich:2024:usrd"><span class="ec-lmr-10">6</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-29-3" style="text-align:left;">
-<!-- l. 64 --><p class="noindent"><span class="ec-lmtt-10">usrd</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8045"></a><a href="bibliography.html#cite.0@ipkovich:2024:usrd"><span class="ec-lmr-10">6</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-30-3" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmtt-10">usrd</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">utility</span> </p></td>
-</tr><tr id="TBL-2-30-"><td class="td01" id="TBL-2-30-1" style="text-align:left;">
-<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Dietterich,
+</tr><tr id="TBL-2-31-"><td class="td01" id="TBL-2-31-1" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Dietterich,
 Alpaydin,
 Wilcoxon
 CV
-tests</span> </p></td><td class="td11" id="TBL-2-30-2" style="text-align:left;">
-<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Sziklai,
+tests</span> </p></td><td class="td11" id="TBL-2-31-2" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Sziklai,
   Baranyi
   and
   Héberger
   2025
-  [</span><a id="x3-8045"></a><a href="bibliography.html#cite.0@sziklai:2025:cv"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-30-3" style="text-align:left;">
-<!-- l. 65 --><p class="noindent"><span class="ec-lmtt-10">cross_validate(scheme="5x2")</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8046"></a><a href="bibliography.html#cite.0@sziklai:2025:cv"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-31-3" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmtt-10">cross_validate(scheme="5x2")</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">CVResult.test</span> </p></td>
-</tr><tr id="TBL-2-31-"><td class="td01" id="TBL-2-31-1" style="text-align:left;">
-<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">DnE
+</tr><tr id="TBL-2-32-"><td class="td01" id="TBL-2-32-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">DnE
 and
 DnM
 (non-ranking
-SRD)</span> </p></td><td class="td11" id="TBL-2-31-2" style="text-align:left;">
-<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Héberger
+SRD)</span> </p></td><td class="td11" id="TBL-2-32-2" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">Héberger
   2026
-  [</span><a id="x3-8046"></a><a href="bibliography.html#cite.0@heberger:2026:dne"><span class="ec-lmr-10">5</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-31-3" style="text-align:left;">
-<!-- l. 66 --><p class="noindent"><span class="ec-lmtt-10">dne</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8047"></a><a href="bibliography.html#cite.0@heberger:2026:dne"><span class="ec-lmr-10">5</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-32-3" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmtt-10">dne</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">dnm</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">value_crrn</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">cross_validate(measure="dne")</span> </p> </td>
-</tr><tr id="TBL-2-32-"><td class="td01" id="TBL-2-32-1" style="text-align:left;">
-<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">COVAT
+</tr><tr id="TBL-2-33-"><td class="td01" id="TBL-2-33-1" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">COVAT
 heatmap
 (every
 solution
 as
-benchmark)</span> </p></td><td class="td11" id="TBL-2-32-2" style="text-align:left;">
-<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">Andrić
+benchmark)</span> </p></td><td class="td11" id="TBL-2-33-2" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">Andrić
   and
   Héberger
   2017
-  [</span><a id="x3-8047"></a><a href="bibliography.html#cite.0@andric:2017:covat"><span class="ec-lmr-10">27</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-32-3" style="text-align:left;">
-<!-- l. 67 --><p class="noindent"><span class="ec-lmtt-10">covat</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8048"></a><a href="bibliography.html#cite.0@andric:2017:covat"><span class="ec-lmr-10">28</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-33-3" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">covat</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">viz.plot_covat</span> </p></td>
-</tr><tr id="TBL-2-33-"><td class="td01" id="TBL-2-33-1" style="text-align:left;">
-<!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">SRD-derived
+</tr><tr id="TBL-2-34-"><td class="td01" id="TBL-2-34-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">SRD-derived
 weights,
 weighted
-reference</span> </p></td><td class="td11" id="TBL-2-33-2" style="text-align:left;">
-<!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">Gere,
+reference</span> </p></td><td class="td11" id="TBL-2-34-2" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">Gere,
   Szakál
   and
   Héberger
   2022
-  [</span><a href="bibliography.html#cite.0@gere:2022:nfl"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-33-3" style="text-align:left;">
-<!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">srd_weights</span><span class="ec-lmr-10">,
+  [</span><a href="bibliography.html#cite.0@gere:2022:nfl"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-34-3" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmtt-10">srd_weights</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">weighted_reference_srd</span> </p> </td>
-</tr><tr id="TBL-2-34-"><td class="td01" id="TBL-2-34-1" style="text-align:left;">
-<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">Consensus
+</tr><tr id="TBL-2-35-"><td class="td01" id="TBL-2-35-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Consensus
 framework
 of
 seven
-methods</span> </p></td><td class="td11" id="TBL-2-34-2" style="text-align:left;">
-<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">Héberger
+methods</span> </p></td><td class="td11" id="TBL-2-35-2" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Héberger
   2026
-  [</span><a id="x3-8048"></a><a href="bibliography.html#cite.0@heberger:2026:dma"><span class="ec-lmr-10">23</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-34-3" style="text-align:left;">
-<!-- l. 69 --><p class="noindent"><span class="ec-lmtt-10">fair_comparison</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8049"></a><a href="bibliography.html#cite.0@heberger:2026:dma"><span class="ec-lmr-10">23</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-35-3" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmtt-10">fair_comparison</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">method_ranks</span> </p></td>
-</tr><tr id="TBL-2-35-"><td class="td01" id="TBL-2-35-1" style="text-align:left;">
-<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">GPCM
+</tr><tr id="TBL-2-36-"><td class="td01" id="TBL-2-36-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">GPCM
 with
 Williams’</span>
-<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>
+<!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>
 <span class="ec-lmr-10">test
-(WtpW)</span> </p></td><td class="td11" id="TBL-2-35-2" style="text-align:left;">
-<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Héberger
+(WtpW)</span> </p></td><td class="td11" id="TBL-2-36-2" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">Héberger
   and
   Rajkó
   2002
-  [</span><a id="x3-8049"></a><a href="bibliography.html#cite.0@heberger:2002:gpcm"><span class="ec-lmr-10">28</span></a><span class="ec-lmr-10">];
+  [</span><a id="x3-8050"></a><a href="bibliography.html#cite.0@heberger:2002:gpcm"><span class="ec-lmr-10">29</span></a><span class="ec-lmr-10">];
   Steiger
   1980
-  [</span><a id="x3-8050"></a><a href="bibliography.html#cite.0@steiger:1980:correlations"><span class="ec-lmr-10">29</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-35-3" style="text-align:left;">
-<!-- l. 70 --><p class="noindent"><span class="ec-lmtt-10">gpcm.williams_t</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8051"></a><a href="bibliography.html#cite.0@steiger:1980:correlations"><span class="ec-lmr-10">30</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-36-3" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmtt-10">gpcm.williams_t</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">gpcm_ranking(test="williams")</span> </p> </td>
-</tr><tr id="TBL-2-36-"><td class="td01" id="TBL-2-36-1" style="text-align:left;">
-<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">Power–weakness
+</tr><tr id="TBL-2-37-"><td class="td01" id="TBL-2-37-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Power–weakness
 ratio,
 sPWR
 (DRAPE
-core)</span> </p></td><td class="td11" id="TBL-2-36-2" style="text-align:left;">
-<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">Todeschini
+core)</span> </p></td><td class="td11" id="TBL-2-37-2" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Todeschini
   et
   al. 2019
-  [</span><a id="x3-8051"></a><a href="bibliography.html#cite.0@todeschini:2019:drape"><span class="ec-lmr-10">30</span></a><span class="ec-lmr-10">];
+  [</span><a id="x3-8052"></a><a href="bibliography.html#cite.0@todeschini:2019:drape"><span class="ec-lmr-10">31</span></a><span class="ec-lmr-10">];
   Consonni
   et
   al. 2026
-  [</span><a id="x3-8052"></a><a href="bibliography.html#cite.0@consonni:2026:spwr"><span class="ec-lmr-10">31</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-36-3" style="text-align:left;">
-<!-- l. 71 --><p class="noindent"><span class="ec-lmtt-10">pwr</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8053"></a><a href="bibliography.html#cite.0@consonni:2026:spwr"><span class="ec-lmr-10">32</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-37-3" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmtt-10">pwr</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">spwr</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">pwr_sequence</span> </p></td>
-</tr><tr id="TBL-2-37-"><td class="td01" id="TBL-2-37-1" style="text-align:left;">
-<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">rSRD
+</tr><tr id="TBL-2-38-"><td class="td01" id="TBL-2-38-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">rSRD
 features
 (tie
 options,
 heatmap,
 CV
-plots)</span> </p></td><td class="td11" id="TBL-2-37-2" style="text-align:left;">
-<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Sziklai
+plots),
+football
+example</span> </p></td><td class="td11" id="TBL-2-38-2" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">Sziklai
   et
   al. 2026
-  [</span><a id="x3-8053"></a><a href="bibliography.html#cite.0@sziklai:2026:rsrd"><span class="ec-lmr-10">14</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-37-3" style="text-align:left;">
-<!-- l. 72 --><p class="noindent"><span class="ec-lmtt-10">distribution</span><span class="ec-lmr-10">,
+  [</span><a id="x3-8054"></a><a href="bibliography.html#cite.0@sziklai:2026:rsrd"><span class="ec-lmr-10">14</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-38-3" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmtt-10">distribution</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">pairwise_srd</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">viz</span> </p></td>
+  </span><span class="ec-lmtt-10">viz</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">datasets.load_bundesliga</span> </p> </td>
+</tr><tr id="TBL-2-39-"><td class="td01" id="TBL-2-39-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Pareto
+solution
+with
+desirable
+properties,
+SRD
+pruning</span> </p></td><td class="td11" id="TBL-2-39-2" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Costa
+  and
+  Lourenço
+  2026
+  [</span><a id="x3-8055"></a><a href="bibliography.html#cite.0@costa:2026:pareto"><span class="ec-lmr-10">33</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-39-3" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtt-10">post_pareto_srd</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">mcda</span> </p></td>
 </tr><tr id="TBL-2-40-"><td class="td01" id="TBL-2-40-1" style="text-align:left;">
-<!-- l. 73 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-2-41-"><td class="td01" id="TBL-2-41-1" style="text-align:left;">
-<!-- l. 73 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-2-42-"><td class="td01" id="TBL-2-42-1" style="text-align:left;">
-<!-- l. 73 --><p class="noindent"> </p></td>
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">Sums
+of
+absolute
+rank
+differences
+over
+groups
+(SARD),
+anomaly
+detection</span> </p></td><td class="td11" id="TBL-2-40-2" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">Zafari,
+  Ekin
+  and
+  Ruggeri
+  2026
+  [</span><a id="x3-8056"></a><a href="bibliography.html#cite.0@zafari:2026:sard"><span class="ec-lmr-10">34</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-40-3" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">outlook
+  (section </span><a href="05-srd-in-decision-making.html#x7-720005.8"><span class="ec-lmr-10">5.8</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-2-43-"><td class="td01" id="TBL-2-43-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-2-44-"><td class="td01" id="TBL-2-44-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-2-45-"><td class="td01" id="TBL-2-45-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"> </p></td>
 </tr>
 <tr id="TBL-2-12-"><td class="td01" colspan="3" id="TBL-2-12-1" style="text-align:left;"></td></tr><tr id="TBL-2-13-"><td class="td01" id="TBL-2-13-1" style="text-align:left;">
 <!-- l. 49 --><p class="noindent"> </p></td>
@@ -522,25 +580,30 @@ plots)</span> </p></td><td class="td11" id="TBL-2-37-2" style="text-align:left;"
 <!-- l. 49 --><p class="noindent"> </p></td>
 </tr>
 </table></div>
-<!-- l. 75 --><p class="noindent">
+<!-- l. 78 --><p class="noindent">
 </p>
 <h3 class="sectionHead"><span class="titlemark">1.4   </span> <a id="x3-90001.4"></a>What is new in this book</h3>
-<!-- l. 77 --><p class="noindent">Besides implementing the published methods, the package and the book
+<!-- l. 80 --><p class="noindent">Besides implementing the published methods, the package and the book
 contribute the following; each item is marked as new where it is introduced.
 </p>
 <ul class="itemize1">
-<li class="itemize">An <span class="ec-lmbx-10x-x-109">exact null distribution of SRD for any </span><!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
-<span class="ec-lmbx-10x-x-109">and any tie pattern </span>of the solution and of the reference (section <a href="03-validation.html#x5-300003.2">3.2</a>),
+<li class="itemize">An <span class="ec-lmbx-10x-x-109">exact null distribution of SRD for any </span><!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+<span class="ec-lmbx-10x-x-109">and any tie pattern </span>of the solution and of the reference (section <a href="03-validation.html#x5-310003.2">3.2</a>),
      computed  by  a  transfer-matrix  dynamic  programme;  it  replaces
      enumeration (feasible for about a dozen objects) and simulation, and it
-     yields integer counts that sum to <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo class="MathClass-punc" stretchy="false">!</mo></mrow></math>.
+     yields integer counts that sum to <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo class="MathClass-punc" stretchy="false">!</mo></mrow></math>.
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Exact  moments  for  tied  data  </span>from  Hoeffding’s  combinatorial
-                                                                     
-
-                                                                     
      central  limit  theorem,  giving  a  tie-aware  normal  approximation
-     (section <a href="03-validation.html#x5-330003.3">3.3</a>).
+     (section <a href="03-validation.html#x5-340003.3">3.3</a>).
+     </li>
+<li class="itemize">The 5% and 95% points of the discrete null distribution reported as
+     the <span class="ec-lmbx-10x-x-109">pairs of attainable values that bracket them</span>, with their
+     midpoint as the percentile estimate, both in tables and on SRD plots
+     (section <a href="03-validation.html#x5-300003.1">3.1</a>).
+     </li>
+<li class="itemize">A <span class="ec-lmbx-10x-x-109">brute-force check of the metric axioms </span>of rank distances and
+     of the distances derived from correlation coefficients (section <a href="04-the-srd-family.html#x6-430004.1">4.1</a>).
      </li>
 <li class="itemize">New   references:   the   <span class="ec-lmbx-10x-x-109">footrule-optimal   consensus   </span>computed
      exactly  as  an  assignment  problem,  the  <span class="ec-lmbx-10x-x-109">Kemeny  consensus</span>,  and
@@ -548,44 +611,41 @@ contribute the following; each item is marked as new where it is introduced.
      on a fused reference (section <a href="02-foundations.html#x4-160002.3">2.3</a>).
      </li>
 <li class="itemize">The exact link between SRD and Promethee stated as a proposition
-     with proof (section <a href="05-srd-in-decision-making.html#x7-560005.2">5.2</a>).
+     with proof (section <a href="05-srd-in-decision-making.html#x7-590005.2">5.2</a>).
      </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Soft  ranks</span>,  weighted  SRD  with  <span class="ec-lmbx-10x-x-109">exact  normalization  </span>by  a
-     maximum-cost  assignment,  exact  null  distributions  of  the  Kendall,
-     Cayley and Hamming variants, a permutation null and cross-validation
-     for DnE and DnM (chapter <a href="04-the-srd-family.html#x6-400004">4</a>).
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Soft ranks</span>, weighted SRD with <span class="ec-lmbx-10x-x-109">exact scaling </span>by a maximum-cost
+     assignment,  exact  null  distributions  of  the  Kendall,  Cayley  and
+     Hamming variants, a permutation null and cross-validation for DnE
+     and DnM (chapter <a href="04-the-srd-family.html#x6-420004">4</a>).
      </li>
-<li class="itemize">The <span class="ec-lmbx-10x-x-109">corrected resampled </span><!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math><span class="ec-lmbx-10x-x-109">-test</span>,
+<li class="itemize">The <span class="ec-lmbx-10x-x-109">corrected resampled </span><!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math><span class="ec-lmbx-10x-x-109">-test</span>,
      the  Friedman  test  with  the  <span class="ec-lmbx-10x-x-109">critical-difference  diagram  </span>and  a
-     <span class="ec-lmbx-10x-x-109">compact letter display </span>for cross-validated SRD values (section <a href="03-validation.html#x5-350003.4">3.4</a>);
-     a <span class="ec-lmbx-10x-x-109">power analysis </span>of CRRN (section <a href="03-validation.html#x5-390003.6">3.6</a>).
+     <span class="ec-lmbx-10x-x-109">compact letter display </span>for cross-validated SRD values (section <a href="03-validation.html#x5-360003.4">3.4</a>);
+     a <span class="ec-lmbx-10x-x-109">power analysis </span>of CRRN (section <a href="03-validation.html#x5-400003.6">3.6</a>).
      </li>
-<li class="itemize">The   <span class="ec-lmbx-10x-x-109">SRD   map  </span>and   the   <span class="ec-lmbx-10x-x-109">SRD   constellation  </span>(section <a href="06-visualization.html#x8-710006.4">6.4</a>);
+<li class="itemize">The   <span class="ec-lmbx-10x-x-109">SRD   map  </span>and   the   <span class="ec-lmbx-10x-x-109">SRD   constellation  </span>(section <a href="06-visualization.html#x8-770006.4">6.4</a>);
      travelling-salesman orderings of parallel coordinates that minimize the
-     summed SRD or the exact number of crossings (section <a href="06-visualization.html#x8-700006.3">6.3</a>).
+     summed SRD or the exact number of crossings (section <a href="06-visualization.html#x8-760006.3">6.3</a>).
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Segmentation                         of                         ranking
      sequences </span>into regimes and <span class="ec-lmbx-10x-x-109">range-dependent agreement </span>profiles
-     (chapter <a href="07-segmentation.html#x9-720007">7</a>).
+     (chapter <a href="07-segmentation.html#x9-780007">7</a>).
      </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Self-consistent data-driven weights</span>: the iteration SRD <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
-     weights <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
-     weighted reference <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Self-consistent data-driven weights</span>: the iteration SRD <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
+     weights <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
+     weighted reference <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
      SRD to a fixed point, and SRD-based criterion weights for weighted
-                                                                     
-
-                                                                     
-     MCDM methods (section <a href="05-srd-in-decision-making.html#x7-590005.5">5.5</a>); proficiency-test <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>z</mi></math>-scores
+     MCDM methods (section <a href="05-srd-in-decision-making.html#x7-640005.6">5.6</a>); proficiency-test <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>z</mi></math>-scores
      and  leave-one-method-out  diagnostics  in  the  consensus  framework
-     (section <a href="05-srd-in-decision-making.html#x7-620005.6">5.6</a>).
+     (section <a href="05-srd-in-decision-making.html#x7-670005.7">5.7</a>).
      </li>
 <li class="itemize">Diagnostics  (object  influence,  reference  and  tie  sensitivity,  noise
-     robustness), <span class="ec-lmbx-10x-x-109">criteria reduction </span>and one-call reports (chapter <a href="09-diagnostics-simplification-and-reporting.html#x11-810009">9</a>).</li></ul>
-<!-- l. 91 --><p class="noindent">
+     robustness), <span class="ec-lmbx-10x-x-109">criteria reduction </span>and one-call reports (chapter <a href="09-diagnostics-simplification-and-reporting.html#x11-870009">9</a>).</li></ul>
+<!-- l. 96 --><p class="noindent">
 </p>
 <h3 class="sectionHead"><span class="titlemark">1.5   </span> <a id="x3-100001.5"></a>The toolbox</h3>
 <figure class="figure">
-<!-- l. 94 --><p class="noindent"><img alt="Figure 1.2" src="main_web0x.svg"/>
+<!-- l. 99 --><p class="noindent"><img alt="Figure 1.2" src="main_web0x.svg"/>
 <a id="x3-10001r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.2. </span></span><span class="content"><span class="ec-lmr-10">The workflow of the toolbox. A reference is chosen or fused, solutions
@@ -595,7 +655,7 @@ reference, and the results feed the visualization, segmentation, fusion and diag
 tools.</span>
 </span></figcaption><!-- tex4ht:label?: x3-10001r2  -->
 </figure>
-<!-- l. 115 --><p class="indent"> <span class="ec-lmtt-10x-x-109">srdkit</span> is organized as in fig. <a href="#x3-10001r2">1.2</a>. The core (<span class="ec-lmtt-10x-x-109">srdkit.core</span>, <span class="ec-lmtt-10x-x-109">ranking</span>,
+<!-- l. 120 --><p class="indent"> <span class="ec-lmtt-10x-x-109">srdkit</span> is organized as in fig. <a href="#x3-10001r2">1.2</a>. The core (<span class="ec-lmtt-10x-x-109">srdkit.core</span>, <span class="ec-lmtt-10x-x-109">ranking</span>,
 <span class="ec-lmtt-10x-x-109">reference</span>) computes SRD; <span class="ec-lmtt-10x-x-109">distribution</span> and <span class="ec-lmtt-10x-x-109">validation</span> implement the two
 validation steps and <span class="ec-lmtt-10x-x-109">anova</span> the variance analysis. The variants are in <span class="ec-lmtt-10x-x-109">distances</span>,
 <span class="ec-lmtt-10x-x-109">weighted</span>, <span class="ec-lmtt-10x-x-109">value</span>, <span class="ec-lmtt-10x-x-109">utility</span>, <span class="ec-lmtt-10x-x-109">promethee</span> and <span class="ec-lmtt-10x-x-109">nmf</span>; decision-making support in
@@ -611,67 +671,67 @@ and <span class="ec-lmtt-10x-x-109">plot()</span>. Plotting functions return the
 <span class="ec-lmtt-10x-x-109">ax=</span>.
 </p>
 <div class="table">
-<!-- l. 117 --><p class="indent"> </p><figure class="float">
+<!-- l. 122 --><p class="indent"> </p><figure class="float">
 <a id="x3-10002r2"></a>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 1.2. </span></span><span class="content"><span class="ec-lmr-10">Notation of the book and of the docstrings.</span> </span></figcaption><!-- tex4ht:label?: x3-10002r2  -->
 <div class="tabular">
-<table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/><col id="TBL-3-3"/></colgroup><tr id="TBL-3-1-"><td class="td01" id="TBL-3-1-1" style="text-align:left;"><!-- l. 120 --><p class="noindent"><span class="ec-lmr-10">Symbol</span> </p></td><td class="td11" id="TBL-3-1-2" style="text-align:left;"> <!-- l. 120 --><p class="noindent"><span class="ec-lmr-10">Meaning</span> </p></td><td class="td10" id="TBL-3-1-3" style="text-align:left;"> <!-- l. 120 --><p class="noindent"><span class="ec-lmr-10">Code</span> </p></td>
-</tr><tr id="TBL-3-2-"><td class="td01" id="TBL-3-2-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> </p></td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">input
+<table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/><col id="TBL-3-3"/></colgroup><tr id="TBL-3-1-"><td class="td01" id="TBL-3-1-1" style="text-align:left;"><!-- l. 125 --><p class="noindent"><span class="ec-lmr-10">Symbol</span> </p></td><td class="td11" id="TBL-3-1-2" style="text-align:left;"> <!-- l. 125 --><p class="noindent"><span class="ec-lmr-10">Meaning</span> </p></td><td class="td10" id="TBL-3-1-3" style="text-align:left;"> <!-- l. 125 --><p class="noindent"><span class="ec-lmr-10">Code</span> </p></td>
+</tr><tr id="TBL-3-2-"><td class="td01" id="TBL-3-2-1" style="text-align:left;"><!-- l. 126 --><p class="noindent"><!-- l. 126 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> </p></td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 126 --><p class="noindent"><span class="ec-lmr-10">input
   matrix,</span>
-<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+<!-- l. 126 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
 <span class="ec-lmr-10">objects
   (rows)</span>
-<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math>
-<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
+<!-- l. 126 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math>
+<!-- l. 126 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
 <span class="ec-lmr-10">solutions
-  (columns)</span> </p></td><td class="td10" id="TBL-3-2-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmtt-10">X</span> </p></td>
-</tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left;"><!-- l. 122 --><p class="noindent"><!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> </p></td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 122 --><p class="noindent"><span class="ec-lmr-10">reference
+  (columns)</span> </p></td><td class="td10" id="TBL-3-2-3" style="text-align:left;"> <!-- l. 126 --><p class="noindent"><span class="ec-lmtt-10">X</span> </p></td>
+</tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left;"><!-- l. 127 --><p class="noindent"><!-- l. 127 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> </p></td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 127 --><p class="noindent"><span class="ec-lmr-10">reference
   (gold
   standard,
-  benchmark)</span> </p></td><td class="td10" id="TBL-3-3-3" style="text-align:left;"> <!-- l. 122 --><p class="noindent"><span class="ec-lmtt-10">reference</span><span class="ec-lmr-10">,
+  benchmark)</span> </p></td><td class="td10" id="TBL-3-3-3" style="text-align:left;"> <!-- l. 127 --><p class="noindent"><span class="ec-lmtt-10">reference</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">result.reference</span> </p></td>
-</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left;"><!-- l. 123 --><p class="noindent"><!-- l. 123 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math><span class="ec-lmr-10">,</span>
-<!-- l. 123 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></math> </p></td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 123 --><p class="noindent"><span class="ec-lmr-10">rank
+</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left;"><!-- l. 128 --><p class="noindent"><!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math><span class="ec-lmr-10">,</span>
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></math> </p></td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 128 --><p class="noindent"><span class="ec-lmr-10">rank
   of
   object</span>
-<!-- l. 123 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
 <span class="ec-lmr-10">in
   solution</span>
-<!-- l. 123 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
 <span class="ec-lmr-10">and
   in
   the
-  reference</span> </p></td><td class="td10" id="TBL-3-4-3" style="text-align:left;"> <!-- l. 123 --><p class="noindent"><span class="ec-lmtt-10">result.ranks</span><span class="ec-lmr-10">,
+  reference</span> </p></td><td class="td10" id="TBL-3-4-3" style="text-align:left;"> <!-- l. 128 --><p class="noindent"><span class="ec-lmtt-10">result.ranks</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">result.reference_ranks</span> </p> </td>
-</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left;"><!-- l. 124 --><p class="noindent"><!-- l. 124 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> </p></td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 124 --><p class="noindent"><span class="ec-lmr-10">signed
+</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left;"><!-- l. 129 --><p class="noindent"><!-- l. 129 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> </p></td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 129 --><p class="noindent"><span class="ec-lmr-10">signed
   rank
   difference;</span>
-<!-- l. 124 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <mrow><mo fence="true" form="prefix"> |</mo><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow></math>
+<!-- l. 129 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <mrow><mo fence="true" form="prefix"> |</mo><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow></math>
 <span class="ec-lmr-10">is
   a
-  contribution</span> </p></td><td class="td10" id="TBL-3-5-3" style="text-align:left;"> <!-- l. 124 --><p class="noindent"><span class="ec-lmtt-10">result.differences</span> </p></td>
-</tr><tr id="TBL-3-6-"><td class="td01" id="TBL-3-6-1" style="text-align:left;"><!-- l. 125 --><p class="noindent"><!-- l. 125 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub></math> </p></td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 125 --><p class="noindent"><span class="ec-lmr-10">sum
+  contribution</span> </p></td><td class="td10" id="TBL-3-5-3" style="text-align:left;"> <!-- l. 129 --><p class="noindent"><span class="ec-lmtt-10">result.differences</span> </p></td>
+</tr><tr id="TBL-3-6-"><td class="td01" id="TBL-3-6-1" style="text-align:left;"><!-- l. 130 --><p class="noindent"><!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub></math> </p></td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 130 --><p class="noindent"><span class="ec-lmr-10">sum
   of
   ranking
   differences
   of
   solution</span>
-<!-- l. 125 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> </p></td><td class="td10" id="TBL-3-6-3" style="text-align:left;"> <!-- l. 125 --><p class="noindent"><span class="ec-lmtt-10">result.srd</span> </p></td>
-</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left;"><!-- l. 126 --><p class="noindent"><!-- l. 126 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math> </p></td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 126 --><p class="noindent"><span class="ec-lmr-10">maximum
+<!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> </p></td><td class="td10" id="TBL-3-6-3" style="text-align:left;"> <!-- l. 130 --><p class="noindent"><span class="ec-lmtt-10">result.srd</span> </p></td>
+</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left;"><!-- l. 131 --><p class="noindent"><!-- l. 131 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math> </p></td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 131 --><p class="noindent"><span class="ec-lmr-10">maximum
   of
   SRD
   without
-  ties</span> </p></td><td class="td10" id="TBL-3-7-3" style="text-align:left;"> <!-- l. 126 --><p class="noindent"><span class="ec-lmtt-10">srd_max(n)</span> </p></td>
-</tr><tr id="TBL-3-8-"><td class="td01" id="TBL-3-8-1" style="text-align:left;"><!-- l. 127 --><p class="noindent"><!-- l. 127 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> </p></td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 127 --><p class="noindent"><span class="ec-lmr-10">SRD
+  ties</span> </p></td><td class="td10" id="TBL-3-7-3" style="text-align:left;"> <!-- l. 131 --><p class="noindent"><span class="ec-lmtt-10">srd_max(n)</span> </p></td>
+</tr><tr id="TBL-3-8-"><td class="td01" id="TBL-3-8-1" style="text-align:left;"><!-- l. 132 --><p class="noindent"><!-- l. 132 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> </p></td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 132 --><p class="noindent"><span class="ec-lmr-10">SRD
   of
   a
   random
   ranking
   (null
-  distribution)</span> </p></td><td class="td10" id="TBL-3-8-3" style="text-align:left;"> <!-- l. 127 --><p class="noindent"><span class="ec-lmtt-10">SRDDistribution</span> </p></td>
-</tr><tr id="TBL-3-9-"><td class="td01" id="TBL-3-9-1" style="text-align:left;"><!-- l. 128 --><p class="noindent"><span class="ec-lmr-10">XX1,
+  distribution)</span> </p></td><td class="td10" id="TBL-3-8-3" style="text-align:left;"> <!-- l. 132 --><p class="noindent"><span class="ec-lmtt-10">SRDDistribution</span> </p></td>
+</tr><tr id="TBL-3-9-"><td class="td01" id="TBL-3-9-1" style="text-align:left;"><!-- l. 133 --><p class="noindent"><span class="ec-lmr-10">XX1,
 Med,
-XX19</span> </p></td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 128 --><p class="noindent"><span class="ec-lmr-10">5%,
+XX19</span> </p></td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 133 --><p class="noindent"><span class="ec-lmr-10">5%,
   50%
   and
   95%
@@ -679,27 +739,36 @@ XX19</span> </p></td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <
   of
   the
   null
-  distribution</span> </p></td><td class="td10" id="TBL-3-9-3" style="text-align:left;"> <!-- l. 128 --><p class="noindent"><span class="ec-lmtt-10">percentiles()</span> </p></td>
-</tr><tr id="TBL-3-10-"><td class="td01" id="TBL-3-10-1" style="text-align:left;"><!-- l. 129 --><p class="noindent"><!-- l. 129 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ϕ</mi></mrow><mrow><mi>k</mi></mrow></msub></math><span class="ec-lmr-10">,</span>
-<!-- l. 129 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ϕ</mi></math> </p></td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 129 --><p class="noindent"><span class="ec-lmr-10">unicriterion
+  distribution
+  (XX1
+  and
+  XX19:
+  the
+  first
+  and
+  nineteenth
+  vigintile)</span> </p></td><td class="td10" id="TBL-3-9-3" style="text-align:left;"> <!-- l. 133 --><p class="noindent"><span class="ec-lmtt-10">percentiles()</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">brackets()</span> </p></td>
+</tr><tr id="TBL-3-10-"><td class="td01" id="TBL-3-10-1" style="text-align:left;"><!-- l. 134 --><p class="noindent"><!-- l. 134 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ϕ</mi></mrow><mrow><mi>k</mi></mrow></msub></math><span class="ec-lmr-10">,</span>
+<!-- l. 134 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ϕ</mi></math> </p></td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 134 --><p class="noindent"><span class="ec-lmr-10">unicriterion
   and
   global
   net
   flow
   of
-  Promethee</span> </p></td><td class="td10" id="TBL-3-10-3" style="text-align:left;"> <!-- l. 129 --><p class="noindent"><span class="ec-lmtt-10">promethee_flows</span> </p></td>
+  Promethee</span> </p></td><td class="td10" id="TBL-3-10-3" style="text-align:left;"> <!-- l. 134 --><p class="noindent"><span class="ec-lmtt-10">promethee_flows</span> </p></td>
 </tr></table> </div>
 </figure>
 </div>
-<!-- l. 133 --><p class="noindent"><span class="paragraphHead"><a id="x3-11000"></a><span class="ec-lmbx-10x-x-109">Conventions.</span></span>
+<!-- l. 138 --><p class="noindent"><span class="paragraphHead"><a id="x3-11000"></a><span class="ec-lmbx-10x-x-109">Conventions.</span></span>
    Ranks are ascending (1 for the smallest value) and equal values
-receive mid-ranks unless stated otherwise; the direction does not matter
-as long as the solutions and the reference are ranked the same way.
-Normalized SRD values are reported as fractions or in percent of
-<!-- l. 133 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math>.
+receive mid-ranks unless stated otherwise; the direction does not
+matter as long as the solutions and the reference are ranked the same
+way. Scaled SRD values are reported as fractions or in percent of
+<!-- l. 138 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math>.
 Objects are 0-indexed in the code and numbered from 1 in the book.
 </p>
-<!-- l. 135 --><p class="noindent"><span class="paragraphHead"><a id="x3-12000"></a><span class="ec-lmbx-10x-x-109">Installation.</span></span>
+<!-- l. 140 --><p class="noindent"><span class="paragraphHead"><a id="x3-12000"></a><span class="ec-lmbx-10x-x-109">Installation.</span></span>
 <span class="ec-lmtt-10x-x-109">pip install srdkit</span> installs the package with its dependencies (NumPy,
 SciPy, pandas and Matplotlib); the optional extras <span class="ec-lmtt-10x-x-109">srdkit[excel]</span> and
 <span class="ec-lmtt-10x-x-109">srdkit[ml]</span> add the readers of spreadsheet files and scikit-learn interoperability.
@@ -715,6 +784,6 @@ and run as notebooks.
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-60001.1'>1.1 Comparing solutions without a model</a></li><li><a href='#x3-70001.2'>1.2 The method at work</a></li><li><a href='#x3-80001.3'>1.3 A short history of SRD</a></li><li><a href='#x3-90001.4'>1.4 What is new in this book</a></li><li><a href='#x3-100001.5'>1.5 The toolbox</a></li></ul></nav></aside>
 </div>
-<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650551' target="_blank" rel="noopener">doi:10.5281/zenodo.24650551</a></footer>
+<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650550' target="_blank" rel="noopener">doi:10.5281/zenodo.24650550</a></footer>
 </body>
 </html>

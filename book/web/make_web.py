@@ -126,7 +126,7 @@ FOOTER = ("<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, Ján
           "web edition of the book, generated from the same LaTeX source as the "
           "<a href='../srdkit-book.pdf'>PDF</a> · software: "
           f"<a href='https://github.com/{REPO}'>srdkit</a> (MIT) · "
-          "<code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650551'>doi:10.5281/zenodo.24650551</a></footer>")
+          "<code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650550'>doi:10.5281/zenodo.24650550</a></footer>")
 
 
 BASE = "https://complexsystemsintelligence.github.io/srdkit/book/"
@@ -146,7 +146,7 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 <meta name="citation_author" content="Abonyi, János" />
 <meta name="citation_author_institution" content="University of Pannonia, Veszprém, Hungary" />
 <meta name="citation_author_orcid" content="0000-0001-8593-1493" />
-<meta name="citation_doi" content="10.5281/zenodo.24650551" />
+<meta name="citation_doi" content="10.5281/zenodo.24650550" />
 <meta name="citation_publication_date" content="2026/11/29" />
 <meta name="citation_publisher" content="University of Pannonia, Complex Systems Intelligence" />
 <meta name="citation_language" content="en" />
@@ -164,7 +164,7 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
    "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}}],
  "datePublished": "2026-11-29", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 114,
  "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/",
- "url": "{BASE}", "sameAs": "https://doi.org/10.5281/zenodo.24650551",
+ "url": "{BASE}", "sameAs": "https://doi.org/10.5281/zenodo.24650550",
  "publisher": {{"@type": "Organization", "name": "University of Pannonia, Complex Systems Intelligence"}},
  "description": "{DESCRIPTION}",
  "encoding": [{{"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://complexsystemsintelligence.github.io/srdkit/srdkit-book.pdf"}},
@@ -296,7 +296,7 @@ def build_site() -> None:
     index = f"""<section class="hero">
 <img class="cover" src="cover.png" alt="Cover of {TITLE}" width="260" />
 <div>
-<p class="kicker">Open book · version 1.0 · November 2026</p>
+<p class="kicker">Open book · version 1.1 · November 2026</p>
 <h1>{TITLE}</h1>
 <p class="sub">{SUBTITLE}</p>
 <p class="author">Károly Héberger · Ádám Ipkovich · János Abonyi<br />HUN-REN Research Centre for Natural Sciences, Budapest · University of Pannonia, Veszprém</p>

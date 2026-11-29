@@ -5,8 +5,8 @@ Ties, rank conventions and soft ranks
 Rounded measurements produce ties. SRD gives tied values the mean of the
 positions they occupy (mid-ranks; Kollár-Hunek and Héberger, 2013). Other
 conventions change SRD slightly; the exact null distribution of srdkit takes the
-tie pattern of every column into account. Soft ranks — the expected ranks under a
-small Gaussian measurement error — make SRD a continuous function of the data:
+tie pattern of every column into account. Soft ranks --- the expected ranks under a
+small Gaussian measurement error --- make SRD a continuous function of the data:
 equal values get half a rank each from the other, exactly the mid-rank.
 """
 

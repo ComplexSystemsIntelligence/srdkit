@@ -29,17 +29,21 @@ def plot_srd_map(coords: pd.DataFrame, ax=None, verdicts=None, labels: bool = Tr
 
 
 def plot_constellation(const: pd.DataFrame, ax=None, verdicts=None, rings=(0.25, 0.5, 2 / 3, 0.75, 1.0), percentiles=None):
-    """Polar SRD constellation: the reference at the centre, every solution at its exact normalized SRD.
+    """Polar SRD constellation: the reference at the centre, every solution at its exact scaled SRD.
 
-    Rings mark normalized SRD levels (2/3 is the expected value of a random
+    Rings mark scaled SRD levels (2/3 is the expected value of a random
     ranking); ``percentiles`` (a dict as returned by
     :meth:`SRDDistribution.percentiles`) adds the XX1 and XX19 circles.
     """
     ax = ax_or_new(ax, (5.0, 5.0))
     t = np.linspace(0, 2 * np.pi, 361)
+    ring_texts = []
     for r in rings:
         ax.plot(r * np.cos(t), r * np.sin(t), color=GRAY, lw=0.6, ls="--" if abs(r - 2 / 3) < 1e-9 else ":")
-        ax.text(r * np.cos(np.radians(100)), r * np.sin(np.radians(100)), f"{100 * r:.0f}%", fontsize=6.5, color=GRAY)
+    # ring labels on the side with the fewest solutions, stacked so that close rings do not collide
+    ang = np.degrees(np.arctan2(const["y"].to_numpy(float), const["x"].to_numpy(float))) if len(const) else np.array([])
+    cands = np.arange(0, 360, 15)
+    side = max(cands, key=lambda a: np.min(np.abs((ang - a + 180) % 360 - 180)) if ang.size else 0)
     if percentiles is not None:
         for key in ("XX1", "XX19"):
             r = percentiles[key]
@@ -50,12 +54,23 @@ def plot_constellation(const: pd.DataFrame, ax=None, verdicts=None, rings=(0.25,
         col = VERDICT_COLORS.get(verdicts.get(name), BRAND) if verdicts is not None else BRAND
         ax.plot([0, row.x], [0, row.y], color=col, lw=0.6, alpha=0.5)
         ax.plot(row.x, row.y, "o", ms=6, color=col)
-        ax.annotate(str(name), (row.x, row.y), xytext=(4, 3), textcoords="offset points", fontsize=7.5, color=INK)
     lim = max(1.02, float(const["radius"].max()) * 1.1)
     ax.set_xlim(-lim, lim)
     ax.set_ylim(-lim, lim)
     ax.set_aspect("equal")
     ax.axis("off")
+    rr = sorted(rings)
+    for r in rr:
+        # the ring of random rankings (2/3) is labelled apart from the regular quarter rings
+        a = np.radians(side + (28 if abs(r - 2 / 3) < 1e-9 else 0))
+        lab = "2/3" if abs(r - 2 / 3) < 1e-9 else f"{100 * r:.0f}%"
+        ring_texts.append(ax.text(r * np.cos(a), r * np.sin(a), lab, fontsize=6.5, color=GRAY,
+                                  ha="center", va="center", bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.2}))
+    from ._style import place_labels
+
+    pts = const[["x", "y"]].to_numpy(float)
+    ax._srdkit_relabel = place_labels(ax, pts, list(const.index), fontsize=7.5, color=INK, origin=(0.0, 0.0),
+                                      avoid=ring_texts)
     st = const.attrs.get("stress")
     if st is not None:
         ax.set_title(f"SRD constellation (stress {st:.3f})", fontsize=9, loc="left")
@@ -126,10 +141,44 @@ def plot_parallel(X, reference="mean", method: str = "angle", ax=None, color_by:
         ax.plot(xs[idx], R.to_numpy()[i, idx], color=cols[i], lw=lw, alpha=alpha)
     for k, name in enumerate(order):
         ax.axvline(xs[k], color=REFERENCE_COLOR if name == "reference" else INK, lw=1.4 if name == "reference" else 0.8, ls=":")
-        ax.text(xs[k], n + 2 + 0.02 * n, str(name), rotation=90, ha="center", va="top", fontsize=7.5,
-                color=REFERENCE_COLOR if name == "reference" else INK)
     ax.set_ylim(n + 1, 0)
     ax.set_xticks([])
+    names_ = [str(o) for o in order]
+    state = {"artists": []}
+
+    def relabel(scale: float = 1.0) -> None:
+        """Axis names below the plot; names of axes that are too close move apart with thin leaders."""
+        for a in state["artists"]:
+            a.remove()
+        state["artists"] = []
+        fs = 7.5 * scale
+        fig = ax.figure
+        w_pt = max(fig.get_size_inches()[0] * ax.get_position().width * 72, 1.0)
+        x0, x1 = ax.get_xlim()
+        gap = (x1 - x0) * 1.45 * fs / w_pt
+        srt = np.argsort(xs)
+        p = np.asarray(xs, float)[srt].copy()
+        orig = p.copy()
+        for j in range(1, p.size):
+            p[j] = max(p[j], p[j - 1] + gap)
+        p -= (p - orig).mean()
+        for j in range(1, p.size):
+            p[j] = max(p[j], p[j - 1] + gap)
+        pos = np.empty_like(p)
+        pos[srt] = p
+        moved = np.abs(pos - np.asarray(xs, float)) > 0.05 * gap
+        ylab = n + 2 + 0.02 * n + (0.035 * n if moved.any() else 0.0)
+        for k, name in enumerate(names_):
+            col = REFERENCE_COLOR if name == "reference" else INK
+            if moved.any():
+                ln, = ax.plot([xs[k], xs[k], pos[k]], [n + 1, n + 1 + 0.015 * n, ylab - 0.012 * n], color=col, lw=0.5,
+                              alpha=0.7, clip_on=False)
+                state["artists"].append(ln)
+            t = ax.text(pos[k], ylab, name, rotation=90, ha="center", va="top", fontsize=fs, color=col, clip_on=False)
+            state["artists"].append(t)
+
+    relabel(1.0)
+    ax._srdkit_relabel = relabel
     ax.set_ylabel("rank")
     if color_by == "quantile":
         from ._style import legend_patches

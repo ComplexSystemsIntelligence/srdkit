@@ -11,6 +11,13 @@ r"""Bundled and generated data sets.
   merit-fusion example of Kalivas, Héberger and Andries, 2015).
 * :func:`outlier_measures` — several outlier measures of simulated multivariate
   samples with planted outliers (for consensus outlier detection).
+* :func:`load_bundesliga` — game statistics and points of the 18 Bundesliga teams
+  in the 2020/21 season (compiled from whoscored.com and distributed with the
+  rSRD package; Sziklai, Gere, Héberger and Staudacher, 2026).
+* :func:`load_leiden_ranking` — size-independent indicators of the 1176
+  universities of the CWTS Leiden Ranking 2020 (period 2015–2018, all sciences)
+  under full and fractional counting (the data of Abonyi, Ipkovich, Dörgő and
+  Héberger, 2023).
 """
 
 from __future__ import annotations
@@ -156,5 +163,66 @@ def outlier_measures(n_samples: int = 40, n_features: int = 10, n_outliers: int 
     return M, [names[i] for i in sorted(idx)]
 
 
-__all__ = ["load_co2", "small_example", "calibration_merits", "outlier_measures", "make_method_comparison",
-           "make_ranking_sequence", "make_decision_problem", "mallows", "SECTORS"]
+
+
+def load_bundesliga(return_reference: bool = True):
+    """Game statistics of the 18 Bundesliga teams in the 2020/21 season.
+
+    Columns: shots per game, red and yellow cards (season total), possession
+    (%), pass success (%), dribbles per game, offsides per game and fouls per
+    game; the reference is the number of points at the end of the season. The
+    data were compiled from whoscored.com and are distributed with the rSRD
+    package (file ``bundesliga20_21.csv``), where they illustrate the SRD
+    procedure (Sziklai, Gere, Héberger and Staudacher, *The R Journal* 18(3),
+    2026, doi:10.32614/RJ-2026-045). With ``return_reference=True`` the function
+    returns ``(X, y)``, otherwise one table with the column ``pts``.
+    """
+    with resources.files(__package__).joinpath("data/bundesliga_2020_21.csv").open("r", encoding="utf-8") as fh:
+        df = pd.read_csv(fh, sep=";", index_col=0)
+    df.index.name = "team"
+    df = df.rename(columns={"Shots pg": "shots", "RY cards": "cards", "Possession%": "possession", "Pass": "passes",
+                            "Dribbles pg": "dribbles", "Offsides pg": "offsides", "Fouls pg": "fouls"})
+    if return_reference:
+        return df.drop(columns="pts"), df["pts"]
+    return df
+
+
+LEIDEN_GROUPS = {
+    "impact": ["MCS", "MNCS", "PP_top1", "PP_top5", "PP_top10", "PP_top50"],
+    "collaboration": ["PP_collab", "PP_int_collab", "PP_industry_collab", "PP_short_dist_collab", "PP_long_dist_collab"],
+    "open access": ["PP_OA", "PP_gold_OA", "PP_hybrid_OA", "PP_bronze_OA", "PP_green_OA", "PP_OA_unknown"],
+    "gender": ["PA_F_MF"],
+}
+
+
+def load_leiden_ranking(counting: str = "fractional"):
+    """Indicators of the 1176 universities of the CWTS Leiden Ranking 2020.
+
+    Period 2015–2018, all sciences. ``counting``: ``"fractional"`` or ``"full"``
+    returns one table (universities x indicators, with the columns ``country``
+    and ``P``, the number of publications); ``"both"`` returns the long table
+    with a ``counting`` column. Only the impact indicators (``MCS``, ``MNCS``,
+    ``PP_top1``, ``PP_top5``, ``PP_top10``, ``PP_top50`` and ``P``) depend on the
+    counting method; the collaboration, open access and gender indicators are
+    the same in both. The proportions were recomputed from the published counts
+    (for example ``PP_top10 = P_top10 / P``), which restores the precision lost
+    by the rounding of the published proportions; :data:`LEIDEN_GROUPS` lists
+    the indicators by dimension.
+
+    Source: CWTS Leiden Ranking 2020, Centre for Science and Technology Studies,
+    Leiden University (www.leidenranking.com, doi:10.5281/zenodo.4745545), based
+    on Web of Science data. The data were analysed with SRD and NMF by Abonyi,
+    Ipkovich, Dörgő and Héberger, *PLoS ONE* 18(4), e0284078, 2023.
+    """
+    with resources.files(__package__).joinpath("data/leiden_ranking_2020.csv.gz").open("rb") as fh:
+        df = pd.read_csv(fh, compression="gzip")
+    if counting == "both":
+        return df
+    if counting not in ("full", "fractional"):
+        raise ValueError("counting must be 'full', 'fractional' or 'both'")
+    return df[df["counting"] == counting].drop(columns="counting").set_index("university")
+
+
+__all__ = ["load_co2", "small_example", "calibration_merits", "outlier_measures", "load_bundesliga",
+           "load_leiden_ranking", "LEIDEN_GROUPS", "make_method_comparison", "make_ranking_sequence",
+           "make_decision_problem", "mallows", "SECTORS"]

@@ -8,7 +8,7 @@ multi-attribute utility. We use the 2018 emission indicators of 146 countries:
 first, total emissions per capita are the reference and SRD reveals which
 sectors drive the total; then emissions get Derringer desirabilities (low
 emission = desirable) and GDP per capita a utility (high = desirable), and the
-"clean development utility" — the additive aggregate — ranks the countries.
+"clean development utility" --- the additive aggregate --- ranks the countries.
 """
 
 import matplotlib.pyplot as plt
@@ -26,7 +26,7 @@ val = res.validate()
 print(val.table.round(3).head(8))
 print(val.table["verdict"].value_counts())
 # [/snippet:sectors]
-fig, ax = plt.subplots(figsize=(10, 4.2))
+fig, ax = plt.subplots(figsize=(10, 5.0))
 viz.plot_srd(res, val, ax=ax, label_rotation=90)
 
 # %%
@@ -44,7 +44,7 @@ best = D.index[cdu.argsort()[::-1][:8]].tolist()
 print("highest clean development utility:", best)
 # [/snippet:usrd]
 
-fig, axs = plt.subplots(1, 2, figsize=(11, 3.6))
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.6))
 viz.plot_utilities(X["ENGeAllGHG"], {"Derringer (10-90 pct), reversed": lambda v: 1 - sk.utility.derringer_percentile(v, 10, 90),
                                        "ECDF, reversed": lambda v: 1 - sk.utility.ecdf(v),
                                        "min-max, reversed": lambda v: 1 - sk.utility.minmax(v)}, ax=axs[0],

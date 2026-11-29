@@ -2,8 +2,8 @@
 Weighted and top-k SRD
 ======================
 
-When the top of a ranking matters most — the best alternatives, the first
-draft picks, the most active compounds — displacements near the top should cost
+When the top of a ranking matters most --- the best alternatives, the first
+draft picks, the most active compounds --- displacements near the top should cost
 more. The weighted footrule of Kumar and Vassilvitskii (2010) uses position
 weights (here the DCG discount) and object weights; the top-k footrule of Fagin
 et al. (2003) ignores everything below position k. The normalization is the

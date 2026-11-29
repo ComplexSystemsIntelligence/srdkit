@@ -19,6 +19,8 @@ Functions
    small_example
    calibration_merits
    outlier_measures
+   load_bundesliga
+   load_leiden_ranking
    make_method_comparison
    make_ranking_sequence
    make_decision_problem
@@ -30,4 +32,5 @@ Constants
 .. autosummary::
    :toctree: generated/
 
+   LEIDEN_GROUPS
    SECTORS

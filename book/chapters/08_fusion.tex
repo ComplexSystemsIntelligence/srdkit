@@ -23,7 +23,7 @@ which is the SRD of the sample's rank profile against the row-maximum profile; s
 
 In one-class classification a sample is accepted as a member of the target class when its SRD from the class profile is small. Lemos and Kalivas \cite{lemos:2020:oneclass} set the threshold with a receiver operating characteristic curve, which removes many subjective decisions and balances sensitivity and specificity. \code{srd\_roc} computes the curve, its area and the threshold that maximizes Youden's index from the SRD values of target and non-target samples.
 
-\exfig{07_fusion/plot_02_outliers_and_roc_1}[Consensus outliers and ROC]{Forty simulated samples with four planted outliers evaluated by many outlier measures. Left: normalized rank-difference sums (planted outliers in vermilion). Right: ROC curve of the fused score.}{fusion:outliers}
+\exfig{07_fusion/plot_02_outliers_and_roc_1}[Consensus outliers and ROC]{Forty simulated samples with four planted outliers evaluated by many outlier measures. Left: scaled rank-difference sums (planted outliers in vermilion). Right: ROC curve of the fused score.}{fusion:outliers}
 
 \section{The generalized pair-correlation method}\label{sec:fusion:gpcm}
 

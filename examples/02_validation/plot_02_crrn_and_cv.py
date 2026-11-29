@@ -43,7 +43,7 @@ cv52 = sk.cross_validate(X, reference=truth, scheme="5x2", n_folds=5, random_sta
 print(cv52.test(test="alpaydin")[["A", "B", "p", "mark"]])
 # [/snippet:cv]
 
-fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.4))
 viz.plot_srd(res, val, ax=axs[0])
 viz.plot_cv(cv, ax=axs[1])
 fig.tight_layout()
