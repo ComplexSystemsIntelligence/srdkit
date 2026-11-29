@@ -77,8 +77,22 @@ def main() -> int:
         if e.get("doi"):
             data = get(f"{API}/{urllib.parse.quote(e['doi'])}")
             if data is None:
-                rows.append((e["key"], e["doi"], "NOT FOUND", "", ""))
-                bad += 1
+                # not a Crossref DOI: DataCite (Zenodo, ...) or another agency; is it registered at all?
+                dc = get(f"https://api.datacite.org/dois/{urllib.parse.quote(e['doi'])}")
+                if dc is not None:
+                    attrs = dc.get("data", {}).get("attributes", {})
+                    title = " ".join(t.get("title", "") for t in attrs.get("titles", [])[:1])
+                    sim = similarity(e.get("title", ""), title)
+                    rows.append((e["key"], e["doi"], "ok (DataCite)" if sim >= 0.5 else "CHECK", f"{sim:.2f}",
+                                 f"{title[:70]} ({attrs.get('publicationYear')})"))
+                    bad += sim < 0.5
+                    continue
+                h = get(f"https://doi.org/api/handles/{urllib.parse.quote(e['doi'])}")
+                if h is not None and h.get("responseCode") == 1:
+                    rows.append((e["key"], e["doi"], "registered (other agency)", "", ""))
+                else:
+                    rows.append((e["key"], e["doi"], "NOT FOUND", "", ""))
+                    bad += 1
                 continue
             msg = data["message"]
             title = " ".join(msg.get("title") or [""])
