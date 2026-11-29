@@ -1,0 +1,58 @@
+% ---------------------------------------------------------------------------
+% srdkit visual identity (the house style of the group's toolboxes): colors,
+% display font and the logo mark. Shared by the book (preamble.tex), the cover,
+% the banner and the software documentation. Colors: Pannon blue for structure,
+% the Okabe--Ito colors of the logo and of every data figure.
+% Works with pdfLaTeX (raleway package) and with LuaLaTeX/XeLaTeX (fontspec,
+% Raleway OpenType files).
+% ---------------------------------------------------------------------------
+\definecolor{fcnavy}{HTML}{14304A}   % cover and dark backgrounds
+\definecolor{fcbrand}{HTML}{285780}  % headings, rules, links
+\definecolor{fcink}{HTML}{1F2A36}    % running text in headings
+\definecolor{fcblue}{HTML}{0072B2}
+\definecolor{fcverm}{HTML}{D55E00}
+\definecolor{fcgreen}{HTML}{009E73}
+\definecolor{fcpurple}{HTML}{CC79A7}
+\definecolor{fcorange}{HTML}{E69F00}
+\definecolor{fcsky}{HTML}{56B4E9}
+\definecolor{fcgray}{HTML}{6B7785}
+\definecolor{fcpaper}{HTML}{F4F6F8}
+\definecolor{fclight}{HTML}{9CC3E6}  % light accent on dark backgrounds
+
+% display face: Raleway
+\ifdefined\fcfontspec
+  \newfontfamily\fcdisplay{Raleway-v4013-Regular.otf}[Numbers=Lining]
+  \newfontfamily\fcblack{Raleway-v4013-Black.otf}[Numbers=Lining]
+  \newfontfamily\fcbold{Raleway-v4013-Bold.otf}[Numbers=Lining]
+  \newfontfamily\fcsemi{Raleway-v4013-SemiBold.otf}[Numbers=Lining]
+  \newfontfamily\fcmedium{Raleway-v4013-Medium.otf}[Numbers=Lining]
+  \newfontfamily\fclightface{Raleway-v4013-Light.otf}[Numbers=Lining]
+  \providecommand{\plexmono}{\ttfamily}
+\else
+  \providecommand{\fcdisplay}{\fontfamily{Raleway-TLF}\selectfont}
+  \providecommand{\fcblack}{\fontfamily{Raleway-TLF}\fontseries{k}\selectfont}
+  \providecommand{\fcbold}{\fontfamily{Raleway-TLF}\fontseries{b}\selectfont}
+  \providecommand{\fcsemi}{\fontfamily{Raleway-TLF}\fontseries{sb}\selectfont}
+  \providecommand{\fcmedium}{\fontfamily{Raleway-TLF}\fontseries{mb}\selectfont}
+  \providecommand{\fclightface}{\fontfamily{Raleway-TLF}\fontseries{l}\selectfont}
+\fi
+
+% logo mark of srdkit: the classical SRD plot in miniature. Five solutions are
+% vertical lines whose tops lie on the diagonal (height = SRD), coloured as on the
+% plot (similar blue, random green and amber, reversed vermilion), under the
+% S-shaped cumulative distribution of random rankings.
+% \fclogo[<scale>]; unit = 1cm at scale 1.
+\newcommand{\fclogo}[1][1]{\fclogoink[#1]{fcgray}}
+\newcommand{\fclogoinv}[1][1]{\fclogoink[#1]{fclight}}
+\newcommand{\fclogoink}[2][1]{%
+  \begin{tikzpicture}[scale=#1, every node/.style={transform shape}]
+    \draw[#2, line width=1.1pt, line cap=round] (-1.95,-0.8) -- (1.95,-0.8);
+    \foreach \x/\c in {-1.55/fcblue, -1.05/fcblue, 0.05/fcgreen, 0.75/fcorange, 1.6/fcverm}{
+      \pgfmathsetmacro{\h}{0.18+0.6*(\x+1.75)}
+      \draw[\c, line width=3.2pt, line cap=butt] (\x,-0.8) -- (\x,-0.8+\h);}
+    \draw[#2, line width=1.5pt, line cap=round, smooth, domain=-1.85:1.85, samples=45]
+      plot (\x, {-0.8 + 2.25/(1+exp(-3.4*(\x-0.35)))});
+    \foreach \x/\c in {-1.55/fcblue, -1.05/fcblue, 0.05/fcgreen, 0.75/fcorange, 1.6/fcverm}{
+      \pgfmathsetmacro{\h}{0.18+0.6*(\x+1.75)}
+      \fill[\c] (\x,-0.8+\h) circle (0.11);}
+  \end{tikzpicture}}

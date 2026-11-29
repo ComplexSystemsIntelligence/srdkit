@@ -1,0 +1,86 @@
+{
+  "title": "srdkit: sum of ranking differences in Python",
+  "upload_type": "software",
+  "description": "<p><b>srdkit</b> implements the sum of ranking differences (SRD) of Héberger and its whole family for the fair comparison of methods, models, laboratories, experts and alternatives. It computes SRD with ties and every data-fusion reference, the exact null distribution of SRD for any number of objects and any tie pattern, the randomization test (CRRN) and cross-validation with Wilcoxon, Dietterich, Alpaydin and further tests, and SRD-ANOVA. It contains the published variants — other rank distances, weighted and top-k SRD, the value-based DnE and DnM, utility-based SRD, Promethee P-SRD and GAIA, NMF-based many-objective ranking, SRD-ordered parallel coordinates, model-merit fusion, consensus outliers and the generalized pair-correlation method — together with SRD-derived weights and Héberger's statistically tested consensus of seven complementary methods as a standard for multicriteria decision making. New tools segment ranking sequences, map the solutions in the plane and diagnose the stability of a conclusion.</p><p>The archive contains the source code, the tests, the gallery examples, the Sphinx documentation and the LaTeX source of the companion book <em>Sum of Ranking Differences in Python: The srdkit toolbox</em>.</p>",
+  "notes": "Code: MIT License. Book (book/ directory): CC BY 4.0. Documentation: https://complexsystemsintelligence.github.io/srdkit. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.",
+  "creators": [
+    {
+      "name": "Héberger, Károly",
+      "affiliation": "HUN-REN Research Centre for Natural Sciences, Budapest, Hungary"
+    },
+    {
+      "name": "Ipkovich, Ádám",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
+    },
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
+    }
+  ],
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "sum of ranking differences",
+    "SRD",
+    "method comparison",
+    "model comparison",
+    "multicriteria decision making",
+    "ranking",
+    "randomization test",
+    "cross-validation",
+    "chemometrics",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/srdkit",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://github.com/ComplexSystemsIntelligence/srdkit",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "10.1016/j.trac.2009.09.009",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/cem.1320",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.chemolab.2013.06.007",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.aca.2025.344649",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3390/math9243203",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1371/journal.pone.0264277",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1371/journal.pone.0284078",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3390/app12136303",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

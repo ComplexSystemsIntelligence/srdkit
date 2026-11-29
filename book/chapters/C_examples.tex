@@ -1,0 +1,105 @@
+\chapter{The example gallery}\label{app:examples}
+\begin{roadmap}
+Every method of the toolbox has at least one runnable example script. The scripts generate or load their own data, explain the method in their comments, and end with a study of the main parameters. The same scripts produce the gallery of the online documentation, the Jupyter notebooks, and every computed figure and code listing of this book. The tables below list them by folder of \code{examples/}, with the first figure of the book that each script produced.
+\end{roadmap}
+
+\section[First steps: computing SRD]{First steps: computing SRD and choosing a reference}
+Folder \code{examples/01\_basics/}. The methods are described in \cref{ch:found}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_first\_srd.py} & First steps: the sum of ranking differences & \ref{fig:intro:first} \\[2pt]
+\code{plot\_02\_references.py} & Choosing the reference & \ref{fig:found:references} \\[2pt]
+\code{plot\_03\_ties\_and\_ranks.py} & Ties, rank conventions and soft ranks & --- \\[2pt]
+\end{longtable}}
+
+\section[Validation: exact distributions]{Validation: exact distributions, CRRN, cross-validation, ANOVA and power}
+Folder \code{examples/02\_validation/}. The methods are described in \cref{ch:valid}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_exact\_distribution.py} & The exact null distribution of SRD & \ref{fig:valid:exact} \\[2pt]
+\code{plot\_02\_crrn\_and\_cv.py} & CRRN and cross-validation & \ref{fig:valid:cv} \\[2pt]
+\code{plot\_03\_anova.py} & SRD and analysis of variance & \ref{fig:valid:anova} \\[2pt]
+\code{plot\_04\_power.py} & How many objects are needed? Power of the CRRN test & \ref{fig:valid:power} \\[2pt]
+\end{longtable}}
+
+\section[The SRD family: rank distances]{The SRD family: rank distances, weights, values and soft ranks}
+Folder \code{examples/03\_family/}. The methods are described in \cref{ch:family}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_rank\_distances.py} & The generalized SRD family: other rank distances & \ref{fig:fam:distances} \\[2pt]
+\code{plot\_02\_weighted\_and\_topk.py} & Weighted and top-k SRD & \ref{fig:fam:weights} \\[2pt]
+\code{plot\_03\_dne\_dnm.py} & Leaving the ranks: DnE and DnM & \ref{fig:fam:dne} \\[2pt]
+\code{plot\_04\_beyond\_ranks.py} & Beyond ranks: when SRD is too conservative & \ref{fig:fam:beyond} \\[2pt]
+\end{longtable}}
+
+\section[Decision making: uSRD]{Decision making: uSRD, Promethee, MCDM consensus, NMF, Pareto analysis, data-driven weights and the consensus framework}
+Folder \code{examples/04\_decision/}. The methods are described in \cref{ch:decision}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_usrd\_emissions.py} & Utility-based SRD on greenhouse gas emissions & \ref{fig:fam:co2} \\[2pt]
+\code{plot\_02\_promethee\_psrd.py} & Promethee, GAIA and P-SRD & \ref{fig:dec:gaia} \\[2pt]
+\code{plot\_03\_mcda\_consensus.py} & Which MCDM method agrees with the consensus? & \ref{fig:dec:mcda} \\[2pt]
+\code{plot\_04\_nmf\_srd.py} & Many-objective ranking with NMF and SRD & \ref{fig:dec:nmf} \\[2pt]
+\code{plot\_05\_post\_pareto.py} & Post-Pareto analysis with SRD & \ref{fig:dec:pareto} \\[2pt]
+\code{plot\_06\_fair\_comparison.py} & A fair comparison: consensus of complementary methods & \ref{fig:dec:fair} \\[2pt]
+\code{plot\_07\_data\_driven\_weights.py} & Weights taken from the data & \ref{fig:dec:weights} \\[2pt]
+\end{longtable}}
+
+\section[Visualization: SRD plots]{Visualization: SRD plots, parallel coordinates, maps and constellations}
+Folder \code{examples/05\_visualization/}. The methods are described in \cref{ch:viz}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_parallel\_coordinates.py} & SRD-ordered parallel coordinates & \ref{fig:viz:parcoord} \\[2pt]
+\code{plot\_02\_maps\_constellations.py} & SRD maps and SRD constellations & \ref{fig:viz:maps} \\[2pt]
+\code{plot\_03\_heatmaps\_dendrograms.py} & Pairwise SRD: heatmaps, dendrograms and groups & \ref{fig:viz:heatmap} \\[2pt]
+\end{longtable}}
+
+\section[Segmentation: ranking regimes]{Segmentation: ranking regimes and range-dependent agreement}
+Folder \code{examples/06\_segmentation/}. The methods are described in \cref{ch:seg}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_ranking\_regimes.py} & Regimes of a ranking sequence & \ref{fig:seg:regimes} \\[2pt]
+\code{plot\_02\_local\_agreement.py} & Where does a method fail? Range-dependent agreement & \ref{fig:seg:local} \\[2pt]
+\end{longtable}}
+
+\section[SRD as a fusion tool: model selection]{SRD as a fusion tool: model selection, outliers and GPCM}
+Folder \code{examples/07\_fusion/}. The methods are described in \cref{ch:fusion}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_merit\_fusion.py} & Selecting a calibration model by fusing merits & \ref{fig:fusion:merits} \\[2pt]
+\code{plot\_02\_outliers\_and\_roc.py} & Consensus outliers and one-class decisions & \ref{fig:fusion:outliers} \\[2pt]
+\code{plot\_03\_gpcm.py} & The generalized pair-correlation method & --- \\[2pt]
+\end{longtable}}
+
+\section[Diagnostics]{Diagnostics, simplification and reporting}
+Folder \code{examples/08\_diagnostics/}. The methods are described in \cref{ch:diag}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_influence\_sensitivity.py} & Influence, reference sensitivity and noise robustness & \ref{fig:diag:influence} \\[2pt]
+\code{plot\_02\_reduction\_and\_report.py} & Simplification and the one-call report & \ref{fig:diag:report} \\[2pt]
+\end{longtable}}
+

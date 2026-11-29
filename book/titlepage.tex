@@ -1,0 +1,38 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{30}{35}\selectfont\color{fcink}Sum of Ranking\\Differences\\in Python\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}The {\ttfamily srdkit} toolbox\par}
+\vspace{40mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}K\'aroly H\'eberger\\\'Ad\'am Ipkovich\\J\'anos Abonyi\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}HUN-REN Research Centre for Natural Sciences, Budapest\\University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Sum of Ranking Differences in Python. The \texttt{srdkit} toolbox}\\
+K\'aroly H\'eberger, \'Ad\'am Ipkovich, J\'anos Abonyi\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 K\'aroly H\'eberger, \'Ad\'am Ipkovich, J\'anos Abonyi. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{srdkit} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/srdkit}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/srdkit}\\
+Installation: \texttt{pip install srdkit}
+
+\bigskip
+\noindent The package builds on the sum of ranking differences introduced by H\'eberger (TrAC Trends in Analytical Chemistry 29: 101--109, 2010) and on the extensions of the authors and their co-workers. The greenhouse gas data are those compiled by Ipkovich, H\'eberger and Abonyi (Mathematics 9: 3203, 2021) from the Climate Watch CAIT database, FAOSTAT, OECD/IEA and World Bank statistics. The research summarized in this book was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package. The cover shows the parallel coordinates of the emission rankings of 146 countries, with the axes ordered by SRD with \texttt{srdkit}.\par}

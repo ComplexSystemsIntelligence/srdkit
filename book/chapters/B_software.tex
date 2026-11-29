@@ -1,0 +1,50 @@
+\chapter{Correspondence with other SRD software}\label{app:software}
+
+SRD has been implemented several times since 2010. This appendix lists the implementations we are aware of and maps their main functions to \code{srdkit}, so that published analyses can be reproduced and checked. The addresses were valid in November 2026.
+
+\section{Implementations}
+
+\begin{description}
+\item[Excel macro.] The original implementation by H\'eberger and Koll\'ar-Hunek, a Microsoft Excel macro with the randomization test and cross-validation; available from \url{http://aki.ttk.hu/srd/} together with macros for DnE, DnM, PCM and GPCM \cite{heberger:2026:dma}. The DnE and DnM codes are also in the supplementary material of \cite{heberger:2026:dne}.
+\item[rSRD.] The R package of Staudacher, Sziklai and Olsson on CRAN (version 0.2.0, June 2026) \cite{sziklai:2026:rsrd}, with a C++ core for the null distributions and cross-validation.
+\item[MATLAB.] Codes by Kalivas for SRD and for one-class classification with SRD and ROC curves \cite{lemos:2020:oneclass}, and the MATLAB/Octave toolbox of SRD-ordered parallel coordinates, \url{https://github.com/abonyilab/parcoord} \cite{abonyilab:parcoord}.
+\item[Python and web.] The \code{srdpy} script of Bajusz \cite{bajusz:srdpy} and the Shiny application ``SRD online'' of Gere (\url{https://attilagere.shinyapps.io/srdonline/}), both with some limitations \cite{heberger:2026:dne}.
+\end{description}
+
+\section{rSRD and srdkit}
+
+\Cref{tab:sw:rsrd} maps the exported functions of rSRD to \code{srdkit}. In \code{srdkit} the reference is always a separate argument (a rule name, a callable or a vector). The main difference is in the null distribution: \code{calculateSRDDistribution} simulates; its option \code{"f"} (the observed tie patterns of both vectors) is the permutation null that \code{srdkit} computes exactly (\cref{sec:valid:exact}), the other options are reproduced by \code{footrule\_null\_monte\_carlo(option=...)} (\cref{sec:valid:moments}).
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\caption{rSRD functions and their \code{srdkit} counterparts.}\label{tab:sw:rsrd}\\
+\toprule rSRD & \code{srdkit}\\\midrule\endfirsthead
+\toprule rSRD & \code{srdkit}\\\midrule\endhead
+\bottomrule\endfoot
+\code{calculateSRDValues} & \code{srd(X, reference=...)}; values in \code{.srd}, normalized in \code{.normalized}\\
+\code{calculateSRDDistribution} & \code{null\_distribution} (exact), \code{footrule\_null\_monte\_carlo(option="n"|"r"|"t"|"p"|"d"|"f")}\\
+\code{plotPermTest} & \code{viz.plot\_srd(result, result.validate())}\\
+\code{calculateCrossValidation} & \code{cross\_validate} and \code{CVResult.test(test="wilcoxon"|"dietterich"|"alpaydin")}\\
+\code{plotCrossValidation} & \code{viz.plot\_cv}\\
+\code{plotHeatmapSRD} & \code{viz.plot\_heatmap(pairwise\_srd(X))}, \code{viz.plot\_covat(covat(X))}\\
+\code{utilsCreateReference} & \code{make\_reference(X, method=...)}\\
+\code{utilsCalculateRank}, \code{utilsRankingMatrix} & \code{ranking.rank\_vector}, \code{rank\_matrix}\\
+\code{utilsMaxSRD} & \code{srd\_max}, \code{core.attainable\_max}\\
+\code{utilsTieProbability} & \code{ranking.tie\_probability}\\
+\code{utilsDetailedSRD} & \code{SRDResult.differences}, \code{SRDResult.contributions}\\
+\code{utilsCalculateDistance} & \code{distances.footrule} and the other distances of \cref{sec:fam:distances}\\
+\code{utilsPreprocessDF} & \code{ranking.orient} (directions), \code{utility.transform}\\
+\end{longtable}}
+
+\section{Other implementations and srdkit}
+
+\begin{description}
+\item[Excel macro.] The SRD sheet corresponds to \code{srd} with a row-rule reference; the macro's random-number distribution to \code{null\_distribution} (exact for any $n$ and ties); its cross-validation sheets to \code{cross\_validate(scheme="contiguous")} or \code{"random"}. The DnE and DnM macros correspond to \code{dne}, \code{dnm} and \code{value\_crrn}; the PCM and GPCM macros to \code{gpcm.pcm\_test} and \code{gpcm\_ranking(test="ce"|"williams")}.
+\item[parcoord (MATLAB/Octave).] The ordering by SRD and deviation angle is \code{parcoord.angle\_order}, ported faithfully from the authors' code; the plots are \code{viz.plot\_parallel(method="angle")}.
+\item[Kalivas' MATLAB codes.] Model-merit fusion is \code{merit\_fusion}, one-class decisions with ROC curves \code{srd\_roc}, consensus outliers \code{consensus\_outliers}.
+\item[srdpy and SRD online.] Both compute SRD with the row-average or an external reference and the simulated random distribution; \code{srd} and \code{crrn} give the same values, with the exact distribution.
+\end{description}
+
+\section{Reproducing published numbers}
+
+Small differences between implementations have three sources: the tie convention (mid-ranks in all implementations listed here), the randomization distribution (simulated with a finite number of draws everywhere except in \code{srdkit}, which is exact; the XX1 limit can therefore differ by one SRD unit near a discrete step), and the random splits of cross-validation (fix \code{random\_state} to reproduce \code{srdkit} results). The test suite of \code{srdkit} checks the exact distributions against enumeration and against OEIS A062869 \cite{oeis:a062869}, and the moments against the formulas of Diaconis and Graham \cite{diaconis:1977:footrule}.

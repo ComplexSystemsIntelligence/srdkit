@@ -1,0 +1,65 @@
+\chapter{Visualization}\label{ch:viz}
+\begin{roadmap}
+The SRD plot made the method popular: one line per solution on a common axis, with the distribution of random rankings drawn over it. But the plot is one-dimensional --- two solutions equally far from the reference may be far from each other --- and it hides which objects cause the differences. This chapter collects the views that complement it: contributions and rank flows that open up a single SRD value, heatmaps and dendrograms of the pairwise SRD matrix, SRD-ordered parallel coordinates, and two maps that place the solutions in the plane.
+\end{roadmap}
+
+\section{Inside an SRD value: contributions and rank flows}\label{sec:viz:contrib}
+
+An SRD value is a sum of object-wise contributions $\abs{r_{ij}-q_i}$. The contribution heatmap (\code{viz.plot\_contributions}) shows them with the objects sorted by the reference, so that a solution failing in one part of the range appears as a coloured band; \cref{ch:seg} turns such bands into segments. The rank flow (\code{viz.plot\_rank\_flow}) connects the position of every object in the reference with its positions in selected solutions, a slope chart of the ranks: long, steep lines are the large displacements (\cref{fig:viz:contrib}).
+
+\exfig{01_basics/plot_01_first_srd_2}[Contributions and rank flow]{The illustrative example of \cref{ch:intro}. Left: contributions $\abs{r_{ij}-q_i}$ of every object (rows, sorted by the reference) to the SRD of every solution. Right: rank flow from the reference to three solutions; colours follow the signed displacement.}{viz:contrib}
+
+\section{Heatmaps, dendrograms and groups}\label{sec:viz:heatmap}
+
+Taking every solution in turn as the reference of the others gives the matrix of pairwise SRD values (\code{pairwise\_srd}). Without ties it is a matrix of footrule distances, a metric; its heatmap, reordered by optimal leaf ordering \cite{barjoseph:2001:leaf}, and its average-linkage dendrogram show which solutions rank the objects alike (\cref{fig:viz:heatmap}). \code{srd\_clusters} cuts the dendrogram, \code{representative\_solutions} finds medoids that can stand for their groups --- one variable per SRD-defined group can be enough, which makes SRD a tool of variable selection \cite{heberger:2026:dne} --- and \code{similarity\_groups} marks the pairs whose mutual SRD is significantly small, using the exact null distribution of each pair's tie patterns. The rSRD package draws the same heatmap \cite{sziklai:2026:rsrd}; the column-sum ordering of the matrix is the HM member of the consensus framework (\cref{fig:dec:covat}).
+\pysnippet{examples/05_visualization/plot_03_heatmaps_dendrograms.py}{groups}
+
+\exfig{05_visualization/plot_03_heatmaps_dendrograms_1}[Pairwise SRD heatmap and dendrogram]{Twelve simulated criteria driven by three latent factors (40 alternatives). Left: pairwise SRD reordered by optimal leaf ordering. Right: average-linkage dendrogram; the three groups of criteria are recovered.}{viz:heatmap}
+
+\section{SRD-ordered parallel coordinates}\label{sec:viz:parcoord}
+
+Parallel coordinates \cite{inselberg:1985:parallel} draw every object as a polyline across vertical axes. With ranks on the axes, two neighbouring axes produce exactly one crossing for every discordant pair of objects, so the number of crossings between axes $a$ and $b$ is their Kendall distance, $(1-\tau)\,n(n-1)/4$ without ties (\cref{fig:viz:crossing}). The order of the axes therefore decides how readable the plot is: similar variables should be neighbours.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.6cm,y=0.55cm]
+  \foreach \a/\lab in {0/reference, 1/$a$, 2/$b$} {\draw[fcgray, thick] (\a,0.5) -- (\a,5.5); \node[font=\scriptsize, below] at (\a,0.4) {\lab};}
+  \foreach \r/\p/\q/\c in {1/1/2/fcblue, 2/2/1/fcverm, 3/3/3/fcgreen, 4/4/5/fcorange, 5/5/4/fcpurple} {
+    \draw[\c, line width=1.1pt] (0,6-\r) -- (1,6-\p) -- (2,6-\q);
+    \fill[\c] (0,6-\r) circle (1.6pt); \fill[\c] (1,6-\p) circle (1.6pt); \fill[\c] (2,6-\q) circle (1.6pt);}
+  \node[font=\scriptsize, align=left, anchor=west] at (2.3,4.2) {between $a$ and $b$: two crossings\\= two discordant pairs\\= Kendall distance};
+  % deviation angle sketch
+  \begin{scope}[xshift=7.2cm, yshift=0.6cm, x=1cm, y=1cm]
+    \coordinate (O) at (0,0); \coordinate (J) at (3.2,0.4); \coordinate (M) at (2.4,2.1);
+    \draw[fcgreen!70!black, thick] (O) -- node[below, font=\scriptsize, text=fcink] {$\SRD_{0j}$} (J);
+    \draw[fcgreen!70!black, thick] (O) -- node[above left, font=\scriptsize, text=fcink] {$\SRD_{0m}$} (M);
+    \draw[fcbrand, thick, dashed] (J) -- node[right, font=\scriptsize, text=fcink] {$\SRD_{jm}$} (M);
+    \fill[fcgreen!70!black] (O) circle (2pt) node[left, font=\scriptsize] {reference};
+    \fill[fcbrand] (J) circle (2pt) node[right, font=\scriptsize] {$j$};
+    \fill[fcbrand] (M) circle (2pt) node[above, font=\scriptsize] {$m$};
+    \draw[fcverm, thick] (0.8,0.1) arc (7:41:0.8); \node[font=\scriptsize, text=fcverm] at (1.15,0.45) {$\gamma_{jm}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: in a parallel-coordinate plot of ranks every crossing between neighbouring axes is a discordant pair, so the crossings count the Kendall distance. Right: the deviation angle $\gamma_{jm}$ of two variables seen from the reference, from the three SRD values by the law of cosines.}\label{fig:viz:crossing}
+\end{figure}
+
+Ipkovich, H\'eberger and Abonyi \cite{ipkovich:2021:parcoord} order the axes by SRD: the reference is placed at position 0 and every variable at its distance $\SRD_{0j}$ from it, and the \emph{deviation angle}
+\begin{equation}\label{eq:viz:angle}
+  \cos\gamma_{jm}=\frac{\SRD_{0j}^2+\SRD_{0m}^2-\SRD_{jm}^2}{2\,\SRD_{0j}\,\SRD_{0m}}
+\end{equation}
+decides on which side of the reference a variable goes, so that variables that deviate from the reference in similar ways are drawn next to each other. \code{parcoord.angle\_order} is a faithful port of the authors' MATLAB/Octave code \cite{abonyilab:parcoord}. The package adds orderings that minimize the summed SRD, or directly the exact number of crossings, of neighbouring axes: a shortest Hamiltonian path, solved exactly by the Held--Karp dynamic programme \cite{held:1962:tsp} for up to thirteen axes and by nearest neighbour with 2-opt above (new), and the multidimensional-scaling order \cite{torgerson:1952:mds} used as a benchmark in the paper. \code{compare\_orderings} counts the crossings of every ordering.
+\pysnippet{examples/05_visualization/plot_01_parallel_coordinates.py}{orderings}
+
+\exfig{05_visualization/plot_01_parallel_coordinates_1}[Alphabetical and SRD-angle orderings]{Twelve indicators of 146 countries (2018) with total emissions per capita as reference, ranks on the axes. Top: alphabetical order of the axes. Bottom: the SRD-angle order of Ipkovich et al., axes placed at their SRD from the reference; lines are coloured by the reference class.}{viz:parcoord}
+
+\exfig{05_visualization/plot_01_parallel_coordinates_2}[Crossing-minimal ordering]{The same data with the axis order that minimizes the exact number of crossings (Held--Karp), equidistant axes.}{viz:tsp}
+
+\section{SRD maps and constellations}\label{sec:viz:maps}
+
+Two solutions with the same SRD value may make very different errors. The \textbf{SRD map} (\code{srd\_map}, new) applies classical multidimensional scaling \cite{torgerson:1952:mds} to the pairwise SRD matrix including the reference, so that planar distances approximate all SRD values. The \textbf{SRD constellation} (\code{constellation}, new) keeps the SRD from the reference exact: the reference is the origin, every solution sits at its normalized SRD as radius, and the angle is the deviation angle of \cref{eq:viz:angle} measured from the best solution, with the sign chosen so that the planar distances reproduce the pairwise SRD values as well as possible. Both report their stress, the relative error of the represented distances. In \cref{fig:viz:maps} two of the six simulated methods have nearly the same SRD but err differently --- one by a nonlinear transformation, the other by noise --- and the second dimension separates them; the rings of the constellation are the XX1, Med and XX19 limits.
+\pysnippet{examples/05_visualization/plot_02_maps_constellations.py}{map}
+
+\exfig{05_visualization/plot_02_maps_constellations_1}[SRD plot, map and constellation]{Six simulated methods against the true ranking (30 objects). Left: SRD plot. Middle: SRD map (classical MDS of all pairwise SRD values). Right: SRD constellation, radius = exact SRD from the reference, rings at the XX1, Med and XX19 limits.}{viz:maps}
+
+\begin{summarybox}{Visualization}
+Contributions and rank flows open up an SRD value object by object. The pairwise SRD matrix, shown as a heatmap and a dendrogram, reveals groups of solutions and their representatives. In parallel coordinates of ranks the crossings of neighbouring axes are discordant pairs; SRD-angle orderings and crossing-minimal Hamiltonian paths make the plot readable. The SRD map and the SRD constellation add the second dimension that the one-dimensional SRD plot lacks.
+\end{summarybox}

@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper,twoside,openright]{book}
+\input{preamble}
+\newcommand{\fcversion}{1.0}
+\newcommand{\fcdate}{November 2026}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Sum of Ranking Differences in Python},pdfauthor={K\'aroly H\'eberger, \'Ad\'am Ipkovich, J\'anos Abonyi},pdfsubject={The srdkit toolbox},pdfkeywords={sum of ranking differences, SRD, method comparison, ranking, Spearman footrule, permutation test, cross-validation, multicriteria decision making, Promethee, parallel coordinates, Python}}
+\begin{document}
+\pagenumbering{alph}
+\IfFileExists{cover/cover.pdf}{\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}\cleardoublepage}{}
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_foundations}
+\input{chapters/03_validation}
+\input{chapters/04_family}
+\input{chapters/05_decision}
+\input{chapters/06_visualization}
+\input{chapters/07_segmentation}
+\input{chapters/08_fusion}
+\input{chapters/09_diagnostics}
+\appendix
+\input{chapters/A_api}
+\input{chapters/B_software}
+\input{chapters/C_examples}
+\backmatter
+\fcbibliography
+% the back cover goes on a left-hand (even) page
+\IfFileExists{cover/cover.pdf}{\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}}{}
+\end{document}

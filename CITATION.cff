@@ -1,0 +1,76 @@
+cff-version: 1.2.0
+message: "If you use srdkit, please cite it as below, together with the original publications of the methods you use."
+type: software
+title: "srdkit: sum of ranking differences in Python"
+version: "1.0"
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/srdkit"
+url: "https://complexsystemsintelligence.github.io/srdkit"
+authors:
+  - family-names: Héberger
+    given-names: Károly
+    affiliation: "HUN-REN Research Centre for Natural Sciences, Budapest, Hungary"
+  - family-names: Ipkovich
+    given-names: Ádám
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+  - family-names: Abonyi
+    given-names: János
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+keywords:
+  - sum of ranking differences
+  - SRD
+  - method comparison
+  - model comparison
+  - multicriteria decision making
+  - ranking
+  - randomization test
+  - cross-validation
+  - chemometrics
+references:
+  - type: article
+    title: "Sum of ranking differences compares methods or models fairly"
+    authors:
+      - family-names: Héberger
+        given-names: Károly
+    journal: "TrAC Trends in Analytical Chemistry"
+    volume: 29
+    start: 101
+    end: 109
+    year: 2010
+    doi: 10.1016/j.trac.2009.09.009
+  - type: article
+    title: "Sum of ranking differences for method discrimination and its validation: comparison of ranks with random numbers"
+    authors:
+      - family-names: Héberger
+        given-names: Károly
+      - family-names: Kollár-Hunek
+        given-names: Klára
+    journal: "Journal of Chemometrics"
+    volume: 25
+    start: 151
+    end: 158
+    year: 2011
+    doi: 10.1002/cem.1320
+  - type: article
+    title: "Sum of Euclidean distance differences and sum of absolute Manhattan distance differences: multicriteria decision making tools for small data tables"
+    authors:
+      - family-names: Héberger
+        given-names: Károly
+    journal: "Analytica Chimica Acta"
+    volume: 1381
+    start: 344649
+    year: 2026
+    doi: 10.1016/j.aca.2025.344649
+  - type: article
+    title: "Framework for fair model comparison as standard for multicriteria decision making"
+    authors:
+      - family-names: Héberger
+        given-names: Károly
+    journal: "Decision Making and Analysis"
+    volume: 4
+    issue: 1
+    start: 257
+    end: 283
+    year: 2026

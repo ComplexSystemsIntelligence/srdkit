@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "srdkit"
+version = "1.0"
+description = "Sum of Ranking Differences (SRD) in Python: the complete SRD family (classic, tied, weighted, value-based DnE/DnM, utility-based uSRD, Promethee P-SRD, NMF-SRD), exact null distributions for any tie pattern, cross-validation tests, SRD-ANOVA, data-driven weights, a tested consensus of complementary MCDM methods, GPCM, fusion, segmentation, representation and visualization."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "Károly Héberger", email = "heberger.karoly@ttk.hu" },
+  { name = "Ádám Ipkovich" },
+  { name = "János Abonyi", email = "janos@abonyilab.com" },
+]
+maintainers = [
+  { name = "János Abonyi", email = "janos@abonyilab.com" },
+]
+keywords = ["sum of ranking differences", "SRD", "method comparison", "model comparison", "multicriteria decision making", "MCDM", "ranking", "Spearman footrule", "permutation test", "cross-validation", "chemometrics", "Promethee", "parallel coordinates", "rank aggregation"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Scientific/Engineering :: Visualization",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+ml = ["scikit-learn>=1.3"]
+excel = ["openpyxl>=3.1"]
+docs = [
+  "sphinx>=7", "pydata-sphinx-theme", "sphinx-gallery>=0.15", "numpydoc",
+  "myst-parser", "sphinx-copybutton", "sphinx-design", "openpyxl>=3.1",
+]
+test = ["pytest>=7", "pytest-cov"]
+all = ["srdkit[ml,excel]"]
+dev = ["srdkit[docs,test,all]", "ruff", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/ComplexSystemsIntelligence/srdkit"
+Documentation = "https://complexsystemsintelligence.github.io/srdkit"
+Repository = "https://github.com/ComplexSystemsIntelligence/srdkit"
+Issues = "https://github.com/ComplexSystemsIntelligence/srdkit/issues"
+Changelog = "https://github.com/ComplexSystemsIntelligence/srdkit/blob/main/CHANGELOG.md"
+"Book (PDF)" = "https://complexsystemsintelligence.github.io/srdkit/srdkit-book.pdf"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/srdkit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/srdkit", "tests", "examples", "README.md", "LICENSE", "CITATION.cff", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/srdkit"]
+addopts = "-q --doctest-modules --ignore=examples --ignore=docs --ignore=book"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY"]
+ignore = ["E741", "B028", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/**" = ["E402", "E501", "B018"]
+"book/**" = ["E501"]

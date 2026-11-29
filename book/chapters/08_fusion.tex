@@ -1,0 +1,35 @@
+\chapter{SRD as a fusion tool}\label{ch:fusion}
+\begin{roadmap}
+Many decisions rest on several partial measures at once: a calibration model is judged by its training error, its cross-validation error and the roughness of its coefficients; an outlier by a dozen diagnostics; a predictor by its pairwise agreement with the response. SRD fuses such measures without weights, because it only asks how the candidates are ordered. This chapter shows three fusion tasks from the literature --- selecting a model by fusing merits, detecting consensus outliers and setting a one-class threshold with a ROC curve --- and the generalized pair-correlation method, a non-parametric companion of SRD.
+\end{roadmap}
+
+\section{Selecting a model by fusing merits}\label{sec:fusion:merits}
+
+Choosing the tuning parameter of a calibration model --- the number of PLS latent variables, the ridge parameter --- usually relies on one merit, typically the cross-validation error, although several merits are informative and they disagree. Kalivas, H\'eberger and Andries \cite{kalivas:2015:merits} fused them with SRD and no weighting: the rows of the matrix are merits (RMSEC, split-wise RMSECV values, $1-R^2$, the norm and the jaggedness of the regression vector), the columns the candidate models; every row is scaled to unit length, the target of each row is its best value (the row minimum for error-like merits) and the model with the smallest SRD is selected. Models whose cross-validated SRD values do not differ significantly from it form an equivalent set, from which the most parsimonious one can be taken. \code{merit\_fusion} implements the procedure; \code{merits\_from\_cv} assembles the merit table from cross-validated predictions.
+\pysnippet{examples/07_fusion/plot_01_merit_fusion.py}{merits}
+
+\exfig{07_fusion/plot_01_merit_fusion_1}[Merit fusion along a ridge path]{Ridge-regression models of simulated spectra along the ridge path. Left: SRD of the candidate models against the row-best target, with CRRN verdicts. Right: cross-validated SRD values and Wilcoxon tests of neighbouring models.}{fusion:merits}
+
+\section{Consensus outliers}\label{sec:fusion:outliers}
+
+Outlier diagnostics (Hotelling's $T^2$, $Q$ residuals, leverages, studentized residuals) disagree, and each depends on tuning parameters. Brownfield and Kalivas \cite{brownfield:2017:outliers} evaluated many measures across windows of tuning parameters and fused them with SRD, avoiding the choice of one measure and one parameter. \code{consensus\_outliers} follows this idea: every measure ranks the samples (1 = least, $n$ = most outlying) and every sample gets the sum of its rank differences from the most outlying rank,
+\begin{equation}\label{eq:fusion:outlier}
+  D_s=\sum_{k=1}^K\bigl(n-r_{sk}\bigr),
+\end{equation}
+which is the SRD of the sample's rank profile against the row-maximum profile; small values mean \emph{consistently} outlying. Under exchangeable samples every rank is uniform on $1,\dots,n$. For independent measures the null distribution of $D_s$ is the exact convolution of discrete uniform distributions, but outlier measures are positively correlated, which widens the distribution and would make the exact test flag too many samples; the default null is therefore a normal distribution with mean $K(n-1)/2$ and variance $\frac{n^2-1}{12}\sum_{k,l}\rho_{kl}$, where $\rho_{kl}$ are the rank correlations of the measures (new). The test is exploratory: ranks express how consistently a sample is on top, not how far it lies.
+\pysnippet{examples/07_fusion/plot_02_outliers_and_roc.py}{outliers}
+
+\section{One-class decisions with a ROC curve}\label{sec:fusion:roc}
+
+In one-class classification a sample is accepted as a member of the target class when its SRD from the class profile is small. Lemos and Kalivas \cite{lemos:2020:oneclass} set the threshold with a receiver operating characteristic curve, which removes many subjective decisions and balances sensitivity and specificity. \code{srd\_roc} computes the curve, its area and the threshold that maximizes Youden's index from the SRD values of target and non-target samples.
+
+\exfig{07_fusion/plot_02_outliers_and_roc_1}[Consensus outliers and ROC]{Forty simulated samples with four planted outliers evaluated by many outlier measures. Left: normalized rank-difference sums (planted outliers in vermilion). Right: ROC curve of the fused score.}{fusion:outliers}
+
+\section{The generalized pair-correlation method}\label{sec:fusion:gpcm}
+
+The pair-correlation method (PCM) of Rajk\'o and H\'eberger \cite{rajko:2001:pcm} decides which of two predictors $x_1$, $x_2$ is more closely related to a response $y$ without a model. For every pair of objects with $y_i\ne y_j$ each predictor either changes in the same direction as $y$ or in the opposite one, and the four outcomes are counted in a $2\times2$ table ($A$: both agree, $B$: only $x_1$, $C$: only $x_2$, $D$: neither). $x_1$ is superior when $B$ exceeds $C$ significantly; the conditional exact test of $B$ against $B+C$ decides (\code{gpcm.pcm\_test}). The generalization (GPCM) \cite{heberger:2002:gpcm} compares all predictors pairwise; every comparison has a winner, a loser or no decision, and the predictors are ordered by wins, by wins minus losses, or by wins minus losses weighted by the probabilities of the decisions. With the gold standard as the response GPCM orders solutions as SRD does, from a different angle \cite{andric:2015:lipophilicity}. Replacing the exact test by Williams' $t$ test of two dependent correlations (\cref{eq:dec:williams}) gives the second ordering used in the consensus framework; the two probability-weighted orderings are the CEpW and WtpW members of \cref{sec:dec:fair}.
+\pysnippet{examples/07_fusion/plot_03_gpcm.py}{gpcm}
+
+\begin{summarybox}{SRD as a fusion tool}
+SRD fuses partial measures without weights. It selects calibration models from several merits with the row-best target and offers an equivalent set from cross-validation; it detects samples that are consistently outlying across many diagnostics, with a null distribution that respects their correlation; and with a ROC curve it sets one-class thresholds. GPCM decides between predictors by counting agreeing and disagreeing object pairs; with the exact test and with Williams' $t$ test it gives the CEpW and WtpW orderings.
+\end{summarybox}

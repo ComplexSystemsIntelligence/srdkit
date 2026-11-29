@@ -1,0 +1,150 @@
+\chapter{SRD in decision making}\label{ch:decision}
+\begin{roadmap}
+SRD was born as a fair way of comparing methods and models, and comparing alternatives over many criteria is exactly what multicriteria decision making (MCDM) does. This chapter places SRD among the MCDM methods. It starts with what distinguishes SRD from them --- no weights, a gold standard, and two built-in statistical validations --- and with the use of SRD to compare and combine classical MCDM methods. It then proves the exact link between SRD and Promethee, treats many-objective ranking with NMF and post-Pareto analysis, shows how SRD supplies weights that are present in the data, and ends with H\'eberger's consensus framework, which turns the choice among hundreds of MCDM methods into a statistically tested consensus of complementary ones.
+\end{roadmap}
+
+\section{SRD among the MCDM methods}\label{sec:dec:mcdm}
+
+In MCDM terms the rows of the SRD input are criteria (or objectives, or performance measures) and the columns are alternatives (or solutions, models, methods); the transposed arrangement is also common, and only convention distinguishes them \cite{heberger:2026:dne}. SRD ranks the alternatives by their closeness to a gold standard. When no gold standard is known, the reference is fused from the data according to their meaning: row minima for error-like criteria, row maxima for accuracies and correlation-like criteria, a mixture of the two within one reference column when both kinds of criteria are present, and the row mean or median otherwise \cite{heberger:2010:srd,heberger:2026:dne}. Three properties set SRD apart from the classical MCDM methods \cite{heberger:2026:dne}:
+\begin{itemize}
+\item \textbf{No weights.} The weights or preference values of most MCDM methods inevitably bring subjectivity into the decision, and the many ``objective'' weighting schemes give different rankings, so choosing one of them is subjective again.
+\item \textbf{No direction assumption.} SRD needs no assumption that larger values are better: an alternative that ranks the objects reversely shows up as such, beyond the XX19 line.
+\item \textbf{Built-in statistical validation, twice.} The randomization test tells whether an alternative can be distinguished from a random ranking at all, and cross-validation assigns uncertainties so that the differences of alternatives can be tested. In his comparison of SRD, DnE and DnM with the classical MCDM methods H\'eberger found no other MCDM method that offers either of the two \cite{heberger:2026:dne}.
+\end{itemize}
+The last point has practical weight. Vinogradova compared Simple Additive Weighting, TOPSIS, COPRAS, MOORA and Promethee on expert assessments of five alternatives and noted that small variations of the initial data changed the ranking of the best alternatives \cite{vinogradova:2019:madm}; the SRD analysis of the same table showed that none of the five alternatives ranked the criteria better than random, i.e.\ there was no reason to rank them, while leave-one-out uncertainties and ANOVA still revealed significant differences between some of them \cite{heberger:2026:dne}. Whether MCDM methods can be benchmarked at all remains an open question; Sa\l abun, W\k{a}tr\'obski and Shekhovtsov compared TOPSIS, VIKOR, COPRAS and Promethee II under several weighting and normalization schemes for up to five criteria \cite{salabun:2020:benchmarkable}. Because SRD works in both directions, the transposed table can be analysed too, whenever the ranking of the criteria by the alternatives is meaningful \cite{heberger:2026:dne,gere:2022:nfl}.
+
+\paragraph{Comparing MCDM methods with SRD.} SRD is also a tool for comparing the rankings of MCDM methods. Louren\c{c}o and Lebensztajn ranked Pareto solutions with eight methods and used SRD to find which methods agree with their consensus \cite{lourenco:2018:postpareto}. \code{srdkit.mcda} implements eleven classical methods compactly (simple additive weighting, weighted product, TOPSIS \cite{hwang:1981:madm}, VIKOR \cite{opricovic:2004:vikor}, MOORA, weighted Tchebycheff, the desirability index \cite{derringer:1980:desirability}, quality loss, Borda, Copeland and Promethee II \cite{brans:1985:promethee}); \code{mcda\_scores} returns an alternatives $\times$ methods table in which larger is always better, ready for SRD with the mean-rank (Borda) reference.
+\pysnippet{examples/04_decision/plot_03_mcda_consensus.py}{mcda}
+
+\exfig{04_decision/plot_03_mcda_consensus_1}[MCDM methods against their consensus]{Eleven MCDM methods ranking 25 simulated alternatives on six criteria. Left: SRD against the mean rank of all methods, with CRRN verdicts. Right: pairwise SRD of the methods, ordered by hierarchical clustering.}{dec:mcda}
+
+The transposed problem --- methods as objects, alternatives as columns, row maximum of the normalized scores as reference --- ranks the alternatives by how consistently they are at the top of the methods' lists:
+\pysnippet{examples/04_decision/plot_03_mcda_consensus.py}{transpose}
+
+\section{SRD and Promethee}\label{sec:dec:promethee}
+
+Promethee \cite{brans:1985:promethee} compares the alternatives pairwise on every criterion. A preference function $F_k$ maps the difference $d_k(a_i,a_j)=g_k(a_i)-g_k(a_j)$ to a preference degree $P_k(a_i,a_j)\in[0,1]$; the unicriterion net flow
+\begin{equation}\label{eq:dec:flow}
+  \phi_k(a_i)=\frac1{n-1}\sum_{j\ne i}\bigl[P_k(a_i,a_j)-P_k(a_j,a_i)\bigr]
+\end{equation}
+summarizes how much $a_i$ outranks the others on criterion $k$, and Promethee II ranks by the global net flow $\phi(a_i)=\sum_kw_k\phi_k(a_i)$. The GAIA plane projects the matrix of unicriterion flows on its first two principal components. Abonyi, Czvetk\'o, Koszty\'an and H\'eberger \cite{abonyi:2022:promethee} showed that SRD is a special case of Promethee and defined P-SRD, the $L_1$ distance of each criterion's unicriterion flow from the global flow. The connection is exact:
+
+\begin{proposition}[SRD as Promethee]\label{prop:dec:promethee}
+With the usual preference function ($P_k=1$ if $d_k>0$, otherwise $0$) the unicriterion net flow is an affine function of the mid-rank $r_{ik}$ of $a_i$ on criterion $k$ (rank 1 = smallest value):
+\begin{equation}\label{eq:dec:identity}
+  \phi_k(a_i)=\frac{2r_{ik}-n-1}{n-1}.
+\end{equation}
+Consequently the footrule distance of two criteria is $\frac{n-1}{2}\sum_i\abs{\phi_k(a_i)-\phi_l(a_i)}$, and P-SRD with the usual criterion and equal weights is $\frac{2}{n-1}$ times the SRD of criterion $k$ against the mean rank $\bar r_i=\frac1K\sum_lr_{il}$ (without re-ranking the mean).
+\end{proposition}
+\begin{proof}
+Let $L_i$ and $G_i$ be the numbers of alternatives with a smaller and a larger value than $a_i$ on criterion $k$, and $E_i$ the number of others tied with it. With the usual criterion, $\sum_{j}P_k(a_i,a_j)=L_i$ and $\sum_jP_k(a_j,a_i)=G_i$, so $\phi_k(a_i)=(L_i-G_i)/(n-1)$. The mid-rank is $r_{ik}=L_i+(E_i+2)/2$, and $L_i+G_i+E_i=n-1$; eliminating $E_i$ gives $L_i-G_i=2r_{ik}-n-1$. The other statements follow by linearity: $\phi(a_i)=\frac1K\sum_l\phi_l(a_i)=(2\bar r_i-n-1)/(n-1)$, and $\abs{\phi_k-\phi}=\frac{2}{n-1}\abs{r_{ik}-\bar r_i}$.
+\end{proof}
+
+Other preference functions --- V-shape, linear with indifference threshold, Gaussian --- let the size of the differences count and give a family of SRD variants between the purely ordinal SRD and value-based measures such as DnM. The paper also improved the GAIA plane: principal factoring with communality analysis and the measure of sampling adequacy \cite{kaiser:1974:msa} removes criteria that the plane cannot represent (P-PFA), varimax rotation \cite{kaiser:1958:varimax} or sparse principal components \cite{zou:2006:spca} make the loadings readable (P-sPCA; \code{gaia(sparse\_nonzero=...)} uses the truncated power method \cite{yuan:2013:tpower}), and the index of sparseness quantifies the trade-off between explained variance and readability \cite{abonyi:2022:promethee}.
+\pysnippet{examples/04_decision/plot_02_promethee_psrd.py}{identity}
+
+\exfig{04_decision/plot_02_promethee_psrd_1}[GAIA and sparse GAIA]{GAIA plane of ten simulated criteria in two conflicting groups (left) and the sparse GAIA plane with four non-zero loadings per component (right). Arrows are criteria; the decision stick points along the global net flow.}{dec:gaia}
+
+\section{Many objectives: NMF and SRD}\label{sec:dec:nmf}
+
+With many objectives almost every alternative is Pareto optimal and non-dominated sorting \cite{deb:2002:nsga2} no longer discriminates \cite{petchrompo:2022:pruning}. Abonyi, Ipkovich, D\"org\H{o} and H\'eberger \cite{abonyi:2023:nmf} reduce the $n$ objectives to $p\ll n$ aggregated ones by non-negative matrix factorization \cite{lee:1999:nmf},
+\begin{equation}\label{eq:dec:nmf}
+  \min_{\mW\ge0,\ \mH\ge0}\ \norm{\mX-\mW\mH}_F^2+\alpha\norm{\mW}_F^2+\beta\sum_k\norm{\mathbf h_k}_2^2 ,
+\end{equation}
+whose non-negative loadings never combine negatively correlated objectives --- unlike principal components --- so that the Pareto front of the scores $\mW$ is meaningful. The alternatives are ranked by the layers of non-dominated sorting of $\mW$, and the relative entropy of the layer sizes measures how evenly the ranking spreads them. SRD with the row-maximum reference enters twice: before the factorization it removes the objectives that rank the alternatives randomly or reversely, and afterwards it validates the result.
+\pysnippet{examples/04_decision/plot_04_nmf_srd.py}{nmf}
+
+\exfig{04_decision/plot_04_nmf_srd_1}[NMF and PCA Pareto layers]{Non-dominated layers of 120 simulated alternatives in the plane of two NMF scores (left) and of two principal components (right) after SRD-based selection of the objectives. NMF yields a graded layer structure; the PCA components mix conflicting objectives.}{dec:nmf}
+
+\section{Post-Pareto analysis}\label{sec:dec:pareto}
+
+A multi-objective optimizer returns a Pareto set from which one solution has to be chosen. Louren\c{c}o and Lebensztajn \cite{lourenco:2018:postpareto} scored the Pareto solutions with several MCDM methods, compared the methods with their consensus by SRD, and used the transposed problem to pick the solution that is consistently at the top. \code{post\_pareto\_srd} runs this procedure with the methods of \code{srdkit.mcda}.
+\pysnippet{examples/04_decision/plot_05_post_pareto.py}{pareto}
+
+\exfig[0.72\textwidth]{04_decision/plot_05_post_pareto_1}[Post-Pareto selection]{Non-dominated layers of 200 noisy points of a bi-objective front; the marked point is the solution selected by the SRD consensus of the MCDM methods.}{dec:pareto}
+
+\section{Weights taken from the data}\label{sec:dec:weights}
+
+SRD needs no weights, but it can supply them. Gere, Szak\'al and H\'eberger \cite{gere:2022:nfl} evaluated the 2021 National Football League draft from the grades that eighteen experts gave to the 32 teams. SRD against the hypothetical best expert (the row maximum) split the experts into three groups, and the groups received reversed-rank weights --- 3/6 for the first, 2/6 for the second, 1/6 for the third --- that were used both for a weighted SRD reference and as the criterion weights of TOPSIS. The weights thus follow the structure of the data rather than an external choice; with them the SRD values decreased and the difference between two codings of the grades nearly disappeared \cite{gere:2022:nfl}.
+
+\code{srd\_weights} implements this scheme and two variants: reversed SRD ranks ($w_j\propto m+1-\mathrm{rank}_j$) and the complement of the normalized SRD ($w_j\propto1-\SRD_j/\SRD_{\max}$), which keeps the distances. The groups are found by \code{weights.group\_srd\_values}: explicit cut points (as in the paper), the largest gaps, or the optimal partition of the SRD values into $k$ groups by Fisher's exact one-dimensional clustering. \code{weighted\_reference\_srd} uses the weights for a weighted row mean or median.
+\pysnippet{examples/04_decision/plot_07_data_driven_weights.py}{groupweights}
+
+\paragraph{A fixed point of the weighting (new).} The weights depend on the reference, and the reference on the weights. \code{self\_weighted\_srd} iterates SRD $\to$ weights $\to$ weighted reference $\to$ SRD until the weights stop changing; with the discrete group and rank schemes the iteration either reaches a fixed point or a short cycle, which is reported. In the simulated example of \cref{fig:dec:weights} the row maximum favours the noisiest experts --- a maximum is easily inflated by noise --- whereas the fixed point gives the largest weights to the reliable ones.
+\pysnippet{examples/04_decision/plot_07_data_driven_weights.py}{selfweight}
+
+\exfig{04_decision/plot_07_data_driven_weights_1}[Self-weighted SRD]{Grades of 24 simulated teams by 14 experts of three reliability levels. Left: SRD against the row maximum. Middle: SRD against the self-consistent weighted reference. Right: the fixed-point weights, coloured by SRD group.}{dec:weights}
+
+\paragraph{Criterion weights for weighted MCDM methods.} \code{criterion\_weights} turns the idea around for an MCDM decision matrix: every criterion is a solution ranking the alternatives, and the criteria that agree with the consensus of the criteria get larger weights. The example compares them with the classical ``objective'' schemes --- equal weights, entropy \cite{hwang:1981:madm}, standard deviation, CRITIC \cite{diakoulaki:1995:critic} (\code{mcda.objective\_weights}) --- as TOPSIS weights. The schemes disagree, as H\'eberger emphasizes \cite{heberger:2026:dne}; in the simulation, where the truth is known, SRD tells which weighting recovers it best.
+\pysnippet{examples/04_decision/plot_07_data_driven_weights.py}{criterionweights}
+
+\section{A consensus framework for fair comparison}\label{sec:dec:fair}
+
+More than two hundred MCDM methods exist, and different data structures, disciplinary habits and weighting schemes make their rankings diverge; with enough methods and weights almost any desired ranking can be produced by one of them. H\'eberger \cite{heberger:2026:dma} proposed to standardize instead of choosing: a consensus of a few complementary methods, selected by parsimony, the bias--variance trade-off, different theoretical foundations, statistical testing and balanced ranking behaviour. The reasoning follows proficiency testing in analytical chemistry: the systematic errors of laboratories or methods are taken to be normally distributed around zero, so that they cancel in the consensus, and laboratories are compared by $z$-scores.
+
+\subsection{Seven complementary methods}
+
+The seven methods fall into four groups (\cref{fig:dec:framework}) \cite{heberger:2026:dma}:
+\begin{description}
+\item[A] SRD, DnE and DnM against a gold standard (\cref{ch:found,sec:fam:value}); DnE and DnM usually agree closely, which stabilizes the consensus.
+\item[B] The generalized pair-correlation method \cite{heberger:2002:gpcm} with the gold standard as the response, once with the conditional exact test of the pair counts (CEpW) and once with Williams' $t$ test of two dependent correlations (WtpW), both with probability-weighted ordering (wins minus losses, each weighted by one minus its $p$-value). Williams' statistic, in the form given by Steiger \cite{steiger:1980:correlations}, is
+\begin{equation}\label{eq:dec:williams}
+  t=(r_{1y}-r_{2y})\sqrt{\frac{(n-1)(1+r_{12})}{2\frac{n-1}{n-3}\abs{\mR}+\bar r^{\,2}(1-r_{12})^3}},\qquad \nu=n-3,
+\end{equation}
+with $\abs{\mR}=1-r_{1y}^2-r_{2y}^2-r_{12}^2+2r_{1y}r_{2y}r_{12}$ and $\bar r=(r_{1y}+r_{2y})/2$ (\code{gpcm.williams\_t}). These methods explain rather than predict and rest on a different way of thinking from SRD.
+\item[C] The heatmap (HM): every alternative serves as the benchmark of the others once and only once, as in the COVAT procedure of Andri\'c and H\'eberger \cite{andric:2017:covat}, and the alternatives are ordered by the sums of the symmetric SRD matrix. HM uses many benchmarks and brings variance into the ensemble (\code{covat}, \cref{fig:dec:covat}).
+\item[D] Deep Ranking Analysis by Power Eigenvectors (DRAPE) \cite{todeschini:2019:drape}, which needs no benchmark: a tournament table counts how often each alternative beats each other over the criteria, and the dominant eigenvectors of the table and of its transpose measure power and weakness \cite{ramanujacharyulu:1964:pwr}.
+\end{description}
+For group D \code{srdkit} implements the power--weakness ratio on which DRAPE is built. With directions $\omega_j=\pm1$ and weights $w_j$ of the criteria (rows),
+\begin{equation}\label{eq:dec:pwr}
+  T_{ab}=\sum_jw_j\delta_{ab,j},\quad \delta_{ab,j}=\begin{cases}1&\omega_j(x_{ja}-x_{jb})>0\\ \tfrac12&=0\\0&<0\end{cases},\qquad \mathrm{PWR}_a=\frac{1/m+l_a}{1/m+l^*_a},
+\end{equation}
+where $\mathbf l$ and $\mathbf l^*$ are the unit-sum Perron eigenvectors of $\mathbf T$ and $\mathbf T^{\mathsf T}$ \cite{consonni:2026:spwr}. \code{pwr} computes it, \code{spwr} the smoothed version of Consonni et al.\ that replaces $\delta$ by the graded dominance $\tfrac12[1+\omega_j(x_{ja}-x_{jb})/\Delta x_j]$ \cite{consonni:2026:spwr}, and \code{pwr\_sequence} a sequence of rankings with growing indifference thresholds summarized by its first principal component, in the spirit of DRAPE's sequential rankings and PCA consensus (the DRAPE thresholding schedule itself is not reproduced).
+
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=5mm and 4mm, every node/.style={font=\small}]
+  \node[data, minimum width=30mm] (x) {input matrix\\criteria $\times$ alternatives\\(+ gold standard)};
+  \node[block, right=10mm of x, yshift=16mm, minimum width=34mm] (a) {A: SRD, DnE, DnM\\{\footnotesize gold standard}};
+  \node[block, below=3mm of a, minimum width=34mm] (b) {B: CEpW, WtpW\\{\footnotesize pair correlations}};
+  \node[block, below=3mm of b, minimum width=34mm] (c) {C: HM\\{\footnotesize every alternative as benchmark}};
+  \node[block, below=3mm of c, minimum width=34mm] (d) {D: DRAPE / PWR\\{\footnotesize no benchmark}};
+  \node[block, right=10mm of b, yshift=-4mm, minimum width=30mm] (r) {rank table\\directions unified\\(1 = best)};
+  \node[result, right=8mm of r, yshift=10mm, minimum width=32mm] (cons) {consensus: mean rank,\\standard deviation};
+  \node[result, below=4mm of cons, minimum width=32mm] (test) {Wilcoxon, Friedman,\\Kendall's $W$};
+  \node[result, below=4mm of test, minimum width=32mm] (meth) {methods: Kendall sums,\\adjacent order, LOMO};
+  \foreach \g in {a,b,c,d} {\draw[arrow] (x.east) -- (\g.west); \draw[arrow] (\g.east) -- (r.west);}
+  \draw[arrow] (r.east) -- (cons.west);
+  \draw[arrow] (r.east) -- (test.west);
+  \draw[arrow] (r.east) -- (meth.west);
+\end{tikzpicture}}
+\caption{H\'eberger's consensus framework \cite{heberger:2026:dma}. Seven methods from four groups with different foundations rank the alternatives; after unifying the directions their mean ranks give the consensus, statistical tests decide which differences are real, and three procedures characterize the methods themselves.}\label{fig:dec:framework}
+\end{figure}
+
+\subsection{Consensus and statistical testing}
+
+The rankings are put in the same direction --- SRD, DnE, DnM and HM are smaller-is-better, CEpW, WtpW and DRAPE larger-is-better --- and collected in a rank table $R$ (alternatives $\times$ methods). The mean ranks give the consensus ordering and their standard deviations the variation across methods. Pairwise differences of the alternatives are tested by Wilcoxon's matched-pairs test with the methods as blocks (two-sample $t$ and Mann--Whitney tests are offered as well), and all alternatives at once by Friedman's test \cite{friedman:1937:ranks}. With $k$ alternatives and $m$ methods, Kendall's coefficient of concordance \cite{kendall:1939:mrankings}
+\begin{equation}\label{eq:dec:kendallw}
+  W=\frac{12\sum_a\bigl(R_a-m(k+1)/2\bigr)^2}{m^2(k^3-k)-m\sum T},\qquad \chi^2=m(k-1)W,\qquad \bar r_s=\frac{mW-1}{m-1},
+\end{equation}
+with $R_a$ the rank sum of alternative $a$ and $T$ the tie corrections $\sum(t^3-t)$ of the methods, gives the Friedman statistic with $k-1$ degrees of freedom and the mean Spearman correlation of the methods. In H\'eberger's first case study, nine alternatives (three learning algorithms combined with three performance indicators) ranked by the seven methods gave $\chi^2=31.3$ with eight degrees of freedom, $W=0.560$ and $\bar r_s=0.486$; the consensus identified the best alternative unambiguously, while the pairwise tests found only one significant difference \cite{heberger:2026:dma}. \code{fair\_comparison} returns all of these quantities.
+\pysnippet{examples/04_decision/plot_06_fair_comparison.py}{fair}
+
+\subsection{Characterizing the methods}
+
+The methods themselves are ranked in three ways \cite{heberger:2026:dma}: by the sum of their Kendall distances $(1-\tau_b)/2$ from the other methods; by the order of axes in a parallel-coordinate plot that minimizes the summed absolute rank differences of neighbouring methods over all alternatives (the reverse order is equally good; \code{srdkit} finds it exactly by the Held--Karp algorithm \cite{held:1962:tsp} for up to thirteen methods, as for the SRD-ordered parallel coordinates of \cref{sec:viz:parcoord}); and by leave-one-method-out validation, i.e.\ by how far the consensus moves when a method is left out. In all three of H\'eberger's case studies the three procedures gave very different orderings of the methods and no method was consistently a candidate for exclusion --- a reassuring sign that the ensemble is balanced \cite{heberger:2026:dma}. As an addition, \code{srdkit} reports the proficiency-test $z$-scores $z_{am}=(R_{am}-\bar R_a)/s_a$ of every method and alternative, the mean absolute $z$ of each method and the share of $\abs z>2$, the usual warning level of round-robin tests.
+\pysnippet{examples/04_decision/plot_06_fair_comparison.py}{methods}
+
+\exfig{04_decision/plot_06_fair_comparison_1}[Consensus of seven methods]{The consensus framework on nine simulated alternatives (three algorithms $\times$ three performance indicators, nine experimental settings, row maximum as gold standard). Left: ranks given by the seven methods (dots), their range and quartiles, and the mean rank (diamond); asterisks mark significant Wilcoxon tests of neighbours. Right: the method rankings as parallel coordinates in the order that minimizes the summed absolute rank differences of neighbouring axes.}{dec:fair}
+
+\exfig[0.62\textwidth]{04_decision/plot_06_fair_comparison_2}[COVAT heatmap]{The HM member of the framework: SRD (in percent) of every pair of alternatives, each serving as the benchmark once, ordered by increasing column sums (written below the columns).}{dec:covat}
+
+\subsection{Adding methods with care}
+
+TOPSIS, VIKOR, AHP and other methods may join the consensus cautiously, provided the guiding principles are kept; more than thirteen methods are not recommended because the mean ranks degenerate \cite{heberger:2026:dma} (\code{fair\_comparison} warns). Extra rankings are passed as a rank table:
+\pysnippet{examples/04_decision/plot_06_fair_comparison.py}{extra}
+Although H\'eberger's framework concentrates on ranking, it can support clustering, sorting, resilience assessment and choice as well \cite{heberger:2026:dma}.
+
+\begin{summarybox}{SRD in decision making}
+SRD needs no weights and no direction assumption, and unlike the classical MCDM methods it validates its rankings statistically twice. It compares and combines MCDM methods, is exactly the usual-criterion case of Promethee (\cref{prop:dec:promethee}), selects objectives for NMF-based many-objective ranking and picks solutions in post-Pareto analysis. It can also supply weights that are present in the data, and iterating this weighting gives a self-consistent reference. H\'eberger's framework replaces the choice of one MCDM method by a tested consensus of seven complementary ones: SRD, DnE, DnM, CEpW, WtpW, HM and DRAPE.
+\end{summarybox}

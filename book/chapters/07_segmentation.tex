@@ -1,0 +1,36 @@
+\chapter{Segmentation}\label{ch:seg}
+\begin{roadmap}
+SRD summarizes a whole ranking in one number. Two questions ask for more structure. When the same objects are ranked again and again --- league tables, yearly indicators, process states --- the sequence of rankings may switch between stable regimes, and we want to find the switches. When a method agrees with the reference only in part of the range, we want to know where it departs. Both are segmentation problems with an SRD-based cost, and both are solved exactly by dynamic programming. The tools of this chapter are new.
+\end{roadmap}
+
+\section{Optimal partitions}\label{sec:seg:dp}
+
+Both problems split an ordered sequence $1,\dots,T$ into $K$ contiguous segments so that the sum of segment costs $C(a,b)$ is minimal. Bellman's optimal-partition recursion \cite{bellman:1961:segments}
+\begin{equation}\label{eq:seg:dp}
+  F_k(b)=\min_{a<b}\bigl[F_{k-1}(a)+C(a,b)\bigr],\qquad F_0(0)=0,
+\end{equation}
+finds the exact optimum with $O(KT^2)$ segment evaluations (\code{optimal\_partition} in \code{srdkit.segmentation}). Everything depends on a cost that is meaningful and cheap to evaluate.
+
+\section{Regimes of a ranking sequence}\label{sec:seg:regimes}
+
+Let $\vr^{(1)},\dots,\vr^{(T)}$ be rankings of the same $n$ objects at consecutive times. A segment is homogeneous if its rankings are close to a common centre, so its cost is the summed footrule distance from the best centre:
+\begin{equation}\label{eq:seg:cost}
+  C(a,b)=\min_{\pi}\sum_{t=a+1}^{b}\sum_{i=1}^n\abs{r_i^{(t)}-\pi_i},
+\end{equation}
+where $\pi$ runs over the permutations. The minimizer is the footrule-optimal consensus of the segment, which is an assignment problem: placing object $i$ at position $p$ costs $\sum_t\abs{r_i^{(t)}-p}$ \cite{dwork:2001:rankagg}. Because these costs are differences of prefix sums over $t$, the cost matrix of any segment is available in $O(n^2)$ time and every segment needs one Hungarian solve \cite{kuhn:1955:hungarian}. The number of segments is chosen by a permutation test: the time order is shuffled and the cost reduction of an additional segment is compared with its permutation distribution; the user can also fix $K$. \code{change\_score} is a quick exploratory profile, the SRD between the consensus rankings of the windows before and after every time point.
+\pysnippet{examples/06_segmentation/plot_01_ranking_regimes.py}{segment}
+
+\exfig{06_segmentation/plot_01_ranking_regimes_1}[Segmented ranking sequence]{A simulated sequence of 60 rankings of twelve objects drawn around three different centres (Mallows-type concentration $\theta=1.2$). Top: the ranks of the objects over time with the detected change points. Bottom: the change score with window 6.}{seg:regimes}
+
+The simulated sequences are drawn from a Mallows-type model around a centre ranking \cite{mallows:1957:ranking} (\code{datasets.make\_ranking\_sequence}); the concentration $\theta$ controls how clearly the regimes stand out, and the parameter study of the example shows the change points becoming harder to find as $\theta$ decreases.
+
+\section{Where does a method fail?}\label{sec:seg:local}
+
+A method may follow the reference well for small values and fail for large ones --- a saturating sensor, a calibration valid only in a range, a model extrapolating badly. Sorting the objects by the reference turns the contributions $\abs{r_{ij}-q_i}$ of a solution into a signal along the range. Its optimal piecewise-constant segmentation with the within-segment sum of squares as cost (\code{displacement\_segmentation}) finds the parts of the range in which the method behaves differently, and the sliding-window SRD (\code{local\_srd\_profile}) --- the solution and the reference re-ranked inside every window of consecutive objects and the normalized SRD computed there --- shows the local agreement continuously; random rankings give about two thirds.
+\pysnippet{examples/06_segmentation/plot_02_local_agreement.py}{local}
+
+\exfig{06_segmentation/plot_02_local_agreement_1}[Range-dependent agreement]{Three simulated methods against a reference of 60 objects; one saturates above 6. Left: sliding-window normalized SRD (window 12); the dashed line marks the expected value of random rankings, two thirds. Right: contributions of the saturating method along the reference and the two optimal segments.}{seg:local}
+
+\begin{summarybox}{Segmentation}
+Optimal partitions by dynamic programming give exact segmentations for any additive cost. For ranking sequences the cost of a segment is the summed SRD from its footrule-optimal consensus, an assignment problem evaluated from prefix sums; a permutation test chooses the number of regimes. For a single solution, the contributions sorted by the reference form a signal whose segmentation and sliding-window SRD show where in the range the solution departs from the reference.
+\end{summarybox}

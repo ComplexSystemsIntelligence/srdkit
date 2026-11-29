@@ -1,0 +1,50 @@
+\chapter{Diagnostics, simplification and reporting}\label{ch:diag}
+\begin{roadmap}
+An SRD ordering is only as trustworthy as its stability under the choices and perturbations it depends on: a few influential objects, the rule that fused the reference, the tie convention, measurement noise. This chapter collects the checks that a careful analysis runs after the SRD values are computed, a tool that removes criteria which do not change the fused reference, and the one-call report that bundles the standard analysis. It closes with a checklist for SRD studies.
+\end{roadmap}
+
+\section{Influence and sensitivity}\label{sec:diag:sensitivity}
+
+\paragraph{Influential objects.} \code{object\_influence} leaves out every object in turn and records how much each SRD value changes and whether the order of the solutions changes. A conclusion that rests on one or two objects deserves suspicion; the influence matrix (\code{viz.plot\_influence}) shows which objects they are (\cref{fig:diag:influence}).
+\pysnippet{examples/08_diagnostics/plot_01_influence_sensitivity.py}{influence}
+
+\paragraph{The reference rule.} When the reference is fused from the data, the choice of the rule is part of the analysis. \code{reference\_sensitivity} computes SRD under several references (mean, median, minimum, maximum, mean rank, footrule consensus) and summarizes the agreement of the resulting orders by Kendall's coefficient of concordance $W$ \cite{kendall:1939:mrankings}; $W$ close to one means that the conclusion does not depend on the rule. Tie conventions are checked by \code{diagnostics.tie\_sensitivity} in the same way.
+
+\paragraph{Measurement noise.} \code{noise\_robustness} perturbs the data with Gaussian noise proportional to the spread of every column and reports, for every solution, the distribution of its SRD, its rank stability, and the probability that the best solution stays best.
+\pysnippet{examples/08_diagnostics/plot_01_influence_sensitivity.py}{sensitivity}
+
+\exfig{08_diagnostics/plot_01_influence_sensitivity_1}[Influence and noise robustness]{Five simulated methods of similar quality (20 objects). Left: change of the normalized SRD values when each object is left out (twelve most influential objects). Right: SRD values under 10\% measurement noise.}{diag:influence}
+
+\paragraph{Power.} A ``random'' verdict may simply mean too few objects. \Cref{sec:valid:power} gives the power of CRRN as a function of the number of objects and of the correlation with the reference; \code{diagnostics.required\_n} tells how many objects a planned comparison needs.
+
+\section{Simplification: fewer criteria}\label{sec:diag:reduce}
+
+A decision problem with many criteria is easier to communicate when the criteria that do not change the fused reference are removed. \code{reduce\_criteria} eliminates criteria greedily: at every step it drops the criterion whose removal changes the reference ranking least, measured by the normalized SRD between the references with and without it, and it stops when the change would exceed a tolerance. In the spirit of P-PFA (\cref{sec:dec:promethee}) and of the SRD-based selection of objectives before NMF (\cref{sec:dec:nmf}), the result is a smaller set of criteria with essentially the same consensus.
+\pysnippet{examples/08_diagnostics/plot_02_reduction_and_report.py}{reduce}
+
+\section{The one-call report}\label{sec:diag:report}
+
+\code{analyze} runs the standard analysis in one call: SRD, the exact CRRN test, eight-fold cross-validation with Wilcoxon tests of neighbouring solutions and the compact letter display. The returned \code{SRDReport} prints as text, exports Markdown and HTML, and draws a summary figure (\cref{fig:diag:report}).
+\pysnippet{examples/08_diagnostics/plot_02_reduction_and_report.py}{report}
+
+\exfig{08_diagnostics/plot_02_reduction_and_report_1}[The one-call report]{Summary figure of \code{analyze} for the illustrative example: SRD plot with CRRN verdicts, cross-validated SRD values with Wilcoxon tests, and the letter display.}{diag:report}
+
+\section{A checklist for SRD studies}\label{sec:diag:checklist}
+
+The following list collects the decisions and checks discussed in the book; it can serve as a template for the methods section of an SRD study.
+\begin{enumerate}
+\item \textbf{Orientation.} What are the objects (rows) and the solutions (columns)? Would the transposed problem also be meaningful (\cref{sec:dec:mcdm})?
+\item \textbf{Reference.} Is there a gold standard? If not, which fusion rule follows from the meaning of the rows: minimum for errors, maximum for accuracies, a mixture, mean, median or a consensus ranking (\cref{sec:found:reference})? Is the conclusion stable under other rules (\cref{sec:diag:sensitivity})?
+\item \textbf{Transformation.} Are ranks appropriate, or does the size of the differences matter (DnE, DnM, uSRD; \cref{sec:fam:value,sec:fam:usrd})? Are ties handled by mid-ranks?
+\item \textbf{Randomization test.} Which solutions are better than random, which are reversed? Use the exact distribution for the given tie pattern (\cref{sec:valid:exact}); report the number of objects and, if relevant, the power (\cref{sec:valid:power}).
+\item \textbf{Uncertainties.} Which cross-validation scheme and number of folds (eight folds with Wilcoxon's test as the default, Alpaydin's test when false positives are costly; \cref{sec:valid:cv})? Are the differences significant, and how are multiple comparisons handled?
+\item \textbf{Design.} Do factors such as validation variant, preprocessing or metric matter? Use SRD-ANOVA (\cref{sec:valid:anova}).
+\item \textbf{Consensus.} When several MCDM methods are involved, report a tested consensus rather than one method's ranking (\cref{sec:dec:fair}).
+\item \textbf{Stability.} Do a few objects or measurement noise drive the result (\cref{sec:diag:sensitivity})?
+\item \textbf{Visualization.} SRD plot with XX1, Med and XX19; heatmap or map when the solutions form groups; parallel coordinates for many variables (\cref{ch:viz}).
+\item \textbf{Reproducibility.} Report the software version, the reference rule, the tie convention, the null distribution and the random seeds.
+\end{enumerate}
+
+\begin{summarybox}{Diagnostics}
+Leave-one-object-out influence, reference and tie sensitivity, noise robustness and power analysis tell how far an SRD ordering can be trusted. Greedy elimination by SRD removes criteria that do not change the fused reference. \code{analyze} bundles the standard analysis into a report, and the checklist above lists the decisions an SRD study should state.
+\end{summarybox}
