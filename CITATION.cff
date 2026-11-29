@@ -4,6 +4,14 @@ type: software
 title: "srdkit: sum of ranking differences in Python"
 version: "1.0"
 date-released: 2026-11-29
+doi: 10.5281/zenodo.24650551
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24650551
+    description: "Version 1.0 (Zenodo)"
+  - type: doi
+    value: 10.5281/zenodo.24650550
+    description: "All versions (Zenodo concept DOI)"
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/srdkit"
 url: "https://complexsystemsintelligence.github.io/srdkit"

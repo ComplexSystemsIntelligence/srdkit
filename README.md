@@ -5,6 +5,7 @@
 [![tests](https://github.com/ComplexSystemsIntelligence/srdkit/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/srdkit/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/srdkit)
 [![book](https://img.shields.io/badge/book-PDF-D55E00)](https://complexsystemsintelligence.github.io/srdkit/book.html)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24650550.svg)](https://doi.org/10.5281/zenodo.24650550)
 [![PyPI](https://img.shields.io/pypi/v/srdkit.svg)](https://pypi.org/project/srdkit/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/srdkit/blob/main/LICENSE)
 
@@ -66,7 +67,8 @@ print(sk.analyze(X, reference=y).to_markdown())   # the whole analysis as a repo
 
 ## Citing
 
-K. Héberger, Á. Ipkovich, J. Abonyi, *srdkit: sum of ranking differences in Python*, version 1.0, 2026.
+K. Héberger, Á. Ipkovich, J. Abonyi, *srdkit: sum of ranking differences in Python*, version 1.0, 2026,
+[doi:10.5281/zenodo.24650551](https://doi.org/10.5281/zenodo.24650551) (all versions: [doi:10.5281/zenodo.24650550](https://doi.org/10.5281/zenodo.24650550)).
 Please cite also the original publications of the methods you use; see `CITATION.cff` and the
 [citing page](https://complexsystemsintelligence.github.io/srdkit/citing.html).
 

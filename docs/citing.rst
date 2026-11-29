@@ -6,10 +6,11 @@ the original publications of the methods you use --- every docstring and every
 chapter of the book lists them.
 
    K. Héberger, Á. Ipkovich, J. Abonyi, *srdkit: sum of ranking differences in
-   Python*, version 1.0, 2026.
+   Python*, version 1.0, 2026,
+   `doi:10.5281/zenodo.24650551 <https://doi.org/10.5281/zenodo.24650551>`__.
 
-``CITATION.cff`` in the repository holds the same information in machine-readable
-form (a Zenodo DOI is added at the first release).
+The concept DOI `10.5281/zenodo.24650550 <https://doi.org/10.5281/zenodo.24650550>`__ always resolves to the latest version.
+``CITATION.cff`` in the repository holds the same information in machine-readable form.
 
 The sum of ranking differences and its validation:
 
