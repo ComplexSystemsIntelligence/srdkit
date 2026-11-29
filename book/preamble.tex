@@ -71,7 +71,7 @@
 \usepackage{cleveref}
 \usepackage{csquotes}
 \IfFileExists{biblatex.sty}{%
-  \usepackage[backend=biber,style=numeric,sorting=none,sortcites=true,maxbibnames=6,doi=true,url=false,isbn=false,eprint=false]{biblatex}
+  \usepackage[backend=biber,style=numeric,sorting=none,sortcites=true,maxbibnames=6,doi=true,url=true,urldate=comp,isbn=false,eprint=false]{biblatex}
   \newcommand{\fcbibliography}{\printbibliography[heading=bibintoc]}
   \def\fcbiblatex{1}}{%
   % fallback without biber: natbib with a numeric style
