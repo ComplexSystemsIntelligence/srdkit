@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 Visualization · Sum of Ranking Differences in Python</title>
+<meta name="description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<meta name="author" content="Károly Héberger, Ádám Ipkovich, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/srdkit/book/06-visualization.html" />
+<meta property="og:title" content="6 Visualization · Sum of Ranking Differences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/srdkit/book/06-visualization.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/srdkit/book/cover.png" />
+<meta property="og:description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Sum of Ranking Differences in Python</b><small>The srdkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../srdkit-book.pdf'>PDF</a><a href='../srdkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-validation.html'><span class='num'>3</span>Validation</a></li><li><a href='04-the-srd-family.html'><span class='num'>4</span>The SRD family</a></li><li><a href='05-srd-in-decision-making.html'><span class='num'>5</span>SRD in decision making</a></li><li class='current'><a href='06-visualization.html'><span class='num'>6</span>Visualization</a></li><li><a href='07-segmentation.html'><span class='num'>7</span>Segmentation</a></li><li><a href='08-srd-as-a-fusion-tool.html'><span class='num'>8</span>SRD as a fusion tool</a></li><li><a href='09-diagnostics-simplification-and-reporting.html'><span class='num'>9</span>Diagnostics, simplification and reporting</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-correspondence-with-other-srd-software.html'><span class='num'>B</span>Correspondence with other SRD software</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 6</span><br/><a id="x8-670006"></a>Visualization</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The SRD plot made the method popular: one line per solution on a common
+axis, with the distribution of random rankings drawn over it. But the plot is
+one-dimensional — two solutions equally far from the reference may be far from
+each other — and it hides which objects cause the differences. This chapter
+collects the views that complement it: contributions and rank flows that open up
+a single SRD value, heatmaps and dendrograms of the pairwise SRD matrix,
+SRD-ordered parallel coordinates, and two maps that place the solutions in the
+plane.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">6.1   </span> <a id="x8-680006.1"></a>Inside an SRD value: contributions and rank flows</h3>
+<!-- l. 8 --><p class="noindent">An SRD value is a sum of object-wise contributions
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <mrow><mo fence="true" form="prefix"> |</mo><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow></math>. The
+contribution heatmap (<span class="ec-lmtt-10x-x-109">viz.plot_contributions</span>) shows them with the
+objects sorted by the reference, so that a solution failing in one part of
+the range appears as a coloured band; chapter <a href="07-segmentation.html#x9-720007">7</a> turns such bands into
+segments. The rank flow (<span class="ec-lmtt-10x-x-109">viz.plot_rank_flow</span>) connects the position of
+every object in the reference with its positions in selected solutions, a
+slope chart of the ranks: long, steep lines are the large displacements
+(fig. <a href="#x8-68001r1">6.1</a>).
+</p>
+<figure class="figure">
+<!-- l. 10 --><p class="noindent"><img alt="Figure 6.1" class="exfig" src="figures/01_basics/plot_01_first_srd_2.png"/> <a id="x8-68001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1.   </span></span><span class="content"><span class="ec-lmr-10">The   illustrative   example   of   chapter </span><a href="01-introduction.html#x3-50001"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">.   Left:   contributions</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <mrow><mo fence="true" form="prefix"> |</mo><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow></math>
+<span class="ec-lmr-10">of  every  object  (rows,  sorted  by  the  reference)  to  the  SRD  of  every  solution.
+Right: rank flow from the reference to three solutions; colours follow the signed
+displacement.</span> </span></figcaption><!-- tex4ht:label?: x8-68001r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/01_basics/plot_01_first_srd.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_01_first_srd.html" target="_blank" rel="noopener">Example <code>plot_01_first_srd.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">6.2   </span> <a id="x8-690006.2"></a>Heatmaps, dendrograms and groups</h3>
+<!-- l. 14 --><p class="noindent">Taking every solution in turn as the reference of the others gives the matrix of
+pairwise SRD values (<span class="ec-lmtt-10x-x-109">pairwise_srd</span>). Without ties it is a matrix of footrule
+distances, a metric; its heatmap, reordered by optimal leaf ordering [<a id="x8-69001"></a><a href="bibliography.html#cite.0@barjoseph:2001:leaf">69</a>], and its
+average-linkage dendrogram show which solutions rank the objects alike
+(fig. <a href="#x8-69013r2">6.2</a>). <span class="ec-lmtt-10x-x-109">srd_clusters</span> cuts the dendrogram, <span class="ec-lmtt-10x-x-109">representative_solutions</span>
+finds medoids that can stand for their groups — one variable per SRD-defined
+group can be enough, which makes SRD a tool of variable selection [<a id="x8-69002"></a><a href="bibliography.html#cite.0@heberger:2026:dne">5</a>] — and
+<span class="ec-lmtt-10x-x-109">similarity_groups</span> marks the pairs whose mutual SRD is significantly
+small, using the exact null distribution of each pair’s tie patterns. The
+rSRD package draws the same heatmap [<a id="x8-69003"></a><a href="bibliography.html#cite.0@sziklai:2026:rsrd">14</a>]; the column-sum ordering of
+the matrix is the HM member of the consensus framework (fig. <a href="05-srd-in-decision-making.html#x7-65009r8">5.8</a>).
+</p><!-- l. 15 --><pre class="lstinputlisting" id="listing-26"><span class="label"><a id="x8-69005r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.datasets.make_decision_problem(n_alternatives=40, n_criteria=12, n_groups=3, conflict=0.3, random_state=3)</span> 
+</span><span class="label"><a id="x8-69006r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">P</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.pairwise_srd(D)</span> 
+</span><span class="label"><a id="x8-69007r22"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sk</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">srd_clusters</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3).sort_values().to_dict())</span> 
+</span><span class="label"><a id="x8-69008r23"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sk</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">representative_solutions</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span> 
+</span><span class="label"><a id="x8-69009r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.similarity_groups(D)</span> 
+</span><span class="label"><a id="x8-69010r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">significantly</span></span><span style="color:#008662"> <span class="ec-lmtt-9">similar pairs:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> <span class="ec-lmtt-9">// 2))</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 17 --><p class="noindent"><img alt="Figure 6.2" class="exfig" src="figures/05_visualization/plot_03_heatmaps_dendrograms_1.png"/> <a id="x8-69013r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2.  </span></span><span class="content"><span class="ec-lmr-10">Twelve  simulated  criteria  driven  by  three  latent  factors  (40
+alternatives).  Left:  pairwise  SRD  reordered  by  optimal  leaf  ordering.  Right:
+average-linkage dendrogram; the three groups of criteria are recovered.</span> </span></figcaption><!-- tex4ht:label?: x8-69013r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/05_visualization/plot_03_heatmaps_dendrograms.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_visualization/plot_03_heatmaps_dendrograms.html" target="_blank" rel="noopener">Example <code>plot_03_heatmaps_dendrograms.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">6.3   </span> <a id="x8-700006.3"></a>SRD-ordered parallel coordinates</h3>
+<!-- l. 21 --><p class="noindent">Parallel coordinates [<a id="x8-70001"></a><a href="bibliography.html#cite.0@inselberg:1985:parallel">70</a>] draw every object as a polyline across vertical axes.
+With ranks on the axes, two neighbouring axes produce exactly one crossing for
+every discordant pair of objects, so the number of crossings between axes
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math> and
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math> is their Kendall
+distance, <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>τ</mi><mo class="MathClass-close" stretchy="false">)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>n</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>n</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>4</mn></mrow></math>
+without ties (fig. <a href="#x8-70002r3">6.3</a>). The order of the axes therefore decides how readable the
+plot is: similar variables should be neighbours.
+</p>
+<figure class="figure">
+<!-- l. 24 --><p class="noindent"><img alt="Figure 6.3" src="main_web6x.svg"/>
+<a id="x8-70002r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3. </span></span><span class="content"><span class="ec-lmr-10">Left: in a parallel-coordinate plot of ranks every crossing between
+neighbouring axes is a discordant pair, so the crossings count the Kendall distance.
+Right:                          the                          deviation                          angle</span>
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>γ</mi></mrow><mrow><mi mathvariant="italic">jm</mi></mrow></msub></math>
+<span class="ec-lmr-10">of two variables seen from the reference, from the three SRD values by the law of
+cosines.</span>
+</span></figcaption><!-- tex4ht:label?: x8-70002r3  -->
+</figure>
+<!-- l. 45 --><p class="indent">   Ipkovich, Héberger and Abonyi [<a id="x8-70003"></a><a href="bibliography.html#cite.0@ipkovich:2021:parcoord">9</a>] order the axes by SRD: the
+reference is placed at position 0 and every variable at its distance
+<!-- l. 45 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mn>0</mn><mi>j</mi></mrow></msub></math> from
+it, and the <span class="ec-lmri-10x-x-109">deviation angle</span> </p><table class="equation"><tr><td>
+<!-- l. 46 --><p class="indent">
+</p><!-- l. 46 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-70004r1"></mstyle><!-- endlabel --><mtext class="qopname">cos</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mi>γ</mi></mrow><mrow><mi mathvariant="italic">jm</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msubsup><mrow><mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mn>0</mn><mi>j</mi></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo><msubsup><mrow> <mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mn>0</mn><mi>m</mi></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">−</mo><msubsup><mrow><mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mi mathvariant="italic">jm</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
+<mrow><mn>2</mn><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mn>0</mn><mi>j</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mn>0</mn><mi>m</mi></mrow></msub></mrow></mfrac>
+</mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<!-- l. 49 --><p class="indent">   decides on which side of the reference a variable goes, so that variables that
+deviate from the reference in similar ways are drawn next to each other.
+<span class="ec-lmtt-10x-x-109">parcoord.angle_order</span> is a faithful port of the authors’ MATLAB/Octave code
+[<a id="x8-70005"></a><a href="bibliography.html#cite.0@abonyilab:parcoord">71</a>]. The package adds orderings that minimize the summed SRD, or
+directly the exact number of crossings, of neighbouring axes: a shortest
+Hamiltonian path, solved exactly by the Held–Karp dynamic programme
+[<a id="x8-70006"></a><a href="bibliography.html#cite.0@held:1962:tsp">68</a>] for up to thirteen axes and by nearest neighbour with 2-opt above
+(new), and the multidimensional-scaling order [<a id="x8-70007"></a><a href="bibliography.html#cite.0@torgerson:1952:mds">72</a>] used as a benchmark in
+the paper. <span class="ec-lmtt-10x-x-109">compare_orderings</span> counts the crossings of every ordering.
+</p><!-- l. 50 --><pre class="lstinputlisting" id="listing-27"><span class="label"><a id="x8-70009r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">total = sk.datasets.load_co2(return_reference=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-70010r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sub</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ENGeAllGHG</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ELHeCO_2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">TRPeCO_2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">MANeCO_2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">INDeAllGHG</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">BLDeCO_2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">AGReAllGHG</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x8-70011r25"></a></span><span style="color:#000000">         </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">WASeAllGHG</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">LUCFeAllGHG</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">GDPpc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RuralPop</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">UrbanGrowth</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span> 
+<span class="label"><a id="x8-70012r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tab</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.compare_orderings(sub, reference=total)</span> 
+</span><span class="label"><a id="x8-70013r27"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">tab</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 52 --><p class="noindent"><img alt="Figure 6.4" class="exfig" src="figures/05_visualization/plot_01_parallel_coordinates_1.png"/> <a id="x8-70016r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4. </span></span><span class="content"><span class="ec-lmr-10">Twelve indicators of 146 countries (2018) with total emissions per
+capita as reference, ranks on the axes. Top: alphabetical order of the axes. Bottom:
+the SRD-angle order of Ipkovich et al., axes placed at their SRD from the reference;
+lines are coloured by the reference class.</span> </span></figcaption><!-- tex4ht:label?: x8-70016r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/05_visualization/plot_01_parallel_coordinates.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_visualization/plot_01_parallel_coordinates.html" target="_blank" rel="noopener">Example <code>plot_01_parallel_coordinates.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 54 --><p class="noindent"><img alt="Figure 6.5" class="exfig" src="figures/05_visualization/plot_01_parallel_coordinates_2.png"/> <a id="x8-70017r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.5. </span></span><span class="content"><span class="ec-lmr-10">The same data with the axis order that minimizes the exact number
+of crossings (Held–Karp), equidistant axes.</span> </span></figcaption><!-- tex4ht:label?: x8-70017r5  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">6.4   </span> <a id="x8-710006.4"></a>SRD maps and constellations</h3>
+<!-- l. 58 --><p class="noindent">Two solutions with the same SRD value may make very different errors. The
+<span class="ec-lmbx-10x-x-109">SRD map </span>(<span class="ec-lmtt-10x-x-109">srd_map</span>, new) applies classical multidimensional scaling [<a id="x8-71001"></a><a href="bibliography.html#cite.0@torgerson:1952:mds">72</a>] to the
+pairwise SRD matrix including the reference, so that planar distances
+approximate all SRD values. The <span class="ec-lmbx-10x-x-109">SRD constellation </span>(<span class="ec-lmtt-10x-x-109">constellation</span>, new)
+keeps the SRD from the reference exact: the reference is the origin, every solution
+sits at its normalized SRD as radius, and the angle is the deviation angle of
+eq. (<a href="#x8-70004r1">6.1</a>) measured from the best solution, with the sign chosen so that the
+planar distances reproduce the pairwise SRD values as well as possible. Both
+report their stress, the relative error of the represented distances. In fig. <a href="#x8-71014r6">6.6</a> two
+of the six simulated methods have nearly the same SRD but err differently — one
+by a nonlinear transformation, the other by noise — and the second dimension
+separates them; the rings of the constellation are the XX1, Med and XX19 limits.
+</p><!-- l. 59 --><pre class="lstinputlisting" id="listing-28"><span class="label"><a id="x8-71003r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth = sk.datasets.make_method_comparison(</span> 
+</span><span class="label"><a id="x8-71004r22"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">30, noise=(0.2, 0.6, 0.6, 1.2, 3.0, 0.6), nonlinear=[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">square</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">saturate</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=9)</span> 
+</span><span class="label"><a id="x8-71005r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.srd(X, reference=truth)</span> 
+</span><span class="label"><a id="x8-71006r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">val</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.validate()</span> 
+</span><span class="label"><a id="x8-71007r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">verdicts</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= val.table[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">verdict</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x8-71008r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mp</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.srd_map(X, reference=truth)</span> 
+</span><span class="label"><a id="x8-71009r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.constellation(X, reference=truth)</span> 
+</span><span class="label"><a id="x8-71010r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mp</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stress</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mp</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">attrs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stress</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span> 
+</span><span class="label"><a id="x8-71011r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cs</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stress</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cs</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">attrs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stress</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 61 --><p class="noindent"><img alt="Figure 6.6" class="exfig" src="figures/05_visualization/plot_02_maps_constellations_1.png"/> <a id="x8-71014r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.6. </span></span><span class="content"><span class="ec-lmr-10">Six simulated methods against the true ranking (30 objects). Left:
+SRD plot. Middle: SRD map (classical MDS of all pairwise SRD values). Right:
+SRD constellation, radius = exact SRD from the reference, rings at the XX1, Med
+and XX19 limits.</span> </span></figcaption><!-- tex4ht:label?: x8-71014r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/05_visualization/plot_02_maps_constellations.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_visualization/plot_02_maps_constellations.html" target="_blank" rel="noopener">Example <code>plot_02_maps_constellations.py</code> in the gallery</a></p></figure>
+<div class="box summarybox">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Visualization</span>
+</p><!-- l. 64 --><p class="indent">   Contributions and rank flows open up an SRD value object by object. The
+pairwise SRD matrix, shown as a heatmap and a dendrogram, reveals groups of
+solutions and their representatives. In parallel coordinates of ranks the
+crossings of neighbouring axes are discordant pairs; SRD-angle orderings and
+crossing-minimal Hamiltonian paths make the plot readable. The SRD map and
+the SRD constellation add the second dimension that the one-dimensional SRD
+plot lacks.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<nav class='pager'><a class='prev' href='05-srd-in-decision-making.html'><small>Previous</small>SRD in decision making</a><a class='next' href='07-segmentation.html'><small>Next</small>Segmentation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-680006.1'>6.1 Inside an SRD value: contributions and rank flows</a></li><li><a href='#x8-690006.2'>6.2 Heatmaps, dendrograms and groups</a></li><li><a href='#x8-700006.3'>6.3 SRD-ordered parallel coordinates</a></li><li><a href='#x8-710006.4'>6.4 SRD maps and constellations</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650551' target="_blank" rel="noopener">doi:10.5281/zenodo.24650551</a></footer>
+</body>
+</html>

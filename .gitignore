@@ -51,3 +51,7 @@ docs/api/generated/
 # LaTeX intermediates of the cover
 book/cover/*.aux
 book/cover/*.log
+book/*.lof
+book/*.run.xml
+book/*.blg
+__pycache__/

@@ -4,6 +4,9 @@
 
 First public release, together with the documentation and the book
 *Sum of Ranking Differences in Python: The srdkit toolbox*.
+The book is available in three editions built from the same LaTeX source:
+PDF, EPUB and a web edition (https://complexsystemsintelligence.github.io/srdkit/book/)
+whose figures link to the example scripts and open them in Google Colab.
 
 **The published SRD methods**
 

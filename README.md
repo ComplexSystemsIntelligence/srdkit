@@ -4,7 +4,7 @@
 
 [![tests](https://github.com/ComplexSystemsIntelligence/srdkit/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/srdkit/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/srdkit)
-[![book](https://img.shields.io/badge/book-PDF-D55E00)](https://complexsystemsintelligence.github.io/srdkit/book.html)
+[![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20EPUB%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/srdkit/book.html)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24650550.svg)](https://doi.org/10.5281/zenodo.24650550)
 [![PyPI](https://img.shields.io/pypi/v/srdkit.svg)](https://pypi.org/project/srdkit/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/srdkit/blob/main/LICENSE)
@@ -62,7 +62,12 @@ print(sk.analyze(X, reference=y).to_markdown())   # the whole analysis as a repo
 ## Documentation and book
 
 * Documentation with the example gallery and the API: https://complexsystemsintelligence.github.io/srdkit
-* The book *Sum of Ranking Differences in Python: The srdkit toolbox* (CC BY 4.0) is built from `book/`;
+* The book *Sum of Ranking Differences in Python: The srdkit toolbox* (CC BY 4.0):
+  [read online](https://complexsystemsintelligence.github.io/srdkit/book/) ·
+  [PDF](https://complexsystemsintelligence.github.io/srdkit/srdkit-book.pdf) ·
+  [EPUB](https://complexsystemsintelligence.github.io/srdkit/srdkit-book.epub).
+  It is built from `book/` (PDF with XeLaTeX, web and EPUB editions with tex4ht:
+  `python book/web/make_web.py`, `python book/epub/make_epub.py`);
   every computed figure comes from a script of the gallery.
 
 ## Citing

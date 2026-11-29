@@ -116,7 +116,8 @@ sphinx_gallery_conf["subsection_order"] = ExplicitOrder(
 # --- HTML -------------------------------------------------------------------
 html_theme = "pydata_sphinx_theme"
 html_static_path = ["_static"]
-# the book PDF (copied by the build from book/main.pdf) is served next to the pages
+# the book (PDF from book/main.pdf, EPUB from book/epub/make_epub.py and the web edition in book/
+# from book/web/make_web.py, all built locally) is served next to the pages
 html_extra_path = ["_extra"]
 html_css_files = ["custom.css"]
 # program links (Colab, Binder, downloads, GitHub sources) and external links open in a new tab

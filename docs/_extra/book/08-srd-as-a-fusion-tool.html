@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>8 SRD as a fusion tool · Sum of Ranking Differences in Python</title>
+<meta name="description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<meta name="author" content="Károly Héberger, Ádám Ipkovich, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/srdkit/book/08-srd-as-a-fusion-tool.html" />
+<meta property="og:title" content="8 SRD as a fusion tool · Sum of Ranking Differences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/srdkit/book/08-srd-as-a-fusion-tool.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/srdkit/book/cover.png" />
+<meta property="og:description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Sum of Ranking Differences in Python</b><small>The srdkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../srdkit-book.pdf'>PDF</a><a href='../srdkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-validation.html'><span class='num'>3</span>Validation</a></li><li><a href='04-the-srd-family.html'><span class='num'>4</span>The SRD family</a></li><li><a href='05-srd-in-decision-making.html'><span class='num'>5</span>SRD in decision making</a></li><li><a href='06-visualization.html'><span class='num'>6</span>Visualization</a></li><li><a href='07-segmentation.html'><span class='num'>7</span>Segmentation</a></li><li class='current'><a href='08-srd-as-a-fusion-tool.html'><span class='num'>8</span>SRD as a fusion tool</a></li><li><a href='09-diagnostics-simplification-and-reporting.html'><span class='num'>9</span>Diagnostics, simplification and reporting</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-correspondence-with-other-srd-software.html'><span class='num'>B</span>Correspondence with other SRD software</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 8</span><br/><a id="x10-760008"></a>SRD as a fusion tool</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Many decisions rest on several partial measures at once: a calibration model
+is judged by its training error, its cross-validation error and the roughness of its
+coefficients; an outlier by a dozen diagnostics; a predictor by its pairwise
+agreement with the response. SRD fuses such measures without weights, because
+it only asks how the candidates are ordered. This chapter shows three fusion
+tasks from the literature — selecting a model by fusing merits, detecting
+consensus outliers and setting a one-class threshold with a ROC curve — and
+the generalized pair-correlation method, a non-parametric companion of
+SRD.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">8.1   </span> <a id="x10-770008.1"></a>Selecting a model by fusing merits</h3>
+<!-- l. 8 --><p class="noindent">Choosing the tuning parameter of a calibration model — the number of PLS
+latent variables, the ridge parameter — usually relies on one merit, typically the
+cross-validation error, although several merits are informative and they disagree.
+Kalivas, Héberger and Andries [<a id="x10-77001"></a><a href="bibliography.html#cite.0@kalivas:2015:merits">10</a>] fused them with SRD and no weighting:
+the rows of the matrix are merits (RMSEC, split-wise RMSECV values,
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>, the
+norm and the jaggedness of the regression vector), the columns the candidate
+models; every row is scaled to unit length, the target of each row is its best
+value (the row minimum for error-like merits) and the model with the
+smallest SRD is selected. Models whose cross-validated SRD values do not
+differ significantly from it form an equivalent set, from which the most
+parsimonious one can be taken. <span class="ec-lmtt-10x-x-109">merit_fusion</span> implements the procedure;
+<span class="ec-lmtt-10x-x-109">merits_from_cv</span> assembles the merit table from cross-validated predictions.
+</p><!-- l. 9 --><pre class="lstinputlisting" id="listing-31"><span class="label"><a id="x10-77003r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">M</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.datasets.calibration_merits(random_state=0)</span> 
+</span><span class="label"><a id="x10-77004r23"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">M</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[0,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1, 2, 3, 4, -1]])</span> 
+</span><span class="label"><a id="x10-77005r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">out</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.merit_fusion(M)</span> 
+</span><span class="label"><a id="x10-77006r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">selected</span></span><span style="color:#008662"> <span class="ec-lmtt-9">model:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">out[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x10-77007r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">equivalent</span></span><span style="color:#008662"> <span class="ec-lmtt-9">models:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">out[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">equivalent</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 11 --><p class="noindent"><img alt="Figure 8.1" class="exfig" src="figures/07_fusion/plot_01_merit_fusion_1.png"/> <a id="x10-77010r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.1. </span></span><span class="content"><span class="ec-lmr-10">Ridge-regression models of simulated spectra along the ridge path.
+Left: SRD of the candidate models against the row-best target, with CRRN verdicts.
+Right: cross-validated SRD values and Wilcoxon tests of neighbouring models.</span> </span></figcaption><!-- tex4ht:label?: x10-77010r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/07_fusion/plot_01_merit_fusion.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_fusion/plot_01_merit_fusion.html" target="_blank" rel="noopener">Example <code>plot_01_merit_fusion.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">8.2   </span> <a id="x10-780008.2"></a>Consensus outliers</h3>
+<!-- l. 15 --><p class="noindent">Outlier diagnostics (Hotelling’s <!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>,
+<!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
+residuals, leverages, studentized residuals) disagree, and each depends on
+tuning parameters. Brownfield and Kalivas [<a id="x10-78001"></a><a href="bibliography.html#cite.0@brownfield:2017:outliers">11</a>] evaluated many measures
+across windows of tuning parameters and fused them with SRD, avoiding
+the choice of one measure and one parameter. <span class="ec-lmtt-10x-x-109">consensus_outliers</span>
+follows this idea: every measure ranks the samples (1 = least,
+<!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> =
+most outlying) and every sample gets the sum of its rank differences from the
+most outlying rank, </p><table class="equation"><tr><td>
+<!-- l. 16 --><p class="indent">
+</p><!-- l. 16 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x10-78002r1"></mstyle><!-- endlabel --><msub><mrow><mi>D</mi></mrow><mrow><mi>s</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mi>n</mi> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>r</mi></mrow><mrow>
+<mi mathvariant="italic">sk</mi></mrow></msub></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<!-- l. 19 --><p class="indent">   which is the SRD of the sample’s rank profile against the row-maximum profile;
+small values mean <span class="ec-lmri-10x-x-109">consistently </span>outlying. Under exchangeable samples every rank is
+uniform on <!-- l. 19 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>n</mi></mrow></math>.
+For independent measures the null distribution of
+<!-- l. 19 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>D</mi></mrow><mrow><mi>s</mi></mrow></msub></math> is the
+exact convolution of discrete uniform distributions, but outlier measures are
+positively correlated, which widens the distribution and would make the exact test
+flag too many samples; the default null is therefore a normal distribution with mean
+<!-- l. 19 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>K</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>n</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></math> and
+variance <!-- l. 19 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow>
+<mrow><mn>12</mn></mrow></mfrac> <msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>k</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>l</mi></mrow></msub><msub><mrow><mi>ρ</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub></mrow></math>,
+where <!-- l. 19 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ρ</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub></math>
+are the rank correlations of the measures (new). The test is exploratory:
+                                                                     
+
+                                                                     
+ranks express how consistently a sample is on top, not how far it lies.
+</p><!-- l. 20 --><pre class="lstinputlisting" id="listing-32"><span class="label"><a id="x10-78004r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">O</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">planted = sk.datasets.outlier_measures(n_samples=40, n_outliers=4, random_state=0)</span> 
+</span><span class="label"><a id="x10-78005r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">out</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.consensus_outliers(O)</span> 
+</span><span class="label"><a id="x10-78006r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">planted</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">planted,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">flagged:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sorted</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">out</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">outliers</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-78007r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">out</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">table</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 22 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">8.3   </span> <a id="x10-790008.3"></a>One-class decisions with a ROC curve</h3>
+<!-- l. 24 --><p class="noindent">In one-class classification a sample is accepted as a member of the target class
+when its SRD from the class profile is small. Lemos and Kalivas [<a id="x10-79001"></a><a href="bibliography.html#cite.0@lemos:2020:oneclass">12</a>] set the
+threshold with a receiver operating characteristic curve, which removes many
+subjective decisions and balances sensitivity and specificity. <span class="ec-lmtt-10x-x-109">srd_roc</span> computes
+the curve, its area and the threshold that maximizes Youden’s index from the
+SRD values of target and non-target samples.
+</p>
+<figure class="figure">
+<!-- l. 26 --><p class="noindent"><img alt="Figure 8.2" class="exfig" src="figures/07_fusion/plot_02_outliers_and_roc_1.png"/> <a id="x10-79002r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.2.  </span></span><span class="content"><span class="ec-lmr-10">Forty  simulated  samples  with  four  planted  outliers  evaluated  by
+many outlier measures. Left: normalized rank-difference sums (planted outliers in
+vermilion). Right: ROC curve of the fused score.</span> </span></figcaption><!-- tex4ht:label?: x10-79002r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/07_fusion/plot_02_outliers_and_roc.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_fusion/plot_02_outliers_and_roc.html" target="_blank" rel="noopener">Example <code>plot_02_outliers_and_roc.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">8.4   </span> <a id="x10-800008.4"></a>The generalized pair-correlation method</h3>
+<!-- l. 30 --><p class="noindent">The pair-correlation method (PCM) of Rajkó and Héberger [<a id="x10-80001"></a><a href="bibliography.html#cite.0@rajko:2001:pcm">74</a>] decides which of two
+predictors <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math> is more closely
+related to a response <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math>
+without a model. For every pair of objects with
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>
+each predictor either changes in the same direction as
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math>
+or in the opposite one, and the four outcomes are counted in a
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>2</mn></mrow></math> table
+(<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>: both
+agree, <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>:
+only <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math>: only
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>,
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math>: neither).
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> is superior
+when <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> exceeds
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math> significantly; the
+conditional exact test of <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>
+against <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>C</mi></mrow></math>
+decides (<span class="ec-lmtt-10x-x-109">gpcm.pcm_test</span>). The generalization (GPCM) [<a id="x10-80002"></a><a href="bibliography.html#cite.0@heberger:2002:gpcm">28</a>] compares
+all predictors pairwise; every comparison has a winner, a loser or no
+decision, and the predictors are ordered by wins, by wins minus losses,
+or by wins minus losses weighted by the probabilities of the decisions.
+With the gold standard as the response GPCM orders solutions as SRD
+does, from a different angle [<a id="x10-80003"></a><a href="bibliography.html#cite.0@andric:2015:lipophilicity">26</a>]. Replacing the exact test by Williams’
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math> test
+of two dependent correlations (eq. (<a href="05-srd-in-decision-making.html#x7-63003r4">5.4</a>)) gives the second ordering used in the
+consensus framework; the two probability-weighted orderings are the CEpW and
+WtpW members of section <a href="05-srd-in-decision-making.html#x7-620005.6">5.6</a>.  </p><!-- l. 31 --><pre class="lstinputlisting" id="listing-33"><span class="label"><a id="x10-80005r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth = sk.datasets.make_method_comparison(25, noise=(0.2, 0.4, 0.8, 1.6, 3.2), random_state=12)</span> 
+</span><span class="label"><a id="x10-80006r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">g</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.gpcm_ranking(X, truth.to_numpy())</span> 
+</span><span class="label"><a id="x10-80007r22"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">g</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ranking</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x10-80008r23"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">g</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">decisions</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(6)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-80009r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">w</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.gpcm_ranking(X, truth.to_numpy(), test=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">williams</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">Williams’ t test of dependent correlations</span> 
+</span><span class="label"><a id="x10-80010r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sk.srd(X, reference=truth)</span> 
+</span><span class="label"><a id="x10-80011r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SRD</span></span><span style="color:#008662"> <span class="ec-lmtt-9">order"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s.order,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CEpW</span></span><span style="color:#008662"> <span class="ec-lmtt-9">order"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">g</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ranking</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x10-80012r27"></a></span><span style="color:#000000">                    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">WtpW</span></span><span style="color:#008662"> <span class="ec-lmtt-9">order"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">w</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ranking</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+                                                                     
+
+                                                                     
+   </pre>
+<div class="box summarybox">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: SRD as a fusion tool</span>
+</p><!-- l. 34 --><p class="indent">   SRD fuses partial measures without weights. It selects calibration models
+from several merits with the row-best target and offers an equivalent set from
+cross-validation; it detects samples that are consistently outlying across many
+diagnostics, with a null distribution that respects their correlation; and with a ROC
+curve it sets one-class thresholds. GPCM decides between predictors by counting
+agreeing and disagreeing object pairs; with the exact test and with Williams’
+<!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math> test
+it gives the CEpW and WtpW orderings.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<nav class='pager'><a class='prev' href='07-segmentation.html'><small>Previous</small>Segmentation</a><a class='next' href='09-diagnostics-simplification-and-reporting.html'><small>Next</small>Diagnostics, simplification and reporting</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x10-770008.1'>8.1 Selecting a model by fusing merits</a></li><li><a href='#x10-780008.2'>8.2 Consensus outliers</a></li><li><a href='#x10-790008.3'>8.3 One-class decisions with a ROC curve</a></li><li><a href='#x10-800008.4'>8.4 The generalized pair-correlation method</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650551' target="_blank" rel="noopener">doi:10.5281/zenodo.24650551</a></footer>
+</body>
+</html>

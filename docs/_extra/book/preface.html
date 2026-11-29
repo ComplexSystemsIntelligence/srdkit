@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Sum of Ranking Differences in Python</title>
+<meta name="description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<meta name="author" content="Károly Héberger, Ádám Ipkovich, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/srdkit/book/preface.html" />
+<meta property="og:title" content="Preface · Sum of Ranking Differences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/srdkit/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/srdkit/book/cover.png" />
+<meta property="og:description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Sum of Ranking Differences in Python</b><small>The srdkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../srdkit-book.pdf'>PDF</a><a href='../srdkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-validation.html'><span class='num'>3</span>Validation</a></li><li><a href='04-the-srd-family.html'><span class='num'>4</span>The SRD family</a></li><li><a href='05-srd-in-decision-making.html'><span class='num'>5</span>SRD in decision making</a></li><li><a href='06-visualization.html'><span class='num'>6</span>Visualization</a></li><li><a href='07-segmentation.html'><span class='num'>7</span>Segmentation</a></li><li><a href='08-srd-as-a-fusion-tool.html'><span class='num'>8</span>SRD as a fusion tool</a></li><li><a href='09-diagnostics-simplification-and-reporting.html'><span class='num'>9</span>Diagnostics, simplification and reporting</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-correspondence-with-other-srd-software.html'><span class='num'>B</span>Correspondence with other SRD software</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead"><a id="x2-1000"></a>Preface</h2>
+<p><a id="Q1-2-2"></a>
+</p><!-- l. 5 --><p class="noindent">Comparing methods, models, laboratories or experts is one of the most frequent
+tasks of empirical science, and one of the most frequently done badly. A new
+method is reported to be better than an old one on the basis of a single error
+measure, a ranking of universities is presented without asking whether it differs
+from a random one, the best calibration model is selected with one merit while
+five others disagree. The sum of ranking differences (SRD), introduced by
+Héberger in 2010 [<a id="x2-1001"></a><a href="bibliography.html#cite.0@heberger:2010:srd">1</a>], gives a simple and fair answer to the question
+behind all these situations: <span class="ec-lmri-10x-x-109">which of the compared solutions ranks the
+objects most similarly to a reference, and is the similarity better than
+chance? </span>The solutions are ranked, the ranks are compared with the ranks of
+a reference — a gold standard, or a consensus fused from the data —
+and the absolute differences are summed. Two validation steps complete
+the procedure: a randomization test that locates every value among the
+values of random rankings, and cross-validation that gives every value an
+uncertainty.
+</p><!-- l. 7 --><p class="indent">   In the sixteen years since its introduction SRD has been applied in
+analytical chemistry, chemometrics, QSAR modelling, food science, sensory
+analysis, environmental science, political science and sports, and it has been
+                                                                     
+
+                                                                     
+extended in many directions: to repeated observations and ties [<a id="x2-1002"></a><a href="bibliography.html#cite.0@kollarhunek:2013:ties">2</a>], to the
+comparison of cross-validation tests [<a id="x2-1003"></a><a href="bibliography.html#cite.0@sziklai:2025:cv">3</a>], to analysis of variance [<a id="x2-1004"></a><a href="bibliography.html#cite.0@heberger:2019:anova">4</a>], to
+non-ranking data [<a id="x2-1005"></a><a href="bibliography.html#cite.0@heberger:2026:dne">5</a>], to utility functions [<a id="x2-1006"></a><a href="bibliography.html#cite.0@ipkovich:2024:usrd">6</a>], to the Promethee–GAIA
+method [<a id="x2-1007"></a><a href="bibliography.html#cite.0@abonyi:2022:promethee">7</a>], to many-objective ranking with matrix factorization [<a id="x2-1008"></a><a href="bibliography.html#cite.0@abonyi:2023:nmf">8</a>], to the
+ordering of parallel coordinates [<a id="x2-1009"></a><a href="bibliography.html#cite.0@ipkovich:2021:parcoord">9</a>], to model selection, outlier detection and
+one-class classification [<a id="x2-1010"></a><a href="bibliography.html#cite.0@kalivas:2015:merits">10</a>, <a id="x2-1011"></a><a href="bibliography.html#cite.0@brownfield:2017:outliers">11</a>, <a id="x2-1012"></a><a href="bibliography.html#cite.0@lemos:2020:oneclass">12</a>], and to post-Pareto analysis [<a id="x2-1013"></a><a href="bibliography.html#cite.0@lourenco:2018:postpareto">13</a>]. The
+extensions are scattered over journals of different fields, and the software that
+implements them is scattered as well: an Excel macro, MATLAB and
+Octave scripts, a Python script and, since 2023, the rSRD package for R
+[<a id="x2-1014"></a><a href="bibliography.html#cite.0@sziklai:2026:rsrd">14</a>].
+</p><!-- l. 9 --><p class="indent">   This book and the accompanying Python package <span class="ec-lmtt-10x-x-109">srdkit</span> bring these strands
+together. They implement the classical procedure and its extensions in one
+consistent framework, reproduce the published constructions, and add methods
+that we found missing when we used SRD in our own work. The most important
+of these is an exact algorithm for the null distribution of SRD for any
+number of objects and any pattern of ties, which replaces enumeration and
+simulation by a dynamic programme running in a fraction of a second;
+others are exact moments for tied data, footrule-optimal and Kemeny
+consensus references, leave-one-out references, soft ranks, weighted SRD with
+exact normalization, SRD maps and constellations, travelling-salesman
+orderings of parallel coordinates, the segmentation of ranking sequences into
+regimes, range-dependent agreement profiles, power analysis and criteria
+reduction. We have tried to be explicit about what each method can
+and cannot do, and to distinguish the published methods from our own
+additions.
+</p><!-- l. 11 --><p class="indent">   The book is written for researchers, engineers and students who compare
+methods, models or alternatives: chemists and chemometricians, data scientists
+and machine-learning practitioners, decision analysts, and anyone who has to
+rank things and justify the ranking. It assumes a working knowledge of basic
+statistics and of Python. Chapters 1 to 3 are the core; the later chapters can be
+read in any order.
+</p>
+<!-- l. 13 --><p class="noindent"><span class="paragraphHead"><a id="x2-2000"></a><span class="ec-lmbx-10x-x-109">How the book is organized.</span></span>
+   Chapter <a href="01-introduction.html#x3-50001">1</a> introduces the idea, its history and the toolbox. Chapter <a href="02-foundations.html#x4-130002">2</a> defines
+SRD with its ingredients — ranks, ties, references and normalization — and its
+properties. Chapter <a href="03-validation.html#x5-280003">3</a> treats validation: the exact null distribution, the
+randomization test, cross-validation and statistical tests, analysis of variance and
+power. Chapter <a href="04-the-srd-family.html#x6-400004">4</a> presents the SRD family: other rank distances, weighted and
+top-<!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+                                                                     
+
+                                                                     
+variants, soft ranks, the value-based DnE and DnM, and the utility-based uSRD.
+Chapter <a href="05-srd-in-decision-making.html#x7-530005">5</a> connects SRD with multicriteria decision making: the consensus of
+MCDM methods, Promethee and P-SRD, NMF-based many-objective ranking
+and post-Pareto analysis. Chapter <a href="06-visualization.html#x8-670006">6</a> is devoted to visualization, chapter <a href="07-segmentation.html#x9-720007">7</a>
+to segmentation, chapter <a href="08-srd-as-a-fusion-tool.html#x10-760008">8</a> to SRD as a fusion tool, and chapter <a href="09-diagnostics-simplification-and-reporting.html#x11-810009">9</a> to
+diagnostics, simplification and good practice. The appendices list the API,
+relate the package to the other SRD software, and index the example
+gallery.
+</p>
+<!-- l. 15 --><p class="noindent"><span class="paragraphHead"><a id="x2-3000"></a><span class="ec-lmbx-10x-x-109">Software.</span></span>
+<span class="ec-lmtt-10x-x-109">srdkit</span> is open source (MIT License) and can be installed with <span class="ec-lmtt-10x-x-109">pip install
+srdkit</span>. Every figure that shows a computed result was produced by an
+example script of the package, and every code listing is taken from these
+scripts; the scripts run unchanged as Jupyter notebooks. The source code,
+the documentation and the web edition of this book are available at
+<a class="url" href="https://github.com/ComplexSystemsIntelligence/srdkit" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">https://github.com/ComplexSystemsIntelligence/srdkit</span></a>.
+</p>
+<!-- l. 17 --><p class="noindent"><span class="paragraphHead"><a id="x2-4000"></a><span class="ec-lmbx-10x-x-109">Acknowledgments.</span></span>
+   The research summarized in this book was supported by the National
+Research, Development and Innovation Office of Hungary (NKFIH) through the
+OTKA 143482 project. We thank our co-authors of the SRD papers on which the
+book builds, the authors of the rSRD package, of the Excel macro and of the
+earlier scripts, and the developers of NumPy, SciPy, pandas and Matplotlib, on
+whose work the package rests.
+</p><!-- l. 20 --><p class="noindent">Budapest and Veszprém, November 2026Károly Héberger, Ádám Ipkovich,
+János Abonyi
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-introduction.html'><small>Next</small>Introduction</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650551' target="_blank" rel="noopener">doi:10.5281/zenodo.24650551</a></footer>
+</body>
+</html>

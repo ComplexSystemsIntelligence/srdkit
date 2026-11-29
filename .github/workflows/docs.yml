@@ -1,6 +1,7 @@
 # Build the documentation (executing every gallery example) and publish it on
-# GitHub Pages from the gh-pages branch. The book PDF (docs/_extra/srdkit-book.pdf,
-# built locally from book/ with XeLaTeX) is served next to the pages.
+# GitHub Pages from the gh-pages branch. The book (docs/_extra: srdkit-book.pdf built
+# with XeLaTeX, srdkit-book.epub and the web edition in book/ built with tex4ht,
+# all locally from book/) is served next to the pages.
 name: docs
 
 on:

@@ -13,7 +13,10 @@ the methods in one notation, states the results with their proofs or
 references, gives the algorithms in boxes, and illustrates each method with the
 scripts of the :doc:`example gallery <auto_examples/index>`, so the book, the
 documentation and the code show the same results. The book is published under
-the CC BY 4.0 license: download the `PDF <srdkit-book.pdf>`__.
+the CC BY 4.0 license: `read it online <book/index.html>`__, or download the
+`PDF <srdkit-book.pdf>`__ or the `EPUB <srdkit-book.epub>`__ edition. The web
+edition links every figure of an example script to the script in the gallery and
+opens it as a notebook in Google Colab.
 
 Contents
 --------
