@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.angle\_order
+============================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: angle_order
+
+.. include:: srdkit.parcoord.angle_order.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

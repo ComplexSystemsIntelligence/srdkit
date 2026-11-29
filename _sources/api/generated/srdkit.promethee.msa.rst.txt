@@ -1,0 +1,12 @@
+﻿srdkit.promethee.msa
+====================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: msa
+
+.. include:: srdkit.promethee.msa.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

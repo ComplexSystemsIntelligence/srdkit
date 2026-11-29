@@ -1,0 +1,12 @@
+﻿srdkit.mcda.copeland
+====================
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: copeland
+
+.. include:: srdkit.mcda.copeland.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

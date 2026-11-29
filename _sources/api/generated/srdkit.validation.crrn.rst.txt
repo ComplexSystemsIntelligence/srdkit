@@ -1,0 +1,12 @@
+﻿srdkit.validation.crrn
+======================
+
+.. currentmodule:: srdkit.validation
+
+.. autofunction:: crrn
+
+.. include:: srdkit.validation.crrn.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

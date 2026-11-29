@@ -1,0 +1,12 @@
+﻿srdkit.pareto.dominates
+=======================
+
+.. currentmodule:: srdkit.pareto
+
+.. autofunction:: dominates
+
+.. include:: srdkit.pareto.dominates.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

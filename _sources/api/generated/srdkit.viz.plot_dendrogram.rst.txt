@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_dendrogram
+===========================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_dendrogram
+
+.. include:: srdkit.viz.plot_dendrogram.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

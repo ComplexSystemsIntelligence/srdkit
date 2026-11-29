@@ -1,0 +1,12 @@
+﻿srdkit.weighted.weighted\_footrule
+==================================
+
+.. currentmodule:: srdkit.weighted
+
+.. autofunction:: weighted_footrule
+
+.. include:: srdkit.weighted.weighted_footrule.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.diagnostics.power\_analysis
+==================================
+
+.. currentmodule:: srdkit.diagnostics
+
+.. autofunction:: power_analysis
+
+.. include:: srdkit.diagnostics.power_analysis.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

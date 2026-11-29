@@ -1,0 +1,12 @@
+﻿srdkit.value.pairwise\_value\_srd
+=================================
+
+.. currentmodule:: srdkit.value
+
+.. autofunction:: pairwise_value_srd
+
+.. include:: srdkit.value.pairwise_value_srd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

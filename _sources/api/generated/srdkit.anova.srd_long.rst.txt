@@ -1,0 +1,12 @@
+﻿srdkit.anova.srd\_long
+======================
+
+.. currentmodule:: srdkit.anova
+
+.. autofunction:: srd_long
+
+.. include:: srdkit.anova.srd_long.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

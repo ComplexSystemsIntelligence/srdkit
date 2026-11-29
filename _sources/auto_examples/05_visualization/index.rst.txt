@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_05_visualization:
+
+Visualization: SRD plots, parallel coordinates, maps and constellations
+------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In a parallel-coordinate plot of ranks two adjacent axes produce one line crossing for every discordant pair of objects, so the order of the axes decides how readable the plot is. Ipkovich, Héberger and Abonyi (2021) place the axes by SRD from the reference and decide the side of every axis by the deviation angle seen from the reference. srdkit adds travelling-salesman orders that minimize the summed SRD --- or directly the number of crossings --- of adjacent axes. Data: the emission indicators of 146 countries, total emissions per capita as reference.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_visualization/images/thumb/sphx_glr_plot_01_parallel_coordinates_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_visualization/plot_01_parallel_coordinates`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SRD-ordered parallel coordinates</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The classical SRD plot is one-dimensional: two methods equally far from the reference may be far from each other. The SRD map (classical multidimensional scaling of all pairwise SRD values including the reference) and the SRD constellation (reference at the centre, every method at its exact SRD from it, angles from the law of cosines) show the second dimension.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_visualization/images/thumb/sphx_glr_plot_02_maps_constellations_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_visualization/plot_02_maps_constellations`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SRD maps and SRD constellations</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Taking every solution in turn as the reference gives the matrix of pairwise SRD values. Its heatmap (reordered by optimal leaf ordering), its dendrogram and the statistically similar pairs (mutual SRD below the XX1 limit) show the groups of solutions that rank the objects alike.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_visualization/images/thumb/sphx_glr_plot_03_heatmaps_dendrograms_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_visualization/plot_03_heatmaps_dendrograms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pairwise SRD: heatmaps, dendrograms and groups</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_visualization/plot_01_parallel_coordinates
+   /auto_examples/05_visualization/plot_02_maps_constellations
+   /auto_examples/05_visualization/plot_03_heatmaps_dendrograms
+

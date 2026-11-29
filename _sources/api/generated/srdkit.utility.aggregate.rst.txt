@@ -1,0 +1,12 @@
+﻿srdkit.utility.aggregate
+========================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: aggregate
+
+.. include:: srdkit.utility.aggregate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.segmentation.segment\_costs
+==================================
+
+.. currentmodule:: srdkit.segmentation
+
+.. autofunction:: segment_costs
+
+.. include:: srdkit.segmentation.segment_costs.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

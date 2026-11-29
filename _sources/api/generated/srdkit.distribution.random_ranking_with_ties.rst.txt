@@ -1,0 +1,12 @@
+﻿srdkit.distribution.random\_ranking\_with\_ties
+===============================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: random_ranking_with_ties
+
+.. include:: srdkit.distribution.random_ranking_with_ties.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

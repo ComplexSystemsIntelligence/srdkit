@@ -1,0 +1,12 @@
+﻿srdkit.framework.friedman\_concordance
+======================================
+
+.. currentmodule:: srdkit.framework
+
+.. autofunction:: friedman_concordance
+
+.. include:: srdkit.framework.friedman_concordance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

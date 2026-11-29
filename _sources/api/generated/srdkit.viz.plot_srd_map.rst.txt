@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_srd\_map
+=========================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_srd_map
+
+.. include:: srdkit.viz.plot_srd_map.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

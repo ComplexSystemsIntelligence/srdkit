@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_06_segmentation:
+
+Segmentation: ranking regimes and range-dependent agreement
+-----------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same objects ranked at consecutive times --- league tables, yearly indicator rankings, process states --- often switch between stable regimes. srdkit segments the sequence exactly by dynamic programming; the cost of a segment is the summed SRD of its rankings from the segment&#x27;s footrule-optimal consensus, computed as an assignment problem. A permutation test on the cost reduction selects the number of segments. The change score --- the SRD between the consensus of the windows before and after a time point --- is a quick profile.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_segmentation/images/thumb/sphx_glr_plot_01_ranking_regimes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_segmentation/plot_01_ranking_regimes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Regimes of a ranking sequence</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A method may follow the reference for small values and fail for large ones (saturation of a sensor, a calibration valid only in a range). Sorting the objects by the reference turns the contributions |r - q| into a signal; its optimal piecewise-constant segmentation and the sliding-window SRD show where in the range a method departs from the reference.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_segmentation/images/thumb/sphx_glr_plot_02_local_agreement_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_segmentation/plot_02_local_agreement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where does a method fail? Range-dependent agreement</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_segmentation/plot_01_ranking_regimes
+   /auto_examples/06_segmentation/plot_02_local_agreement
+

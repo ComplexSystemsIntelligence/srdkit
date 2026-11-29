@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_anova\_means
+=============================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_anova_means
+
+.. include:: srdkit.viz.plot_anova_means.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

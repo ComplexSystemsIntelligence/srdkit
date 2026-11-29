@@ -1,0 +1,12 @@
+﻿srdkit.utility.derringer
+========================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: derringer
+
+.. include:: srdkit.utility.derringer.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

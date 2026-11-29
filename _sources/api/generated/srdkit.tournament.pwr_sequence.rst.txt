@@ -1,0 +1,12 @@
+﻿srdkit.tournament.pwr\_sequence
+===============================
+
+.. currentmodule:: srdkit.tournament
+
+.. autofunction:: pwr_sequence
+
+.. include:: srdkit.tournament.pwr_sequence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

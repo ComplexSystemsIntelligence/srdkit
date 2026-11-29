@@ -1,0 +1,12 @@
+﻿srdkit.distances.check\_metric
+==============================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: check_metric
+
+.. include:: srdkit.distances.check_metric.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

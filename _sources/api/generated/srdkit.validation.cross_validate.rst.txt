@@ -1,0 +1,12 @@
+﻿srdkit.validation.cross\_validate
+=================================
+
+.. currentmodule:: srdkit.validation
+
+.. autofunction:: cross_validate
+
+.. include:: srdkit.validation.cross_validate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

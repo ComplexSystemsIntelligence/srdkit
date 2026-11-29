@@ -1,0 +1,742 @@
+:orphan:
+
+Example gallery
+===============
+
+Every example generates or loads its own data, explains the method and what
+the picture shows, and ends with a short study of its main parameter. Small
+didactic tables and simulated method comparisons (with a known truth) open
+each section; the greenhouse gas data of Ipkovich, Héberger and Abonyi (2021)
+and simulated calibration, outlier and decision problems follow. The same
+scripts produce every computed figure of the book and run as Jupyter notebooks.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+First steps: computing SRD and choosing a reference
+----------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Five methods estimate a property of eight samples, and a reference value is known for every sample. SRD ranks every column, compares the ranks with the ranks of the reference and sums the absolute differences. The smaller the sum, the closer the method to the reference. The values are scaled by the largest possible SRD, \lfloor n^2/2\rfloor, the SRD of the reversed ranking (n^2/2 for even and (n^2-1)/2 for odd n), and reported in percent.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_srd_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_srd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">First steps: the sum of ranking differences</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When no gold standard exists, the reference is fused from the data row by row: the row mean (random errors cancel), the median (robust to outliers), the minimum (for errors) or maximum (for accuracies), a different rule per row, or a rank aggregate. Here six methods measure a latent property with increasing noise; one of them (M6) measures a nonlinear and non-monotone transform. We compare the SRD values obtained with different references with those obtained with the truth.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_references_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_references`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Choosing the reference</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rounded measurements produce ties. SRD gives tied values the mean of the positions they occupy (mid-ranks; Kollár-Hunek and Héberger, 2013). Other conventions change SRD slightly; the exact null distribution of srdkit takes the tie pattern of every column into account. Soft ranks --- the expected ranks under a small Gaussian measurement error --- make SRD a continuous function of the data: equal values get half a rank each from the other, exactly the mid-rank.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_ties_and_ranks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_ties_and_ranks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Ties, rank conventions and soft ranks</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Validation: exact distributions, CRRN, cross-validation, ANOVA and power
+------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The comparison of ranks with random numbers needs the distribution of SRD for random rankings. Héberger and Kollár-Hunek (2011) enumerated all permutations up to n = 13 and used a normal approximation above; the distribution is discrete, and the normal curve is only an approximation of it. srdkit computes the distribution exactly for any n and any tie pattern by a dynamic programme that sweeps a cut point along the rank axis and tracks the number of pairs crossing it. Without ties the integer counts reproduce Spearman&#x27;s footrule numbers (OEIS A062869).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_01_exact_distribution_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_01_exact_distribution`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The exact null distribution of SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The two validation steps of SRD. CRRN (comparison of ranks with random numbers) tells whether a method is better than random, random, or reversed. Cross- validation repeats the analysis on subsets of the rows and gives every SRD value an uncertainty; paired tests decide whether neighbouring methods differ. Eight random folds with the Wilcoxon test performed best overall in the study of Sziklai, Baranyi and Héberger (2025); the Dietterich and Alpaydin 5x2 tests are stricter against false positives.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_02_crrn_and_cv_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_02_crrn_and_cv`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">CRRN and cross-validation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cross-validated SRD values can be decomposed by analysis of variance into the effects of the factors of a study (Héberger and Kollár-Hunek, 2019): here the methods compared, the cross-validation variant (random resampling or contiguous blocks) and the number of folds (5, 7, 10). A multi-level design is analysed in the same way when the solutions carry composite names (method|metric).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_03_anova_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_03_anova`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SRD and analysis of variance</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A method whose values correlate with the reference with coefficient rho is recognised as better than random only if enough objects are compared. The power of the test is estimated by simulation with the exact critical value of SRD for every n. The curves help to plan a comparison and to read a &quot;random&quot; verdict correctly: with few objects it often means &quot;not enough evidence&quot;.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_04_power_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_04_power`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How many objects are needed? Power of the CRRN test</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The example of the rSRD package (Sziklai, Gere, Héberger and Staudacher, 2026): seven game statistics of the 18 Bundesliga teams in the 2020/21 season, compiled from whoscored.com, are compared with the final number of points. The points are the natural gold standard, so SRD tells which statistic orders the teams most like the league table, CRRN tells which statistics are better than random and which are reversed, and cross-validation tells which statistics differ significantly. srdkit reproduces the published SRD values exactly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_05_bundesliga_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_05_bundesliga`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A worked example: which game statistics predict the league table?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+The SRD family: rank distances, weights, values beyond ranks and soft ranks
+---------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SRD is the footrule (L1) distance of ranks. Replacing it by Kendall&#x27;s distance (discordant pairs), the squared differences of Spearman&#x27;s rho, the Cayley, Ulam or Hamming distance gives SRD-like measures with different sensitivities: Kendall counts every inversion, the footrule weighs displacements by their size, Cayley and Ulam count moves, Hamming counts misplaced objects. Exact null distributions are available for the footrule, Kendall, Cayley and Hamming distances; the others use permutations.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_family/images/thumb/sphx_glr_plot_01_rank_distances_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_family/plot_01_rank_distances`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The generalized SRD family: other rank distances</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When the top of a ranking matters most --- the best alternatives, the first draft picks, the most active compounds --- displacements near the top should cost more. The weighted footrule of Kumar and Vassilvitskii (2010) uses position weights (here the DCG discount) and object weights; the top-k footrule of Fagin et al. (2003) ignores everything below position k. The normalization is the largest attainable value, found exactly as a maximum-cost assignment.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_family/images/thumb/sphx_glr_plot_02_weighted_and_topk_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_family/plot_02_weighted_and_topk`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Weighted and top-k SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ranking discards the size of the differences. Héberger (2026) defined two value-based relatives of SRD: the sum of Euclidean distance differences (DnE) and the sum of absolute Manhattan distance differences (DnM), scaled by the largest possible deviation of every row within the range of the extended matrix. Their randomization test fills that range with uniform random numbers. They discriminate more finely than SRD but need the columns on a common scale. Here nine MCDM methods ranked five alternatives; the entries are rank positions.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_family/images/thumb/sphx_glr_plot_03_dne_dnm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_family/plot_03_dne_dnm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Leaving the ranks: DnE and DnM</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SRD is deliberately conservative. Two solutions with the same SRD value cannot be told apart, and a benchmark that cannot be ranked --- for instance a constant gold standard such as the average of the row maxima --- makes every SRD value equal. Héberger (2026) showed that the value-based DnE and DnM keep the randomization test and the cross-validation of SRD while resolving such degeneracies. The price: they are not scale-free, a value above XX19 means a rare, outlying column rather than a reversed ranking, and DnE (and to a smaller degree DnM) is sensitive to single outliers. This example walks through the three situations with a simulated table of eleven performance measures (columns) of seven learning algorithms (rows), with the row maximum as the gold standard.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_family/images/thumb/sphx_glr_plot_04_beyond_ranks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_family/plot_04_beyond_ranks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond ranks: when SRD is too conservative</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Decision making: uSRD, Promethee, MCDM consensus, NMF, Pareto analysis, data-driven weights and the consensus framework
+-----------------------------------------------------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ipkovich, Héberger, Sebestyén and Abonyi (2024) interpret the transformation before SRD as a single-attribute utility function and the reference as a multi-attribute utility. We use the 2018 emission indicators of 146 countries: first, total emissions per capita are the reference and SRD reveals which sectors drive the total; then emissions get Derringer desirabilities (low emission = desirable) and GDP per capita a utility (high = desirable), and the &quot;clean development utility&quot; --- the additive aggregate --- ranks the countries.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_01_usrd_emissions_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_01_usrd_emissions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Utility-based SRD on greenhouse gas emissions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi, Czvetkó, Kosztyán and Héberger (2022) showed that SRD is a special case of Promethee and proposed P-SRD, the L1 distance of every criterion&#x27;s unicriterion net flow from the global net flow. With the usual preference function the unicriterion flow is an affine function of the mid-rank, so P-SRD equals SRD against the mean rank; other preference functions let the size of the differences count. GAIA shows the criteria in the plane of the flows; sparse loadings (P-sPCA) make it readable when the criteria are many.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_02_promethee_psrd_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_02_promethee_psrd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Promethee, GAIA and P-SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Different MCDM methods rank the same alternatives differently. SRD with the mean-rank (Borda) reference measures how far each method is from the consensus of all; the CRRN test shows whether a method is better than random, and the transposed problem (methods as objects, alternatives as columns, row maximum as reference) ranks the alternatives by how consistently they are on top. The SRD consensus of eight MCDM methods was also used by Lourenço and Lebensztajn (2018).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_03_mcda_consensus_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_03_mcda_consensus`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which MCDM method agrees with the consensus?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With many objectives almost every alternative is Pareto optimal. Abonyi, Ipkovich, Dörgő and Héberger (2023) aggregate the objectives by non-negative matrix factorization --- whose non-negative loadings never mix conflicting objectives --- and rank the alternatives by the layers of non-dominated sorting of the NMF scores. SRD with the row-maximum reference removes the objectives that rank the alternatives randomly or reversely. PCA, by contrast, mixes negatively correlated objectives into the same component.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_04_nmf_srd_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_04_nmf_srd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Many-objective ranking with NMF and SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A multi-objective optimizer returns a Pareto set; the decision maker has to choose one solution. Following Lourenço and Lebensztajn (2018), the Pareto solutions are scored by several MCDM methods, SRD compares the methods with their consensus, and the transposed SRD problem points to the solution that is consistently at the top.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_05_post_pareto_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_05_post_pareto`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Post-Pareto analysis with SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With more than two hundred MCDM methods and countless weighting schemes, a desired ranking can almost always be produced by some method. Héberger (2026) proposed a standard instead: a consensus of seven complementary methods --- SRD, DnE and DnM against a gold standard; the generalized pair-correlation method with the conditional exact test (CEpW) and with Williams&#x27; t test (WtpW); the heatmap of SRD values with every alternative as the benchmark once (HM); and a benchmark-agnostic power-eigenvector ranking (DRAPE, here the power-weakness ratio). Mean ranks give the consensus, standard deviations the disagreement; Wilcoxon and Friedman tests decide what is significant.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_06_fair_comparison_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_06_fair_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A fair comparison: consensus of complementary methods</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Weighted MCDM methods depend on the weights, and &quot;objective&quot; weighting schemes (entropy, standard deviation, CRITIC...) disagree with each other, so choosing one of them is a subjective step again. SRD needs no weights, yet it can supply weights that are present in the data (Gere, Szakál and Héberger, 2022): the columns are grouped by their SRD values and the groups get reversed-rank weights (3/6, 2/6, 1/6 for three groups), which then define a weighted reference. This example uses simulated grades of 24 teams (rows) by 14 experts (columns) of different reliability, with the row maximum --- the hypothetical best expert --- as the first gold standard.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_07_data_driven_weights_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_07_data_driven_weights`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Weights taken from the data</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The CWTS Leiden Ranking 2020 describes 1176 universities with bibliometric indicators of scientific impact, collaboration, open access publishing and gender diversity (period 2015-2018). Abonyi, Ipkovich, Dörgő and Héberger (2023) used it to show how SRD and non-negative matrix factorization select and validate the objectives of a many-objective ranking. Here SRD answers two questions: which size-independent indicators order the universities like the consensus of all indicators, and does fractional counting of co-authored publications make the impact indicators agree better?">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_08_leiden_ranking_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_08_leiden_ranking`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A worked example: the indicators of the CWTS Leiden Ranking</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Visualization: SRD plots, parallel coordinates, maps and constellations
+------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In a parallel-coordinate plot of ranks two adjacent axes produce one line crossing for every discordant pair of objects, so the order of the axes decides how readable the plot is. Ipkovich, Héberger and Abonyi (2021) place the axes by SRD from the reference and decide the side of every axis by the deviation angle seen from the reference. srdkit adds travelling-salesman orders that minimize the summed SRD --- or directly the number of crossings --- of adjacent axes. Data: the emission indicators of 146 countries, total emissions per capita as reference.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_visualization/images/thumb/sphx_glr_plot_01_parallel_coordinates_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_visualization/plot_01_parallel_coordinates`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SRD-ordered parallel coordinates</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The classical SRD plot is one-dimensional: two methods equally far from the reference may be far from each other. The SRD map (classical multidimensional scaling of all pairwise SRD values including the reference) and the SRD constellation (reference at the centre, every method at its exact SRD from it, angles from the law of cosines) show the second dimension.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_visualization/images/thumb/sphx_glr_plot_02_maps_constellations_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_visualization/plot_02_maps_constellations`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SRD maps and SRD constellations</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Taking every solution in turn as the reference gives the matrix of pairwise SRD values. Its heatmap (reordered by optimal leaf ordering), its dendrogram and the statistically similar pairs (mutual SRD below the XX1 limit) show the groups of solutions that rank the objects alike.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_visualization/images/thumb/sphx_glr_plot_03_heatmaps_dendrograms_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_visualization/plot_03_heatmaps_dendrograms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pairwise SRD: heatmaps, dendrograms and groups</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Segmentation: ranking regimes and range-dependent agreement
+-----------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same objects ranked at consecutive times --- league tables, yearly indicator rankings, process states --- often switch between stable regimes. srdkit segments the sequence exactly by dynamic programming; the cost of a segment is the summed SRD of its rankings from the segment&#x27;s footrule-optimal consensus, computed as an assignment problem. A permutation test on the cost reduction selects the number of segments. The change score --- the SRD between the consensus of the windows before and after a time point --- is a quick profile.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_segmentation/images/thumb/sphx_glr_plot_01_ranking_regimes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_segmentation/plot_01_ranking_regimes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Regimes of a ranking sequence</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A method may follow the reference for small values and fail for large ones (saturation of a sensor, a calibration valid only in a range). Sorting the objects by the reference turns the contributions |r - q| into a signal; its optimal piecewise-constant segmentation and the sliding-window SRD show where in the range a method departs from the reference.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_segmentation/images/thumb/sphx_glr_plot_02_local_agreement_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_segmentation/plot_02_local_agreement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where does a method fail? Range-dependent agreement</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+SRD as a fusion tool: model selection, outliers and GPCM
+--------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kalivas, Héberger and Andries (2015) choose the tuning parameter of a calibration model by SRD without weighting the merits: rows are merits (RMSEC, split-wise RMSECV, 1 - R^2, the norm and the jaggedness of the regression vector), columns are the candidate models; every row is scaled to unit length and its best value is the target. Here ridge-regression models of simulated spectra are compared along the ridge path.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_fusion/images/thumb/sphx_glr_plot_01_merit_fusion_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_fusion/plot_01_merit_fusion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Selecting a calibration model by fusing merits</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Many outlier measures disagree. Following the idea of Brownfield and Kalivas (2017), the measures are fused by rank differences: every measure ranks the samples, and every sample gets the sum of its rank differences from the most outlying rank (its SRD against the row-maximum profile). A correlation-aware null distribution flags the consistently outlying samples. Lemos and Kalivas (2020) set the threshold of SRD-based one-class decisions with a ROC curve.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_fusion/images/thumb/sphx_glr_plot_02_outliers_and_roc_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_fusion/plot_02_outliers_and_roc`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Consensus outliers and one-class decisions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GPCM (Rajkó and Héberger, 2001; Héberger and Rajkó, 2002) compares predictors pairwise against a response with a conditional exact test on the counts of object pairs in which each predictor follows or contradicts the response. It is a non-parametric companion of SRD; with the gold standard as response both give an ordering of the solutions (Andrić et al., 2015). With Williams&#x27; t test of two dependent correlations instead of the exact test, the probability-weighted ordering is the WtpW member of Héberger&#x27;s (2026) consensus framework.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_fusion/images/thumb/sphx_glr_plot_03_gpcm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_fusion/plot_03_gpcm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The generalized pair-correlation method</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Diagnostics, simplification and reporting
+-----------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before an SRD ordering is reported, three questions deserve an answer. Do a few objects drive it (leave-one-object-out influence)? Does it depend on the reference rule (Kendall&#x27;s W of the orders under several references)? Does it survive measurement noise (probability that the best solution stays best)?">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_diagnostics/images/thumb/sphx_glr_plot_01_influence_sensitivity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_diagnostics/plot_01_influence_sensitivity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Influence, reference sensitivity and noise robustness</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A decision problem with many criteria is easier to communicate when the criteria that do not change the fused reference are removed. Greedy backward elimination by SRD keeps the criteria that matter. The one-call srdkit.analyze runs SRD, the exact CRRN test, eight-fold cross-validation with Wilcoxon tests and the letter display, and exports the result as Markdown or HTML.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_diagnostics/images/thumb/sphx_glr_plot_02_reduction_and_report_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_diagnostics/plot_02_reduction_and_report`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Simplification and the one-call report</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/01_basics/index.rst
+   /auto_examples/02_validation/index.rst
+   /auto_examples/03_family/index.rst
+   /auto_examples/04_decision/index.rst
+   /auto_examples/05_visualization/index.rst
+   /auto_examples/06_segmentation/index.rst
+   /auto_examples/07_fusion/index.rst
+   /auto_examples/08_diagnostics/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

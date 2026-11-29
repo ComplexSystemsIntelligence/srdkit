@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.mds\_order
+==========================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: mds_order
+
+.. include:: srdkit.parcoord.mds_order.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,124 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**00:37.548** total execution time for 30 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_03_family_plot_01_rank_distances.py` (``_gallery_src/03_family/plot_01_rank_distances.py``)
+     - 00:17.209
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_decision_plot_01_usrd_emissions.py` (``_gallery_src/04_decision/plot_01_usrd_emissions.py``)
+     - 00:05.575
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_decision_plot_04_nmf_srd.py` (``_gallery_src/04_decision/plot_04_nmf_srd.py``)
+     - 00:03.707
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_segmentation_plot_01_ranking_regimes.py` (``_gallery_src/06_segmentation/plot_01_ranking_regimes.py``)
+     - 00:02.083
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_visualization_plot_01_parallel_coordinates.py` (``_gallery_src/05_visualization/plot_01_parallel_coordinates.py``)
+     - 00:01.237
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_family_plot_04_beyond_ranks.py` (``_gallery_src/03_family/plot_04_beyond_ranks.py``)
+     - 00:00.832
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_validation_plot_01_exact_distribution.py` (``_gallery_src/02_validation/plot_01_exact_distribution.py``)
+     - 00:00.683
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_diagnostics_plot_01_influence_sensitivity.py` (``_gallery_src/08_diagnostics/plot_01_influence_sensitivity.py``)
+     - 00:00.569
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_decision_plot_06_fair_comparison.py` (``_gallery_src/04_decision/plot_06_fair_comparison.py``)
+     - 00:00.517
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_decision_plot_08_leiden_ranking.py` (``_gallery_src/04_decision/plot_08_leiden_ranking.py``)
+     - 00:00.506
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_validation_plot_02_crrn_and_cv.py` (``_gallery_src/02_validation/plot_02_crrn_and_cv.py``)
+     - 00:00.451
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_diagnostics_plot_02_reduction_and_report.py` (``_gallery_src/08_diagnostics/plot_02_reduction_and_report.py``)
+     - 00:00.365
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_fusion_plot_01_merit_fusion.py` (``_gallery_src/07_fusion/plot_01_merit_fusion.py``)
+     - 00:00.359
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_decision_plot_07_data_driven_weights.py` (``_gallery_src/04_decision/plot_07_data_driven_weights.py``)
+     - 00:00.349
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_family_plot_03_dne_dnm.py` (``_gallery_src/03_family/plot_03_dne_dnm.py``)
+     - 00:00.330
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_01_first_srd.py` (``_gallery_src/01_basics/plot_01_first_srd.py``)
+     - 00:00.316
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_validation_plot_03_anova.py` (``_gallery_src/02_validation/plot_03_anova.py``)
+     - 00:00.310
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_decision_plot_03_mcda_consensus.py` (``_gallery_src/04_decision/plot_03_mcda_consensus.py``)
+     - 00:00.243
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_validation_plot_05_bundesliga.py` (``_gallery_src/02_validation/plot_05_bundesliga.py``)
+     - 00:00.241
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_decision_plot_02_promethee_psrd.py` (``_gallery_src/04_decision/plot_02_promethee_psrd.py``)
+     - 00:00.236
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_visualization_plot_02_maps_constellations.py` (``_gallery_src/05_visualization/plot_02_maps_constellations.py``)
+     - 00:00.216
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_validation_plot_04_power.py` (``_gallery_src/02_validation/plot_04_power.py``)
+     - 00:00.214
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_02_references.py` (``_gallery_src/01_basics/plot_02_references.py``)
+     - 00:00.196
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_visualization_plot_03_heatmaps_dendrograms.py` (``_gallery_src/05_visualization/plot_03_heatmaps_dendrograms.py``)
+     - 00:00.190
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_segmentation_plot_02_local_agreement.py` (``_gallery_src/06_segmentation/plot_02_local_agreement.py``)
+     - 00:00.186
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_fusion_plot_02_outliers_and_roc.py` (``_gallery_src/07_fusion/plot_02_outliers_and_roc.py``)
+     - 00:00.176
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_decision_plot_05_post_pareto.py` (``_gallery_src/04_decision/plot_05_post_pareto.py``)
+     - 00:00.117
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_03_ties_and_ranks.py` (``_gallery_src/01_basics/plot_03_ties_and_ranks.py``)
+     - 00:00.058
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_family_plot_02_weighted_and_topk.py` (``_gallery_src/03_family/plot_02_weighted_and_topk.py``)
+     - 00:00.057
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_fusion_plot_03_gpcm.py` (``_gallery_src/07_fusion/plot_03_gpcm.py``)
+     - 00:00.019
+     - 0.0

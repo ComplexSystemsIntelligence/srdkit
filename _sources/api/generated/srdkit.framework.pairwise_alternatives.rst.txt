@@ -1,0 +1,12 @@
+﻿srdkit.framework.pairwise\_alternatives
+=======================================
+
+.. currentmodule:: srdkit.framework
+
+.. autofunction:: pairwise_alternatives
+
+.. include:: srdkit.framework.pairwise_alternatives.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

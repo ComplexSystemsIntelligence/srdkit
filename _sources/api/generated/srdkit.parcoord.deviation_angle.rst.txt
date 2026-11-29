@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.deviation\_angle
+================================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: deviation_angle
+
+.. include:: srdkit.parcoord.deviation_angle.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

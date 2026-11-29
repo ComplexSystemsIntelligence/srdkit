@@ -1,0 +1,12 @@
+﻿srdkit.distribution.hamming\_null\_exact
+========================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: hamming_null_exact
+
+.. include:: srdkit.distribution.hamming_null_exact.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

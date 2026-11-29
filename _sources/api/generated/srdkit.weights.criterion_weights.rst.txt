@@ -1,0 +1,12 @@
+﻿srdkit.weights.criterion\_weights
+=================================
+
+.. currentmodule:: srdkit.weights
+
+.. autofunction:: criterion_weights
+
+.. include:: srdkit.weights.criterion_weights.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

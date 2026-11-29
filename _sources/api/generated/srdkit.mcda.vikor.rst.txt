@@ -1,0 +1,12 @@
+﻿srdkit.mcda.vikor
+=================
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: vikor
+
+.. include:: srdkit.mcda.vikor.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

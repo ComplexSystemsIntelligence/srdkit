@@ -1,0 +1,12 @@
+﻿srdkit.clustering.similarity\_groups
+====================================
+
+.. currentmodule:: srdkit.clustering
+
+.. autofunction:: similarity_groups
+
+.. include:: srdkit.clustering.similarity_groups.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

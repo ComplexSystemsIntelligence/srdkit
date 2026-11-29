@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_constellation
+==============================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_constellation
+
+.. include:: srdkit.viz.plot_constellation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

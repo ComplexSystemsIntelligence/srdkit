@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.angle\_matrix
+=============================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: angle_matrix
+
+.. include:: srdkit.parcoord.angle_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

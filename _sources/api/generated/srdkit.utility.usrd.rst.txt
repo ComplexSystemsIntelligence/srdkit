@@ -1,0 +1,12 @@
+﻿srdkit.utility.usrd
+===================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: usrd
+
+.. include:: srdkit.utility.usrd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

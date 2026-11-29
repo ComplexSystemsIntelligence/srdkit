@@ -1,0 +1,12 @@
+﻿srdkit.promethee.index\_of\_sparseness
+======================================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: index_of_sparseness
+
+.. include:: srdkit.promethee.index_of_sparseness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

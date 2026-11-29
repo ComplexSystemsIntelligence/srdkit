@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_change\_score
+==============================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_change_score
+
+.. include:: srdkit.viz.plot_change_score.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

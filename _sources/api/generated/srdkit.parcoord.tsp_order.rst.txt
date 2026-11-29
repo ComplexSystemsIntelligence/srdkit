@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.tsp\_order
+==========================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: tsp_order
+
+.. include:: srdkit.parcoord.tsp_order.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

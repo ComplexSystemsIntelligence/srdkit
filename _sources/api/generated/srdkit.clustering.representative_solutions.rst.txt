@@ -1,0 +1,12 @@
+﻿srdkit.clustering.representative\_solutions
+===========================================
+
+.. currentmodule:: srdkit.clustering
+
+.. autofunction:: representative_solutions
+
+.. include:: srdkit.clustering.representative_solutions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

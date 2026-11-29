@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2 Foundations · Sum of Ranking Differences in Python</title>
+<meta name="description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<meta name="author" content="Károly Héberger, Ádám Ipkovich, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/srdkit/book/02-foundations.html" />
+<meta property="og:title" content="2 Foundations · Sum of Ranking Differences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/srdkit/book/02-foundations.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/srdkit/book/cover.png" />
+<meta property="og:description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Sum of Ranking Differences in Python</b><small>The srdkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../srdkit-book.pdf'>PDF</a><a href='../srdkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li class='current'><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-validation.html'><span class='num'>3</span>Validation</a></li><li><a href='04-the-srd-family.html'><span class='num'>4</span>The SRD family</a></li><li><a href='05-srd-in-decision-making.html'><span class='num'>5</span>SRD in decision making</a></li><li><a href='06-visualization.html'><span class='num'>6</span>Visualization</a></li><li><a href='07-segmentation.html'><span class='num'>7</span>Segmentation</a></li><li><a href='08-srd-as-a-fusion-tool.html'><span class='num'>8</span>SRD as a fusion tool</a></li><li><a href='09-diagnostics-simplification-and-reporting.html'><span class='num'>9</span>Diagnostics, simplification and reporting</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-correspondence-with-other-srd-software.html'><span class='num'>B</span>Correspondence with other SRD software</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 2</span><br/><a id="x4-130002"></a>Foundations</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter defines the sum of ranking differences with all its ingredients. It
+starts from the data matrix and the two ways of reading it, treats the rank
+transformation and ties, and then the reference: the classical data-fusion rules
+and the consensus and leave-one-out references added by <span class="ec-lmtt-10x-x-109">srdkit</span>. The definition
+follows with its scaling and its basic properties — the maximum, invariances, the
+expected value of random rankings and the relation to Spearman’s and Kendall’s
+statistics. The chapter ends with the SRD procedure as an algorithm and its use
+in code.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">2.1   </span> <a id="x4-140002.1"></a>Objects and solutions</h3>
+<!-- l. 8 --><p class="noindent">The input of SRD is a matrix <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>n</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>m</mi></mrow></msup></mrow></math>
+whose columns are the <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
+<span class="ec-lmri-10x-x-109">solutions </span>to be compared — methods, models, laboratories, criteria, experts — and whose
+rows are the <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+<span class="ec-lmri-10x-x-109">objects </span>on which they are evaluated — samples, compounds, alternatives,
+time points. The only requirement is that the values of a column
+can be ordered; different columns need not share a scale or a unit,
+because each of them is ranked on its own. A reference vector
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></math>
+completes the input (section <a href="#x4-160002.3">2.3</a>).
+</p><!-- l. 10 --><p class="indent">   The same table can often be read in two ways. In a comparison of experts
+who score draft picks, the experts can be the solutions and the teams the objects,
+or the other way round; Gere, Szakál and Héberger [<a id="x4-14001"></a><a href="bibliography.html#cite.0@gere:2022:nfl">24</a>] used both directions,
+the teams ordering the experts and the experts ordering the teams, and Ipkovich
+et al. [<a id="x4-14002"></a><a href="bibliography.html#cite.0@ipkovich:2024:usrd">6</a>] emphasized that SRD is indifferent to whether the samples or the
+indicators are ranked. The choice is a modelling decision: the columns are what is
+compared, the rows are the evidence. In <span class="ec-lmtt-10x-x-109">srdkit</span> the transposed analysis is simply
+<span class="ec-lmtt-10x-x-109">srd(X.T, …)</span>.
+                                                                     
+
+                                                                     
+</p><!-- l. 12 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">2.2   </span> <a id="x4-150002.2"></a>Ranks and ties</h3>
+<!-- l. 14 --><p class="noindent">Every column is ranked in ascending order: the smallest value gets rank 1, the largest
+rank <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>.
+Equal values (ties) receive the mean of the positions they occupy — <span class="ec-lmri-10x-x-109">fractional </span>or
+<span class="ec-lmri-10x-x-109">mid-ranks</span>. Two tied values in positions 6 and 7 get 6.5 each; three tied values
+in positions 2, 3 and 4 get 3 each. Kollár-Hunek and Héberger [<a id="x4-15001"></a><a href="bibliography.html#cite.0@kollarhunek:2013:ties">2</a>]
+introduced this convention for SRD; it keeps the sum of the ranks equal to
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>n</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></math>
+and treats the tied objects symmetrically. Formally, with
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>L</mi></mrow><mrow><mi>i</mi></mrow></msub></math> and
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+the numbers of objects below and tied with object
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> (itself
+excluded), </p><table class="equation"><tr><td>
+<!-- l. 15 --><p class="indent">
+</p><!-- l. 15 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-15002r1"></mstyle><!-- endlabel --><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>L</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle displaystyle="false"><mfrac><mrow><mn>1</mn>
+</mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
+<!-- l. 18 --><p class="indent">   Other conventions — the minimum, the maximum, dense ranks, ordinal
+ranks in the order of appearance, random tie breaking — are available in
+<span class="ec-lmtt-10x-x-109">ranking.rank_vector</span> for sensitivity studies (section <a href="09-diagnostics-simplification-and-reporting.html#x11-880009.1">9.1</a>). The rank
+transformation makes SRD invariant to every strictly increasing transformation
+of a column or of the reference, in particular to scaling and centring.
+Decreasing transformations reverse a ranking; solutions measured in opposite
+directions (an error and an accuracy) must therefore be oriented first
+(<span class="ec-lmtt-10x-x-109">ranking.orient</span>), or ranked with different directions (<span class="ec-lmtt-10x-x-109">rank_matrix(X,
+ascending={…})</span>).
+                                                                     
+
+                                                                     
+</p><!-- l. 20 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">2.3   </span> <a id="x4-160002.3"></a>The reference</h3>
+<!-- l. 22 --><p class="noindent">SRD measures every solution against a reference
+<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>y</mi></mstyle></math>,
+which plays the role of the truth. Three situations occur.
+</p>
+<!-- l. 24 --><p class="noindent"><span class="paragraphHead"><a id="x4-17000"></a><span class="ec-lmbx-10x-x-109">Known reference.</span></span>
+   A certified value, a measured property, the true class, the final standings of a
+tournament, a prior measurement: when such a gold standard exists it is the
+natural reference and enters as an external vector.
+</p>
+<!-- l. 26 --><p class="noindent"><span class="paragraphHead"><a id="x4-18000"></a><span class="ec-lmbx-10x-x-109">Data fusion.</span></span>
+   When no gold standard exists, the reference is fused from the solutions
+themselves, row by row [<a id="x4-18001"></a><a href="bibliography.html#cite.0@heberger:2010:srd">1</a>, <a id="x4-18002"></a><a href="bibliography.html#cite.0@heberger:2019:anova">4</a>]. The row average is the default: if the solutions err
+randomly, the errors cancel. The median is preferred when outliers or skewed
+values are suspected. The row minimum is the reference for errors, residuals and
+standard deviations, the row maximum for accuracies, correlation coefficients and
+similarity indices — the hypothetical solution that is best everywhere. A different
+rule can be used for every row (<span class="ec-lmtt-10x-x-109">"mixed"</span>), as in model-merit fusion, where the
+target of each merit is its own best value [<a id="x4-18003"></a><a href="bibliography.html#cite.0@kalivas:2015:merits">10</a>]. Weighted, trimmed and geometric
+means are further options; the weighted mean connects SRD with Promethee
+(section <a href="05-srd-in-decision-making.html#x7-590005.2">5.2</a>), and the multi-attribute utility of uSRD generalizes all of them
+(section <a href="04-the-srd-family.html#x6-550004.5">4.5</a>).
+</p>
+<!-- l. 28 --><p class="noindent"><span class="paragraphHead"><a id="x4-19000"></a><span class="ec-lmbx-10x-x-109">Rank aggregation.</span></span>
+   Since SRD works with ranks, the reference can also be a consensus
+<span class="ec-lmri-10x-x-109">ranking </span>of the solutions. <span class="ec-lmtt-10x-x-109">srdkit</span> offers three. The Borda reference
+is the mean rank. The <span class="ec-lmri-10x-x-109">footrule-optimal consensus </span>is the ranking
+<!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>π</mi></math> that
+minimizes <!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mo> ∑</mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub> <mrow><mo fence="true" form="prefix"> |</mo><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>π</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow></math>,
+                                                                     
+
+                                                                     
+the total SRD of all solutions; Dwork et al. [<a id="x4-19001"></a><a href="bibliography.html#cite.0@dwork:2001:rankagg">35</a>] observed that
+it is the optimal assignment of objects to positions with cost
+<!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ip</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub> <mrow><mo fence="true" form="prefix"> |</mo><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mi>p</mi></mrow><mo fence="true" form="postfix">|</mo></mrow></mrow></math>,
+which the Hungarian algorithm [<a id="x4-19002"></a><a href="bibliography.html#cite.0@kuhn:1955:hungarian">36</a>] solves exactly in
+<!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>3</mn></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> time.
+The <span class="ec-lmri-10x-x-109">Kemeny consensus </span>[<a id="x4-19003"></a><a href="bibliography.html#cite.0@kemeny:1959:mathematics">37</a>] minimizes the total Kendall distance instead; the
+problem is hard in general, and <span class="ec-lmtt-10x-x-109">srdkit</span> solves it exactly by dynamic
+programming over subsets for up to 16 objects and by local search above. By the
+Diaconis–Graham inequality (proposition <a href="#x4-26002r2">2.2</a>) the two consensus rankings are
+never far apart.
+</p>
+<!-- l. 30 --><p class="noindent"><span class="paragraphHead"><a id="x4-20000"></a><span class="ec-lmbx-10x-x-109">Self-influence and leave-one-out references (new).</span></span>
+   A reference fused with the participation of the solution being judged is
+pulled towards that solution. With many solutions the effect is negligible;
+with three or four it is not. The <span class="ec-lmri-10x-x-109">leave-one-out </span>reference of solution
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> fuses the
+other <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+solutions only (<span class="ec-lmtt-10x-x-109">"loo-mean"</span>, <span class="ec-lmtt-10x-x-109">"loo-median"</span>, <span class="ec-lmtt-10x-x-109">"loo-min"</span>, <span class="ec-lmtt-10x-x-109">"loo-max"</span>);
+the result is a matrix with one reference column per solution, which
+every function of the package accepts. Figure <a href="#x4-20001r1">2.1</a> compares the references
+on simulated data with a known truth. With well-behaved solutions all
+rules order the solutions like the truth; the solution that measures a
+non-monotone transform of the property (M6) is the one on which the rules
+disagree.
+</p>
+<figure class="figure">
+<!-- l. 32 --><p class="noindent"><img alt="Figure 2.1" class="exfig" src="figures/01_basics/plot_02_references_1.png"/> <a id="x4-20001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">SRD of six simulated methods under the true reference and under
+fused references. M1–M5 have increasing noise; M6 measures the square of the
+property (a non-monotone transform). The fused references reproduce the order
+obtained with the truth; the absolute values shift because the references contain
+part of the noise.</span> </span></figcaption><!-- tex4ht:label?: x4-20001r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/srdkit/blob/gh-pages/notebooks/auto_examples/01_basics/plot_02_references.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_02_references.html" target="_blank" rel="noopener">Example <code>plot_02_references.py</code> in the gallery</a></p></figure>
+<!-- l. 34 --><pre class="lstinputlisting" id="listing-3"><span class="label"><a id="x4-20003r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">refs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">truth</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth.to_numpy(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">median</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">median</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">borda</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">borda</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x4-20004r34"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">consensus</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">consensus</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kemeny</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kemeny</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pc1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pc1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">loo</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">loo</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x4-20005r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({name: sk.srd(X, reference=r).percent</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, r</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">refs.items()})</span> 
+</span><span class="label"><a id="x4-20006r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<h3 class="sectionHead"><span class="titlemark">2.4   </span> <a id="x4-210002.4"></a>Definition and scaling</h3>
+<div class="newtheorem">
+<!-- l. 38 --><p class="noindent"><span class="head">
+<a id="x4-21001r1"></a>
+<span class="ec-lmbx-10x-x-109">Definition 2.1 </span>(Sum of ranking differences)<span class="ec-lmbx-10x-x-109">. </span> </span> Let
+<!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math> be the rank
+of object <!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+in column <!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+of <!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>X</mi></mstyle></math> and
+<!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></math> the rank of object
+<!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> in the reference
+<!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>y</mi></mstyle></math>. The sum of ranking
+differences of solution <!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+is </p><table class="equation-star"><tr><td>
+<!-- l. 40 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow>
+<mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover> <mrow><mo fence="true" form="prefix"> |</mo><mrow><msub><mrow><mi>r</mi></mrow><mrow>
+<mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow> <mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td></tr></table>
+<!-- l. 43 --><p class="indent">   Its <span class="ec-lmri-10x-x-109">scaled </span>value is <!-- l. 43 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math>,
+usually reported in percent (SRD%).
+</p>
+</div>
+<!-- l. 44 --><p class="indent">
+</p><!-- l. 46 --><p class="noindent">The signed differences <!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
+are kept by <span class="ec-lmtt-10x-x-109">srdkit</span> (<span class="ec-lmtt-10x-x-109">result.differences</span>); their absolute values are the
+contributions of the objects to SRD and show which objects a solution misplaces
+(section <a href="06-visualization.html#x8-740006.1">6.1</a>). Figure <a href="#x4-21002r2">2.2</a> illustrates the definition: every object is a line from its
+position in the reference to its position in the solution, and SRD is the total
+vertical length of the lines.
+</p>
+<figure class="figure">
+<!-- l. 49 --><p class="noindent"><img alt="Figure 2.2" src="main_web1x.svg"/>
+<a id="x4-21002r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2. </span></span><span class="content"><span class="ec-lmr-10">SRD as the total vertical displacement of the objects between the
+reference ranking (left) and the ranking of a solution (right). Object D, moved by
+two positions, contributes most.</span>
+</span></figcaption><!-- tex4ht:label?: x4-21002r2  -->
+</figure>
+<div class="newtheorem">
+<!-- l. 68 --><p class="noindent"><span class="head">
+<a id="x4-21003r1"></a>
+<span class="ec-lmbx-10x-x-109">Proposition 2.1 </span>(Maximum)<span class="ec-lmbx-10x-x-109">. </span> </span> For rankings without ties, <!-- l. 69 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="normal"><mi>SRD</mi></mstyle> <mo class="MathClass-rel" stretchy="false">≤</mo><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math>,
+with equality for the reversed ranking.
+</p>
+</div>
+<!-- l. 70 --><p class="indent">
+</p>
+<div class="proof">
+<!-- l. 72 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span><!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub> <mrow><mo fence="true" form="prefix"> |</mo><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mtext class="qopname">∑</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><mtext class="qopname"> min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+The <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi></mrow></math>
+numbers <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>n</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>q</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>n</mi></mrow></msub></mrow></math>
+contain every integer <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>n</mi></mrow></math>
+twice; the first sum is at most the sum of the <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+largest of them and the second at least the sum of the <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+smallest. The difference of these two sums is <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></math>
+for even and <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></math>
+for odd <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>,
+i.e. <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math>.
+The reversed ranking pairs the largest values with the smallest ones and
+attains the bound.                                                                         □
+</p>
+</div>
+<!-- l. 75 --><p class="indent">   The scaled value is often called the <span class="ec-lmri-10x-x-109">normalized </span>SRD in the literature, and the
+attribute and argument names of <span class="ec-lmtt-10x-x-109">srdkit</span> (<span class="ec-lmtt-10x-x-109">normalized</span>, <span class="ec-lmtt-10x-x-109">normalization</span>) keep
+that word. We say <span class="ec-lmri-10x-x-109">scaled</span>, because normalization usually means scaling to unit
+length; SRD% is a fraction of the largest attainable value.
+</p>
+<!-- l. 77 --><p class="noindent"><span class="paragraphHead"><a id="x4-22000"></a><span class="ec-lmbx-10x-x-109">A discrete scale.</span></span>
+   Without ties SRD is always an even number: the rank differences sum to zero, and
+<!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <mrow><mo fence="true" form="prefix"> |</mo><mrow><mi>d</mi></mrow><mo fence="true" form="postfix">|</mo></mrow></math> has the
+parity of <!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>, so
+<!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub> <mrow><mo fence="true" form="prefix"> |</mo><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow></math> has the parity of
+<!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>. The attainable
+values are <!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>4</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math>,
+and the scaled values form a lattice with step
+<!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math>. The step depends
+on the parity of <!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>:
+for <!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>9</mn></mrow></math>
+the maximum is 40 and SRD% moves in steps of 5%, for
+<!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>10</mn></mrow></math> the
+maximum is 50 and the step is 4%. Percentages computed for different
+<!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+therefore live on different grids, and two solutions are separated only if their SRD
+values differ by at least one step. With mid-ranks SRD can also take values in
+between.
+</p><!-- l. 79 --><p class="indent">   With ties the bound <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math>
+may not be attainable. <span class="ec-lmtt-10x-x-109">srdkit</span> uses it by default, which keeps scaled values
+comparable across solutions; <span class="ec-lmtt-10x-x-109">normalization="attainable"</span> divides by the
+largest value reachable with the observed tie patterns (a maximum-cost
+assignment), and <span class="ec-lmtt-10x-x-109">normalization="leader"</span> by the largest SRD of the
+compared solutions, the “compare with leader” scaling used by Héberger
+[<a id="x4-22001"></a><a href="bibliography.html#cite.0@heberger:2026:dne">5</a>].
+</p><!-- l. 81 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">2.5   </span> <a id="x4-230002.5"></a>Properties</h3>
+<!-- l. 83 --><p class="noindent"><span class="paragraphHead"><a id="x4-24000"></a><span class="ec-lmbx-10x-x-109">A distance of rankings.</span></span>
+   Only without ties is SRD Spearman’s footrule [<a id="x4-24001"></a><a href="bibliography.html#cite.0@spearman:1906:footrule">38</a>, <a id="x4-24002"></a><a href="bibliography.html#cite.0@diaconis:1977:footrule">39</a>], a metric on the set of
+permutations: it is non-negative, symmetric, zero only for identical rankings and
+satisfies the triangle inequality. With ties SRD is the city-block distance of the
+mid-rank vectors: it remains a metric on these vectors, but it is no longer the
+                                                                     
+
+                                                                     
+footrule of two permutations, its maximum is not always attainable, and with the
+“compare with leader” scaling the metric properties may be lost, as Héberger [<a href="bibliography.html#cite.0@heberger:2026:dne">5</a>]
+pointed out. For the analysis of solutions against a fixed reference this
+is immaterial, and the pairwise SRD matrix of section <a href="06-visualization.html#x8-750006.2">6.2</a> remains a
+meaningful dissimilarity. SRD is moreover more than a distance: it comes with
+two validation steps, which the footrule as a coefficient does not have
+[<a id="x4-24003"></a><a href="bibliography.html#cite.0@abonyi:2023:nmf">8</a>].
+</p>
+<!-- l. 85 --><p class="noindent"><span class="paragraphHead"><a id="x4-25000"></a><span class="ec-lmbx-10x-x-109">Random rankings.</span></span>
+   For a uniformly random ranking the expected value of SRD is
+<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>3</mn></mrow></math> and its variance
+<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>n</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>2</mn><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>7</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>45</mn></mrow></math> (Diaconis and Graham
+[<a id="x4-25001"></a><a href="bibliography.html#cite.0@diaconis:1977:footrule">39</a>]). Scaled by <!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math> the
+expectation is exactly <!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>3</mn></mrow></math>
+for odd <!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> and
+<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="false"><mfrac><mrow><mn>2</mn>
+</mrow><mrow><mn>3</mn></mrow></mfrac></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> for even
+<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>: a solution with
+a scaled SRD around 67% ranks the objects no better than chance. Spearman’s footrule
+coefficient <!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn><mstyle mathvariant="normal"><mi>SRD</mi></mstyle><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="normal"><mi>SRD</mi></mstyle><mo class="MathClass-bin" stretchy="false">∕</mo><mi>𝔼</mi><mstyle mathvariant="normal"><mi>SRD</mi></mstyle></mrow></math>
+is therefore a chance-corrected measure of agreement, zero for random rankings,
+as Berry and Mielke showed [<a id="x4-25002"></a><a href="bibliography.html#cite.0@berry:1997:footrule">40</a>]. The exact distribution is the subject of
+section <a href="03-validation.html#x5-310003.2">3.2</a>.
+</p>
+<!-- l. 87 --><p class="noindent"><span class="paragraphHead"><a id="x4-26000"></a><span class="ec-lmbx-10x-x-109">Relation to rank correlations.</span></span>
+   Spearman’s <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mn>6</mn><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msubsup><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>n</mi><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+uses squared rank differences and therefore weighs large displacements more heavily than
+SRD. Kendall’s <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>τ</mi></math>
+counts discordant pairs; the following inequality bounds SRD by the Kendall distance
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math>, the
+number of discordant pairs, which is also the number of inversions of the relative
+permutation. Koziol [<a id="x4-26001"></a><a href="bibliography.html#cite.0@koziol:2013:inversion">27</a>] described the inversion number and its distribution as a
+companion of SRD for method discrimination. Distances derived from the
+correlation coefficients are discussed in section <a href="04-the-srd-family.html#x6-430004.1">4.1</a>.
+</p>
+<div class="newtheorem">
+<!-- l. 89 --><p class="noindent"><span class="head">
+<a id="x4-26002r2"></a>
+<span class="ec-lmbx-10x-x-109">Proposition 2.2 </span>(Diaconis and Graham [<a id="x4-26003"></a><a href="bibliography.html#cite.0@diaconis:1977:footrule">39</a>])<span class="ec-lmbx-10x-x-109">. </span> </span> For permutations <!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>σ</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>π</mi></mrow></math>
+of <!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+objects, <!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>K</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>σ</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>π</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">≤</mo><mstyle mathvariant="normal"><mi>SRD</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mi>σ</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>π</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">≤</mo><mn>2</mn><mi>K</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>σ</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>π</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+</p>
+</div>
+<!-- l. 91 --><p class="indent">
+</p><!-- l. 93 --><p class="indent">   Empirically, SRD has been found slightly stricter than Spearman’s
+and Kendall’s coefficients [<a id="x4-26004"></a><a href="bibliography.html#cite.0@heberger:2012:qsrr">16</a>] and nearly equivalent to Kendall’s
+<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>τ</mi></math> [<a id="x4-26005"></a><a href="bibliography.html#cite.0@sipos:2018:cayley">17</a>].
+Unlike the coefficients, SRD has a direct meaning — the total displacement of
+the objects — and is computed against a fixed reference, so that the solutions are
+ranked on one scale.
+</p>
+<!-- l. 95 --><p class="noindent"><span class="paragraphHead"><a id="x4-27000"></a><span class="ec-lmbx-10x-x-109">What SRD does not see.</span></span>
+   The rank transformation discards the size of the differences: a solution that
+misses every value by a constant or by a monotone distortion has SRD zero.
+When magnitudes matter, the value-based measures DnE and DnM (section <a href="04-the-srd-family.html#x6-480004.4">4.4</a>)
+or Promethee preference functions with thresholds (section <a href="05-srd-in-decision-making.html#x7-590005.2">5.2</a>) take them into
+account.
+</p><!-- l. 97 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">2.6   </span> <a id="x4-280002.6"></a>The SRD procedure</h3>
+<p><img alt="Algorithm" class="algobox" src="main_web2x.svg"/><a id="x4-28001r1"></a><a id="x4-28002r1"></a><a id="x4-28003r1"></a><a id="x4-28004r2"></a><a id="x4-28005r3"></a><a id="x4-28006r4"></a><a id="x4-28007r5"></a><a id="x4-28008r6"></a>
+</p><!-- l. 109 --><p class="noindent">Algorithm <a href="#x4-28001r1">2.1</a> summarizes the procedure [<a id="x4-28009"></a><a href="bibliography.html#cite.0@heberger:2010:srd">1</a>, <a id="x4-28010"></a><a href="bibliography.html#cite.0@kollarhunek:2013:ties">2</a>, <a id="x4-28011"></a><a href="bibliography.html#cite.0@heberger:2011:crrn">15</a>]. The two validation steps
+answer different questions. CRRN tells whether a single solution is better than
+random; it does not tell whether two solutions differ. Cross-validation tells
+whether two solutions differ; it does not tell whether either is good. A complete
+analysis reports both.
+</p>
+<div class="box apibox">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtk-10x-x-109">srd(X, reference="mean", *, ties="average", normalization="max",
+distance="footrule", ...)</span>
+</p><!-- l. 112 --><p class="indent"> <span class="ec-lmtt-10x-x-109">X</span>: array or DataFrame (objects <!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math>
+solutions). <span class="ec-lmtt-10x-x-109">reference</span>: a rule (<span class="ec-lmtt-10x-x-109">"mean"</span>, <span class="ec-lmtt-10x-x-109">"median"</span>, <span class="ec-lmtt-10x-x-109">"min"</span>, <span class="ec-lmtt-10x-x-109">"max"</span>, <span class="ec-lmtt-10x-x-109">"mixed"</span>,
+<span class="ec-lmtt-10x-x-109">"weighted"</span>, <span class="ec-lmtt-10x-x-109">"trimmed"</span>, <span class="ec-lmtt-10x-x-109">"geometric"</span>, <span class="ec-lmtt-10x-x-109">"borda"</span>, <span class="ec-lmtt-10x-x-109">"consensus"</span>, <span class="ec-lmtt-10x-x-109">"kemeny"</span>,
+<span class="ec-lmtt-10x-x-109">"pc1"</span>, <span class="ec-lmtt-10x-x-109">"loo-*"</span>), a callable applied to every row, or an external vector. <span class="ec-lmtt-10x-x-109">ties</span>:
+rank convention. <span class="ec-lmtt-10x-x-109">normalization</span>: <span class="ec-lmtt-10x-x-109">"max"</span>, <span class="ec-lmtt-10x-x-109">"attainable"</span>, <span class="ec-lmtt-10x-x-109">"leader"</span>, <span class="ec-lmtt-10x-x-109">"none"</span>.
+<span class="ec-lmtt-10x-x-109">distance</span>: another rank distance (section <a href="04-the-srd-family.html#x6-430004.1">4.1</a>). <span class="ec-lmtt-10x-x-109">soft_sigma</span>: soft ranks
+(section <a href="04-the-srd-family.html#x6-470004.3">4.3</a>). Returns an <span class="ec-lmtt-10x-x-109">SRDResult</span> with <span class="ec-lmtt-10x-x-109">srd</span>, <span class="ec-lmtt-10x-x-109">normalized</span>, <span class="ec-lmtt-10x-x-109">percent</span>, <span class="ec-lmtt-10x-x-109">ranks</span>,
+<span class="ec-lmtt-10x-x-109">reference_ranks</span>, <span class="ec-lmtt-10x-x-109">differences</span>, <span class="ec-lmtt-10x-x-109">order</span>, <span class="ec-lmtt-10x-x-109">best</span>, and the methods <span class="ec-lmtt-10x-x-109">validate()</span>,
+<span class="ec-lmtt-10x-x-109">cross_validate()</span>, <span class="ec-lmtt-10x-x-109">plot()</span>. The estimator <span class="ec-lmtt-10x-x-109">SRD(...).fit(X, y)</span> wraps the
+same computation.
+</p>
+</div>
+<div class="box summarybox">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Foundations</span>
+</p><!-- l. 116 --><p class="indent">   SRD ranks every solution and the reference and sums the absolute rank differences;
+scaled by <!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math>
+it lies between 0 (identical order) and 1 (reversed order), on a lattice with step
+<!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">⌊</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌋</mo></mrow></math> that differs for
+odd and even <!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>,
+and random rankings give about 2/3. Ties get mid-ranks. The reference is a gold
+standard or is fused from the data (mean, median, minimum, maximum, a rule
+per row, or a consensus ranking); leave-one-out references remove the
+self-influence of a solution. SRD is invariant to monotone transformations of the
+columns, and two validation steps — CRRN and cross-validation — complete
+it.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch2.html"></a> </p>
+<nav class='pager'><a class='prev' href='01-introduction.html'><small>Previous</small>Introduction</a><a class='next' href='03-validation.html'><small>Next</small>Validation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x4-140002.1'>2.1 Objects and solutions</a></li><li><a href='#x4-150002.2'>2.2 Ranks and ties</a></li><li><a href='#x4-160002.3'>2.3 The reference</a></li><li><a href='#x4-210002.4'>2.4 Definition and scaling</a></li><li><a href='#x4-230002.5'>2.5 Properties</a></li><li><a href='#x4-280002.6'>2.6 The SRD procedure</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650550' target="_blank" rel="noopener">doi:10.5281/zenodo.24650550</a></footer>
+</body>
+</html>

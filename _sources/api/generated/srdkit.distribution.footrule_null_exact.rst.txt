@@ -1,0 +1,12 @@
+﻿srdkit.distribution.footrule\_null\_exact
+=========================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: footrule_null_exact
+
+.. include:: srdkit.distribution.footrule_null_exact.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

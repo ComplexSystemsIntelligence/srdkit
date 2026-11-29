@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.compare\_orderings
+==================================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: compare_orderings
+
+.. include:: srdkit.parcoord.compare_orderings.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

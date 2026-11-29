@@ -1,0 +1,12 @@
+﻿srdkit.clustering.dissimilarity
+===============================
+
+.. currentmodule:: srdkit.clustering
+
+.. autofunction:: dissimilarity
+
+.. include:: srdkit.clustering.dissimilarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

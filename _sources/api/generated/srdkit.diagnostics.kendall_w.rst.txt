@@ -1,0 +1,12 @@
+﻿srdkit.diagnostics.kendall\_w
+=============================
+
+.. currentmodule:: srdkit.diagnostics
+
+.. autofunction:: kendall_w
+
+.. include:: srdkit.diagnostics.kendall_w.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B Correspondence with other SRD software · Sum of Ranking Differences in Python</title>
+<meta name="description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<meta name="author" content="Károly Héberger, Ádám Ipkovich, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/srdkit/book/b-correspondence-with-other-srd-software.html" />
+<meta property="og:title" content="B Correspondence with other SRD software · Sum of Ranking Differences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/srdkit/book/b-correspondence-with-other-srd-software.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/srdkit/book/cover.png" />
+<meta property="og:description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Sum of Ranking Differences in Python</b><small>The srdkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../srdkit-book.pdf'>PDF</a><a href='../srdkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-validation.html'><span class='num'>3</span>Validation</a></li><li><a href='04-the-srd-family.html'><span class='num'>4</span>The SRD family</a></li><li><a href='05-srd-in-decision-making.html'><span class='num'>5</span>SRD in decision making</a></li><li><a href='06-visualization.html'><span class='num'>6</span>Visualization</a></li><li><a href='07-segmentation.html'><span class='num'>7</span>Segmentation</a></li><li><a href='08-srd-as-a-fusion-tool.html'><span class='num'>8</span>SRD as a fusion tool</a></li><li><a href='09-diagnostics-simplification-and-reporting.html'><span class='num'>9</span>Diagnostics, simplification and reporting</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li class='current'><a href='b-correspondence-with-other-srd-software.html'><span class='num'>B</span>Correspondence with other SRD software</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix B</span><br/><a id="x13-126000B"></a>Correspondence with other SRD software</h2>
+<!-- l. 3 --><p class="noindent">SRD has been implemented several times since 2010. This appendix lists the
+implementations we are aware of and maps their main functions to <span class="ec-lmtt-10x-x-109">srdkit</span>, so
+that published analyses can be reproduced and checked. The addresses were valid
+in November 2026.
+</p>
+<h3 class="sectionHead"><span class="titlemark">B.1   </span> <a id="x13-127000B.1"></a>Implementations</h3>
+<dl class="description"><dt class="description">
+<span class="ec-lmbx-10x-x-109">Excel macro.</span> </dt><dd class="description">
+<!-- l. 8 --><p class="noindent">  The  original  implementation  by  Héberger  and  Kollár-Hunek,
+     a   Microsoft   Excel   macro   with   the   randomization   test   and
+     cross-validation;  available  from  <a class="url" href="http://aki.ttk.hu/srd/" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">http://aki.ttk.hu/srd/</span></a> together
+     with macros for DnE, DnM, PCM and GPCM [<a id="x13-127001"></a><a href="bibliography.html#cite.0@heberger:2026:dma">23</a>]. The DnE and DnM
+     codes are also in the supplementary material of [<a id="x13-127002"></a><a href="bibliography.html#cite.0@heberger:2026:dne">5</a>].
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">rSRD.</span> </dt><dd class="description">
+<!-- l. 9 --><p class="noindent"> The R package of Staudacher, Sziklai and Olsson on CRAN (version
+     0.2.0, June 2026) [<a id="x13-127003"></a><a href="bibliography.html#cite.0@sziklai:2026:rsrd">14</a>], with a C++ core for the null distributions and
+     cross-validation.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">MATLAB.</span> </dt><dd class="description">
+<!-- l. 10 --><p class="noindent"> Codes by Kalivas for SRD and for one-class classification with SRD
+     and               ROC               curves               [<a id="x13-127004"></a><a href="bibliography.html#cite.0@lemos:2020:oneclass">12</a>],               and
+     the MATLAB/Octave toolbox of SRD-ordered parallel coordinates,
+     <a class="url" href="https://github.com/abonyilab/parcoord" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">https://github.com/abonyilab/parcoord</span></a> [<a id="x13-127005"></a><a href="bibliography.html#cite.0@abonyilab:parcoord">79</a>].
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Python and web.</span> </dt><dd class="description">
+<!-- l. 11 --><p class="noindent"> The <span class="ec-lmtt-10x-x-109">srdpy</span> script of Bajusz [<a id="x13-127006"></a><a href="bibliography.html#cite.0@bajusz:srdpy">25</a>] and Gere’s Shiny application “SRD
+     online” at<br class="newline"/><a class="url" href="https://attilagere.shinyapps.io/srdonline/" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">https://attilagere.shinyapps.io/srdonline/</span></a>,  both  with  some
+     limitations [<a href="bibliography.html#cite.0@heberger:2026:dne">5</a>].</p></dd></dl>
+<!-- l. 14 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">B.2   </span> <a id="x13-128000B.2"></a>rSRD and srdkit</h3>
+<!-- l. 16 --><p class="noindent">Table <a href="#x13-128001r1">B.1</a> maps the exported functions of rSRD to <span class="ec-lmtt-10x-x-109">srdkit</span>. In <span class="ec-lmtt-10x-x-109">srdkit</span> the
+reference is always a separate argument (a rule name, a callable or a vector). The
+main difference is in the null distribution: <span class="ec-lmtt-10x-x-109">calculateSRDDistribution</span>
+simulates; its option <span class="ec-lmtt-10x-x-109">"f"</span> (the observed tie patterns of both vectors) is the
+permutation null that <span class="ec-lmtt-10x-x-109">srdkit</span> computes exactly (section <a href="03-validation.html#x5-310003.2">3.2</a>), the other
+options are reproduced by <span class="ec-lmtt-10x-x-109">footrule_null_monte_carlo(option=...)</span>
+(section <a href="03-validation.html#x5-340003.3">3.3</a>).
+</p><!-- l. 19 --><p class="indent">
+<a id="x13-128001r1"></a>
+</p> <!-- l. 20 --><div class="longtable"> <table class="longtable" id="TBL-37"><caption class="longtable">
+<!-- l. 20 --><p class="noindent"><span class="id"><span class="ec-lmr-10">Table B.1: </span></span><span class="content"><span class="ec-lmr-10">rSRD
+functions
+and
+their
+</span><span class="ec-lmtt-10">srdkit
+</span><span class="ec-lmr-10">counterparts.</span></span></p></caption><colgroup id="TBL-37-1g"><col id="TBL-37-1"/><col id="TBL-37-2"/></colgroup><tr id="TBL-37-2-"><td class="td01" colspan="2" id="TBL-37-2-1" style="text-align:left;"></td></tr><tr id="TBL-37-3-"><td class="td01" id="TBL-37-3-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmr-10">rSRD</span> </p></td><td class="td10" id="TBL-37-3-2" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-10">srdkit</span> </p></td>
+</tr><tr id="TBL-37-4-"><td class="td01" colspan="2" id="TBL-37-4-1" style="text-align:left;"></td></tr><tr id="TBL-37-5-"><td class="td01" id="TBL-37-5-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-37-6-"><td class="td01" id="TBL-37-6-1" style="text-align:left;"> </td><td class="td10" id="TBL-37-6-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-37-15-"><td class="td01" id="TBL-37-15-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-10">calculateSRDValues</span> </p></td><td class="td10" id="TBL-37-15-2" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-10">srd(X,
+ reference=...)</span><span class="ec-lmr-10">;
+  values
+  in
+  </span><span class="ec-lmtt-10">.srd</span><span class="ec-lmr-10">,
+  scaled
+  in
+  </span><span class="ec-lmtt-10">.normalized
+</span> <span class="ec-lmr-10">(alias
+  </span><span class="ec-lmtt-10">.scaled</span><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-37-16-"><td class="td01" id="TBL-37-16-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">calculateSRDDistribution</span> </p></td><td class="td10" id="TBL-37-16-2" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">null_distribution
+</span> <span class="ec-lmr-10">(exact),
+  </span><span class="ec-lmtt-10">footrule_null_monte_carlo(option="n"|"r"|"t"|"p"|"d"|"f")</span> </p> </td>
+</tr><tr id="TBL-37-17-"><td class="td01" id="TBL-37-17-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10">plotPermTest</span> </p></td><td class="td10" id="TBL-37-17-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10">viz.plot_srd(result,
+ result.validate())</span> </p></td>
+</tr><tr id="TBL-37-18-"><td class="td01" id="TBL-37-18-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">calculateCrossValidation</span> </p></td><td class="td10" id="TBL-37-18-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">cross_validate
+</span> <span class="ec-lmr-10">and
+  </span><span class="ec-lmtt-10">CVResult.test(test="wilcoxon"|"dietterich"|"alpaydin")</span> </p> </td>
+</tr><tr id="TBL-37-19-"><td class="td01" id="TBL-37-19-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">plotCrossValidation</span> </p></td><td class="td10" id="TBL-37-19-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">viz.plot_cv</span> </p></td>
+</tr><tr id="TBL-37-20-"><td class="td01" id="TBL-37-20-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">plotHeatmapSRD</span> </p></td><td class="td10" id="TBL-37-20-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">viz.plot_heatmap(pairwise_srd(X))</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">viz.plot_covat(covat(X))</span> </p></td>
+</tr><tr id="TBL-37-21-"><td class="td01" id="TBL-37-21-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10">utilsCreateReference</span> </p></td><td class="td10" id="TBL-37-21-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10">make_reference(X,
+ method=...)</span> </p></td>
+</tr><tr id="TBL-37-22-"><td class="td01" id="TBL-37-22-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10">utilsCalculateRank</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">utilsRankingMatrix</span> </p></td><td class="td10" id="TBL-37-22-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10">ranking.rank_vector</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">rank_matrix</span> </p></td>
+</tr><tr id="TBL-37-23-"><td class="td01" id="TBL-37-23-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10">utilsMaxSRD</span> </p></td><td class="td10" id="TBL-37-23-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10">srd_max</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">core.attainable_max</span> </p></td>
+</tr><tr id="TBL-37-24-"><td class="td01" id="TBL-37-24-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-10">utilsTieProbability</span> </p></td><td class="td10" id="TBL-37-24-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-10">ranking.tie_probability</span> </p></td>
+</tr><tr id="TBL-37-25-"><td class="td01" id="TBL-37-25-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmtt-10">utilsDetailedSRD</span> </p></td><td class="td10" id="TBL-37-25-2" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmtt-10">SRDResult.differences</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">SRDResult.contributions</span> </p></td>
+</tr><tr id="TBL-37-26-"><td class="td01" id="TBL-37-26-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-10">utilsCalculateDistance</span> </p></td><td class="td10" id="TBL-37-26-2" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-10">distances.footrule
+</span> <span class="ec-lmr-10">and
+  the
+  other
+  distances
+  of
+  section </span><a href="04-the-srd-family.html#x6-430004.1"><span class="ec-lmr-10">4.1</span></a> </p></td>
+</tr><tr id="TBL-37-27-"><td class="td01" id="TBL-37-27-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-10">utilsPreprocessDF</span> </p></td><td class="td10" id="TBL-37-27-2" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-10">ranking.orient
+</span> <span class="ec-lmr-10">(directions),
+  </span><span class="ec-lmtt-10">utility.transform</span> </p></td>
+</tr><tr id="TBL-37-30-"><td class="td01" id="TBL-37-30-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-37-31-"><td class="td01" id="TBL-37-31-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-37-32-"><td class="td01" id="TBL-37-32-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-37-12-"><td class="td01" colspan="2" id="TBL-37-12-1" style="text-align:left;"></td></tr><tr id="TBL-37-13-"><td class="td01" id="TBL-37-13-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-37-14-"><td class="td01" id="TBL-37-14-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 39 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">B.3   </span> <a id="x13-129000B.3"></a>Other implementations and srdkit</h3>
+<dl class="description"><dt class="description">
+<span class="ec-lmbx-10x-x-109">Excel macro.</span> </dt><dd class="description">
+<!-- l. 42 --><p class="noindent"> The SRD sheet corresponds to <span class="ec-lmtt-10x-x-109">srd</span> with a row-rule reference; the
+     macro’s random-number distribution to <span class="ec-lmtt-10x-x-109">null_distribution</span> (exact
+     for any <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+     and ties); its cross-validation sheets to <span class="ec-lmtt-10x-x-109">cross_validate(scheme="contiguous")</span>
+     or <span class="ec-lmtt-10x-x-109">"random"</span>. The DnE and DnM macros correspond to <span class="ec-lmtt-10x-x-109">dne</span>, <span class="ec-lmtt-10x-x-109">dnm</span> and
+     <span class="ec-lmtt-10x-x-109">value_crrn</span>;  the  PCM  and  GPCM  macros  to  <span class="ec-lmtt-10x-x-109">gpcm.pcm_test</span> and
+     <span class="ec-lmtt-10x-x-109">gpcm_ranking(test="ce"|"williams")</span>.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">parcoord (MATLAB/Octave).</span> </dt><dd class="description">
+<!-- l. 43 --><p class="noindent">           The            ordering            by            SRD            and
+     deviation angle is <span class="ec-lmtt-10x-x-109">parcoord.angle_order</span>, ported faithfully from the
+     authors’ code; the plots are <span class="ec-lmtt-10x-x-109">viz.plot_parallel(method="angle")</span>.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Kalivas’ MATLAB codes.</span> </dt><dd class="description">
+<!-- l. 44 --><p class="noindent"> Model-merit fusion is <span class="ec-lmtt-10x-x-109">merit_fusion</span>, one-class decisions with ROC
+     curves <span class="ec-lmtt-10x-x-109">srd_roc</span>, consensus outliers <span class="ec-lmtt-10x-x-109">consensus_outliers</span>.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">srdpy and SRD online.</span> </dt><dd class="description">
+<!-- l. 45 --><p class="noindent"> Both compute SRD with the row-average or an external reference and
+     the simulated random distribution; <span class="ec-lmtt-10x-x-109">srd</span> and <span class="ec-lmtt-10x-x-109">crrn</span> give the same values,
+     with the exact distribution.</p></dd></dl>
+<!-- l. 48 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">B.4   </span> <a id="x13-130000B.4"></a>Reproducing published numbers</h3>
+<!-- l. 50 --><p class="noindent">Small differences between implementations have three sources: the tie
+convention (mid-ranks in all implementations listed here), the randomization
+distribution (simulated with a finite number of draws everywhere except in
+<span class="ec-lmtt-10x-x-109">srdkit</span>, which is exact; the reported 5% point can therefore differ by one
+attainable value near a discrete step; rSRD reports the inner value of the
+bracket of section <a href="03-validation.html#x5-300003.1">3.1</a>), and the random splits of cross-validation (fix
+<span class="ec-lmtt-10x-x-109">random_state</span> to reproduce <span class="ec-lmtt-10x-x-109">srdkit</span> results). The test suite of <span class="ec-lmtt-10x-x-109">srdkit</span> checks
+the exact distributions against enumeration and against OEIS A062869
+[<a id="x13-130001"></a><a href="bibliography.html#cite.0@oeis:a062869">41</a>], and the moments against the formulas of Diaconis and Graham
+[<a id="x13-130002"></a><a href="bibliography.html#cite.0@diaconis:1977:footrule">39</a>].
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API reference</a><a class='next' href='c-the-example-gallery.html'><small>Next</small>The example gallery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x13-127000B.1'>B.1 Implementations</a></li><li><a href='#x13-128000B.2'>B.2 rSRD and srdkit</a></li><li><a href='#x13-129000B.3'>B.3 Other implementations and srdkit</a></li><li><a href='#x13-130000B.4'>B.4 Reproducing published numbers</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650550' target="_blank" rel="noopener">doi:10.5281/zenodo.24650550</a></footer>
+</body>
+</html>

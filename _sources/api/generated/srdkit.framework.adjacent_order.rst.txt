@@ -1,0 +1,12 @@
+﻿srdkit.framework.adjacent\_order
+================================
+
+.. currentmodule:: srdkit.framework
+
+.. autofunction:: adjacent_order
+
+.. include:: srdkit.framework.adjacent_order.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

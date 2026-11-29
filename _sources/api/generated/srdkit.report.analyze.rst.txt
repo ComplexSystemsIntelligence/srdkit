@@ -1,0 +1,12 @@
+﻿srdkit.report.analyze
+=====================
+
+.. currentmodule:: srdkit.report
+
+.. autofunction:: analyze
+
+.. include:: srdkit.report.analyze.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

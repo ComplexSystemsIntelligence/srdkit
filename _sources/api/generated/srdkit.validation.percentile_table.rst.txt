@@ -1,0 +1,12 @@
+﻿srdkit.validation.percentile\_table
+===================================
+
+.. currentmodule:: srdkit.validation
+
+.. autofunction:: percentile_table
+
+.. include:: srdkit.validation.percentile_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

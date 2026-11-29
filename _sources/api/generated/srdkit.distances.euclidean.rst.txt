@@ -1,0 +1,12 @@
+﻿srdkit.distances.euclidean
+==========================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: euclidean
+
+.. include:: srdkit.distances.euclidean.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

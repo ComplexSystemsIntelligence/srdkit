@@ -1,0 +1,12 @@
+﻿srdkit.distances.topk\_footrule
+===============================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: topk_footrule
+
+.. include:: srdkit.distances.topk_footrule.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

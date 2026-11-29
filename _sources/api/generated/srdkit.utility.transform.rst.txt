@@ -1,0 +1,12 @@
+﻿srdkit.utility.transform
+========================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: transform
+
+.. include:: srdkit.utility.transform.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

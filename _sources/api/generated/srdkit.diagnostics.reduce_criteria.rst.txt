@@ -1,0 +1,12 @@
+﻿srdkit.diagnostics.reduce\_criteria
+===================================
+
+.. currentmodule:: srdkit.diagnostics
+
+.. autofunction:: reduce_criteria
+
+.. include:: srdkit.diagnostics.reduce_criteria.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

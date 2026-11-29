@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_02_validation:
+
+Validation: exact distributions, CRRN, cross-validation, ANOVA and power
+------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The comparison of ranks with random numbers needs the distribution of SRD for random rankings. Héberger and Kollár-Hunek (2011) enumerated all permutations up to n = 13 and used a normal approximation above; the distribution is discrete, and the normal curve is only an approximation of it. srdkit computes the distribution exactly for any n and any tie pattern by a dynamic programme that sweeps a cut point along the rank axis and tracks the number of pairs crossing it. Without ties the integer counts reproduce Spearman&#x27;s footrule numbers (OEIS A062869).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_01_exact_distribution_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_01_exact_distribution`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The exact null distribution of SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The two validation steps of SRD. CRRN (comparison of ranks with random numbers) tells whether a method is better than random, random, or reversed. Cross- validation repeats the analysis on subsets of the rows and gives every SRD value an uncertainty; paired tests decide whether neighbouring methods differ. Eight random folds with the Wilcoxon test performed best overall in the study of Sziklai, Baranyi and Héberger (2025); the Dietterich and Alpaydin 5x2 tests are stricter against false positives.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_02_crrn_and_cv_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_02_crrn_and_cv`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">CRRN and cross-validation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cross-validated SRD values can be decomposed by analysis of variance into the effects of the factors of a study (Héberger and Kollár-Hunek, 2019): here the methods compared, the cross-validation variant (random resampling or contiguous blocks) and the number of folds (5, 7, 10). A multi-level design is analysed in the same way when the solutions carry composite names (method|metric).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_03_anova_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_03_anova`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SRD and analysis of variance</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A method whose values correlate with the reference with coefficient rho is recognised as better than random only if enough objects are compared. The power of the test is estimated by simulation with the exact critical value of SRD for every n. The curves help to plan a comparison and to read a &quot;random&quot; verdict correctly: with few objects it often means &quot;not enough evidence&quot;.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_04_power_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_04_power`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How many objects are needed? Power of the CRRN test</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The example of the rSRD package (Sziklai, Gere, Héberger and Staudacher, 2026): seven game statistics of the 18 Bundesliga teams in the 2020/21 season, compiled from whoscored.com, are compared with the final number of points. The points are the natural gold standard, so SRD tells which statistic orders the teams most like the league table, CRRN tells which statistics are better than random and which are reversed, and cross-validation tells which statistics differ significantly. srdkit reproduces the published SRD values exactly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_validation/images/thumb/sphx_glr_plot_05_bundesliga_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_validation/plot_05_bundesliga`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A worked example: which game statistics predict the league table?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_validation/plot_01_exact_distribution
+   /auto_examples/02_validation/plot_02_crrn_and_cv
+   /auto_examples/02_validation/plot_03_anova
+   /auto_examples/02_validation/plot_04_power
+   /auto_examples/02_validation/plot_05_bundesliga
+

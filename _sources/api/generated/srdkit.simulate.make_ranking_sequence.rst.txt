@@ -1,0 +1,12 @@
+﻿srdkit.simulate.make\_ranking\_sequence
+=======================================
+
+.. currentmodule:: srdkit.simulate
+
+.. autofunction:: make_ranking_sequence
+
+.. include:: srdkit.simulate.make_ranking_sequence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

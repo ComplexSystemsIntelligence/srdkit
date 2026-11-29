@@ -1,0 +1,12 @@
+﻿srdkit.core.attainable\_max
+===========================
+
+.. currentmodule:: srdkit.core
+
+.. autofunction:: attainable_max
+
+.. include:: srdkit.core.attainable_max.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

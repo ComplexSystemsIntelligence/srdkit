@@ -1,0 +1,12 @@
+﻿srdkit.fusion.consensus\_outliers
+=================================
+
+.. currentmodule:: srdkit.fusion
+
+.. autofunction:: consensus_outliers
+
+.. include:: srdkit.fusion.consensus_outliers.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

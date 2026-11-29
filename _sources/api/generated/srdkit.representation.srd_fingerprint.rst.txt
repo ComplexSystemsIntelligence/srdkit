@@ -1,0 +1,12 @@
+﻿srdkit.representation.srd\_fingerprint
+======================================
+
+.. currentmodule:: srdkit.representation
+
+.. autofunction:: srd_fingerprint
+
+.. include:: srdkit.representation.srd_fingerprint.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

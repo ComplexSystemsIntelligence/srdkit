@@ -1,0 +1,12 @@
+﻿srdkit.distances.correlation\_distance
+======================================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: correlation_distance
+
+.. include:: srdkit.distances.correlation_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C The example gallery · Sum of Ranking Differences in Python</title>
+<meta name="description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<meta name="author" content="Károly Héberger, Ádám Ipkovich, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/srdkit/book/c-the-example-gallery.html" />
+<meta property="og:title" content="C The example gallery · Sum of Ranking Differences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/srdkit/book/c-the-example-gallery.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/srdkit/book/cover.png" />
+<meta property="og:description" content="Open-access book on the sum of ranking differences (SRD) in Python with the srdkit toolbox: the exact null distribution and cross-validation of SRD, the distance-based DnE and DnM variants, statistical comparison and consensus of ranking methods, multicriteria decision making (Promethee-GAIA, NMF), data-driven weights, visualization, segmentation and fusion, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Sum of Ranking Differences in Python</b><small>The srdkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../srdkit-book.pdf'>PDF</a><a href='../srdkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-validation.html'><span class='num'>3</span>Validation</a></li><li><a href='04-the-srd-family.html'><span class='num'>4</span>The SRD family</a></li><li><a href='05-srd-in-decision-making.html'><span class='num'>5</span>SRD in decision making</a></li><li><a href='06-visualization.html'><span class='num'>6</span>Visualization</a></li><li><a href='07-segmentation.html'><span class='num'>7</span>Segmentation</a></li><li><a href='08-srd-as-a-fusion-tool.html'><span class='num'>8</span>SRD as a fusion tool</a></li><li><a href='09-diagnostics-simplification-and-reporting.html'><span class='num'>9</span>Diagnostics, simplification and reporting</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-correspondence-with-other-srd-software.html'><span class='num'>B</span>Correspondence with other SRD software</a></li><li class='current'><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix C</span><br/><a id="x14-131000C"></a>The example gallery</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Every method of the toolbox has at least one runnable example script. The
+scripts generate or load their own data, explain the method in their comments,
+and end with a study of the main parameters. The same scripts produce the
+gallery of the online documentation, the Jupyter notebooks, and every
+computed figure and code listing of this book. The tables below list them by
+folder of <span class="ec-lmtt-10x-x-109">examples/</span>, with the first figure of the book that each script
+produced.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">C.1   </span> <a id="x14-132000C.1"></a>First steps: computing SRD and choosing a reference</h3>
+<!-- l. 7 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/01_basics/</span>. The methods are described in chapter <a href="02-foundations.html#x4-130002">2</a>.
+</p><!-- l. 9 --><p class="indent">
+<a id="x14-132001r1"></a></p> <!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-38"><colgroup id="TBL-38-1g"><col id="TBL-38-1"/><col id="TBL-38-2"/><col id="TBL-38-3"/></colgroup>
+<tr id="TBL-38-1-"><td class="td01" colspan="3" id="TBL-38-1-1" style="text-align:left;"></td></tr><tr id="TBL-38-2-"><td class="td01" id="TBL-38-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-38-2-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-38-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-38-3-"><td class="td01" colspan="3" id="TBL-38-3-1" style="text-align:left;"></td></tr><tr id="TBL-38-4-"><td class="td01" id="TBL-38-4-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-38-5-"><td class="td01" id="TBL-38-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-38-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-38-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-38-14-"><td class="td01" id="TBL-38-14-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10">plot_01_first_srd.py</span> </p></td><td class="td11" id="TBL-38-14-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">First
+  steps:
+  the
+  sum
+  of
+  ranking
+  differences</span> </p></td><td class="td10" id="TBL-38-14-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><a href="01-introduction.html#x3-7001r1"><span class="ec-lmr-10">1.1</span><!-- tex4ht:ref: fig:intro:first  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-38-15-"><td class="td01" id="TBL-38-15-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-10">plot_02_references.py</span> </p></td><td class="td11" id="TBL-38-15-2" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-10">Choosing
+  the
+  reference</span> </p></td><td class="td10" id="TBL-38-15-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><a href="02-foundations.html#x4-20001r1"><span class="ec-lmr-10">2.1</span><!-- tex4ht:ref: fig:found:references  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-38-16-"><td class="td01" id="TBL-38-16-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-10">plot_03_ties_and_ranks.py</span> </p></td><td class="td11" id="TBL-38-16-2" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Ties,
+  rank
+  conventions
+  and
+  soft
+  ranks</span> </p></td><td class="td10" id="TBL-38-16-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-38-19-"><td class="td01" id="TBL-38-19-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-38-20-"><td class="td01" id="TBL-38-20-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-38-21-"><td class="td01" id="TBL-38-21-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-38-11-"><td class="td01" colspan="3" id="TBL-38-11-1" style="text-align:left;"></td></tr><tr id="TBL-38-12-"><td class="td01" id="TBL-38-12-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-38-13-"><td class="td01" id="TBL-38-13-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 18 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.2   </span> <a id="x14-133000C.2"></a>Validation: exact distributions, CRRN, cross-validation, ANOVA and
+power</h3>
+<!-- l. 19 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/02_validation/</span>. The methods are described in chapter <a href="03-validation.html#x5-290003">3</a>.
+</p><!-- l. 21 --><p class="indent">
+<a id="x14-133001r2"></a></p> <!-- l. 22 --><div class="longtable"> <table class="longtable" id="TBL-39"><colgroup id="TBL-39-1g"><col id="TBL-39-1"/><col id="TBL-39-2"/><col id="TBL-39-3"/></colgroup>
+<tr id="TBL-39-1-"><td class="td01" colspan="3" id="TBL-39-1-1" style="text-align:left;"></td></tr><tr id="TBL-39-2-"><td class="td01" id="TBL-39-2-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-39-2-2" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-39-2-3" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-39-3-"><td class="td01" colspan="3" id="TBL-39-3-1" style="text-align:left;"></td></tr><tr id="TBL-39-4-"><td class="td01" id="TBL-39-4-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-39-5-"><td class="td01" id="TBL-39-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-39-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-39-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-39-14-"><td class="td01" id="TBL-39-14-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">plot_01_exact_distribution.py</span> </p> </td><td class="td11" id="TBL-39-14-2" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">The
+  exact
+  null
+  distribution
+  of
+  SRD</span> </p></td><td class="td10" id="TBL-39-14-3" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><a href="03-validation.html#x5-33021r2"><span class="ec-lmr-10">3.2</span><!-- tex4ht:ref: fig:valid:exact  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-39-15-"><td class="td01" id="TBL-39-15-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10">plot_02_crrn_and_cv.py</span> </p></td><td class="td11" id="TBL-39-15-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">CRRN
+  and
+  cross-validation</span> </p></td><td class="td10" id="TBL-39-15-3" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><a href="03-validation.html#x5-37016r4"><span class="ec-lmr-10">3.4</span><!-- tex4ht:ref: fig:valid:cv  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-39-16-"><td class="td01" id="TBL-39-16-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">plot_03_anova.py</span> </p></td><td class="td11" id="TBL-39-16-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">SRD
+  and
+  analysis
+  of
+  variance</span> </p></td><td class="td10" id="TBL-39-16-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><a href="03-validation.html#x5-39013r6"><span class="ec-lmr-10">3.6</span><!-- tex4ht:ref: fig:valid:anova  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-39-17-"><td class="td01" id="TBL-39-17-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">plot_04_power.py</span> </p></td><td class="td11" id="TBL-39-17-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">How
+  many
+  objects
+  are
+  needed?
+  Power
+  of
+  the
+  CRRN
+  test</span> </p></td><td class="td10" id="TBL-39-17-3" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><a href="03-validation.html#x5-40001r7"><span class="ec-lmr-10">3.7</span><!-- tex4ht:ref: fig:valid:power  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-39-18-"><td class="td01" id="TBL-39-18-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">plot_05_bundesliga.py</span> </p></td><td class="td11" id="TBL-39-18-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">A
+  worked
+  example:
+  which
+  game
+  statistics
+  predict
+  the
+  league
+  table?</span> </p></td><td class="td10" id="TBL-39-18-3" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><a href="03-validation.html#x5-41018r8"><span class="ec-lmr-10">3.8</span><!-- tex4ht:ref: fig:valid:bundesliga  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-39-21-"><td class="td01" id="TBL-39-21-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-39-22-"><td class="td01" id="TBL-39-22-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-39-23-"><td class="td01" id="TBL-39-23-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-39-11-"><td class="td01" colspan="3" id="TBL-39-11-1" style="text-align:left;"></td></tr><tr id="TBL-39-12-"><td class="td01" id="TBL-39-12-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-39-13-"><td class="td01" id="TBL-39-13-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 32 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.3   </span> <a id="x14-134000C.3"></a>The SRD family: rank distances, weights, values and soft ranks</h3>
+<!-- l. 33 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/03_family/</span>. The methods are described in chapter <a href="04-the-srd-family.html#x6-420004">4</a>.
+</p><!-- l. 35 --><p class="indent">
+<a id="x14-134001r3"></a></p> <!-- l. 36 --><div class="longtable"> <table class="longtable" id="TBL-40"><colgroup id="TBL-40-1g"><col id="TBL-40-1"/><col id="TBL-40-2"/><col id="TBL-40-3"/></colgroup>
+<tr id="TBL-40-1-"><td class="td01" colspan="3" id="TBL-40-1-1" style="text-align:left;"></td></tr><tr id="TBL-40-2-"><td class="td01" id="TBL-40-2-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-40-2-2" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-40-2-3" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-40-3-"><td class="td01" colspan="3" id="TBL-40-3-1" style="text-align:left;"></td></tr><tr id="TBL-40-4-"><td class="td01" id="TBL-40-4-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-40-5-"><td class="td01" id="TBL-40-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-40-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-40-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-40-14-"><td class="td01" id="TBL-40-14-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-10">plot_01_rank_distances.py</span> </p></td><td class="td11" id="TBL-40-14-2" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">The
+  generalized
+  SRD
+  family:
+  other
+  rank
+  distances</span> </p></td><td class="td10" id="TBL-40-14-3" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><a href="04-the-srd-family.html#x6-44020r1"><span class="ec-lmr-10">4.1</span><!-- tex4ht:ref: fig:fam:distances  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-40-15-"><td class="td01" id="TBL-40-15-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-10">plot_02_weighted_and_topk.py</span> </p></td><td class="td11" id="TBL-40-15-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Weighted
+  and
+  top-k
+  SRD</span> </p></td><td class="td10" id="TBL-40-15-3" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><a href="04-the-srd-family.html#x6-46021r2"><span class="ec-lmr-10">4.2</span><!-- tex4ht:ref: fig:fam:weights  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-40-16-"><td class="td01" id="TBL-40-16-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-10">plot_03_dne_dnm.py</span> </p></td><td class="td11" id="TBL-40-16-2" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-10">Leaving
+  the
+  ranks:
+  DnE
+  and
+  DnM</span> </p></td><td class="td10" id="TBL-40-16-3" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><a href="04-the-srd-family.html#x6-51011r3"><span class="ec-lmr-10">4.3</span><!-- tex4ht:ref: fig:fam:dne  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-40-17-"><td class="td01" id="TBL-40-17-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmtt-10">plot_04_beyond_ranks.py</span> </p></td><td class="td11" id="TBL-40-17-2" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-10">Beyond
+  ranks:
+  when
+  SRD
+  is
+  too
+  conservative</span> </p></td><td class="td10" id="TBL-40-17-3" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><a href="04-the-srd-family.html#x6-52011r5"><span class="ec-lmr-10">4.5</span><!-- tex4ht:ref: fig:fam:beyond  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-40-20-"><td class="td01" id="TBL-40-20-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-40-21-"><td class="td01" id="TBL-40-21-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-40-22-"><td class="td01" id="TBL-40-22-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-40-11-"><td class="td01" colspan="3" id="TBL-40-11-1" style="text-align:left;"></td></tr><tr id="TBL-40-12-"><td class="td01" id="TBL-40-12-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-40-13-"><td class="td01" id="TBL-40-13-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 45 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.4   </span> <a id="x14-135000C.4"></a>Decision making: uSRD, Promethee, MCDM consensus, NMF, Pareto
+analysis, data-driven weights and the consensus framework</h3>
+<!-- l. 46 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/04_decision/</span>. The methods are described in chapter <a href="05-srd-in-decision-making.html#x7-560005">5</a>.
+</p><!-- l. 48 --><p class="indent">
+<a id="x14-135001r4"></a></p> <!-- l. 49 --><div class="longtable"> <table class="longtable" id="TBL-41"><colgroup id="TBL-41-1g"><col id="TBL-41-1"/><col id="TBL-41-2"/><col id="TBL-41-3"/></colgroup>
+<tr id="TBL-41-1-"><td class="td01" colspan="3" id="TBL-41-1-1" style="text-align:left;"></td></tr><tr id="TBL-41-2-"><td class="td01" id="TBL-41-2-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-41-2-2" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-41-2-3" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-41-3-"><td class="td01" colspan="3" id="TBL-41-3-1" style="text-align:left;"></td></tr><tr id="TBL-41-4-"><td class="td01" id="TBL-41-4-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-41-5-"><td class="td01" id="TBL-41-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-41-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-41-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-41-14-"><td class="td01" id="TBL-41-14-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-10">plot_01_usrd_emissions.py</span> </p></td><td class="td11" id="TBL-41-14-2" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-10">Utility-based
+  SRD
+  on
+  greenhouse
+  gas
+  emissions</span> </p></td><td class="td10" id="TBL-41-14-3" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><a href="04-the-srd-family.html#x6-55018r8"><span class="ec-lmr-10">4.8</span><!-- tex4ht:ref: fig:fam:co2  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-41-15-"><td class="td01" id="TBL-41-15-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmtt-10">plot_02_promethee_psrd.py</span> </p></td><td class="td11" id="TBL-41-15-2" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-10">Promethee,
+  GAIA
+  and
+  P-SRD</span> </p></td><td class="td10" id="TBL-41-15-3" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><a href="05-srd-in-decision-making.html#x7-59019r2"><span class="ec-lmr-10">5.2</span><!-- tex4ht:ref: fig:dec:gaia  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-41-16-"><td class="td01" id="TBL-41-16-1" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmtt-10">plot_03_mcda_consensus.py</span> </p></td><td class="td11" id="TBL-41-16-2" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmr-10">Which
+  MCDM
+  method
+  agrees
+  with
+  the
+  consensus?</span> </p></td><td class="td10" id="TBL-41-16-3" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><a href="05-srd-in-decision-making.html#x7-58015r1"><span class="ec-lmr-10">5.1</span><!-- tex4ht:ref: fig:dec:mcda  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-41-17-"><td class="td01" id="TBL-41-17-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmtt-10">plot_04_nmf_srd.py</span> </p></td><td class="td11" id="TBL-41-17-2" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">Many-objective
+  ranking
+  with
+  NMF
+  and
+  SRD</span> </p></td><td class="td10" id="TBL-41-17-3" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><a href="05-srd-in-decision-making.html#x7-60016r3"><span class="ec-lmr-10">5.3</span><!-- tex4ht:ref: fig:dec:nmf  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-41-18-"><td class="td01" id="TBL-41-18-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmtt-10">plot_05_post_pareto.py</span> </p></td><td class="td11" id="TBL-41-18-2" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-10">Post-Pareto
+  analysis
+  with
+  SRD</span> </p></td><td class="td10" id="TBL-41-18-3" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><a href="05-srd-in-decision-making.html#x7-63015r6"><span class="ec-lmr-10">5.6</span><!-- tex4ht:ref: fig:dec:pareto  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-41-19-"><td class="td01" id="TBL-41-19-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10">plot_06_fair_comparison.py</span> </p></td><td class="td11" id="TBL-41-19-2" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">A
+  fair
+  comparison:
+  consensus
+  of
+  complementary
+  methods</span> </p></td><td class="td10" id="TBL-41-19-3" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><a href="05-srd-in-decision-making.html#x7-70008r9"><span class="ec-lmr-10">5.9</span><!-- tex4ht:ref: fig:dec:fair  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-41-20-"><td class="td01" id="TBL-41-20-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10">plot_07_data_driven_weights.py</span> </p> </td><td class="td11" id="TBL-41-20-2" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Weights
+  taken
+  from
+  the
+  data</span> </p></td><td class="td10" id="TBL-41-20-3" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><a href="05-srd-in-decision-making.html#x7-65007r7"><span class="ec-lmr-10">5.7</span><!-- tex4ht:ref: fig:dec:weights  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-41-21-"><td class="td01" id="TBL-41-21-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10">plot_08_leiden_ranking.py</span> </p></td><td class="td11" id="TBL-41-21-2" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">A
+  worked
+  example:
+  the
+  indicators
+  of
+  the
+  CWTS
+  Leiden
+  Ranking</span> </p></td><td class="td10" id="TBL-41-21-3" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><a href="05-srd-in-decision-making.html#x7-61019r4"><span class="ec-lmr-10">5.4</span><!-- tex4ht:ref: fig:dec:leiden  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-41-24-"><td class="td01" id="TBL-41-24-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-41-25-"><td class="td01" id="TBL-41-25-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-41-26-"><td class="td01" id="TBL-41-26-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-41-11-"><td class="td01" colspan="3" id="TBL-41-11-1" style="text-align:left;"></td></tr><tr id="TBL-41-12-"><td class="td01" id="TBL-41-12-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-41-13-"><td class="td01" id="TBL-41-13-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 62 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.5   </span> <a id="x14-136000C.5"></a>Visualization: SRD plots, parallel coordinates, maps and constellations</h3>
+<!-- l. 63 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/05_visualization/</span>. The methods are described in
+chapter <a href="06-visualization.html#x8-730006">6</a>.
+</p><!-- l. 65 --><p class="indent">
+<a id="x14-136001r5"></a></p> <!-- l. 66 --><div class="longtable"> <table class="longtable" id="TBL-42"><colgroup id="TBL-42-1g"><col id="TBL-42-1"/><col id="TBL-42-2"/><col id="TBL-42-3"/></colgroup>
+<tr id="TBL-42-1-"><td class="td01" colspan="3" id="TBL-42-1-1" style="text-align:left;"></td></tr><tr id="TBL-42-2-"><td class="td01" id="TBL-42-2-1" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-42-2-2" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-42-2-3" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-42-3-"><td class="td01" colspan="3" id="TBL-42-3-1" style="text-align:left;"></td></tr><tr id="TBL-42-4-"><td class="td01" id="TBL-42-4-1" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-42-5-"><td class="td01" id="TBL-42-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-42-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-42-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-42-14-"><td class="td01" id="TBL-42-14-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmtt-10">plot_01_parallel_coordinates.py</span> </p> </td><td class="td11" id="TBL-42-14-2" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">SRD-ordered
+  parallel
+  coordinates</span> </p></td><td class="td10" id="TBL-42-14-3" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><a href="06-visualization.html#x8-76016r4"><span class="ec-lmr-10">6.4</span><!-- tex4ht:ref: fig:viz:parcoord  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-42-15-"><td class="td01" id="TBL-42-15-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmtt-10">plot_02_maps_constellations.py</span> </p> </td><td class="td11" id="TBL-42-15-2" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">SRD
+  maps
+  and
+  SRD
+  constellations</span> </p></td><td class="td10" id="TBL-42-15-3" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><a href="06-visualization.html#x8-77014r6"><span class="ec-lmr-10">6.6</span><!-- tex4ht:ref: fig:viz:maps  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-42-16-"><td class="td01" id="TBL-42-16-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmtt-10">plot_03_heatmaps_dendrograms.py</span> </p> </td><td class="td11" id="TBL-42-16-2" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">Pairwise
+  SRD:
+  heatmaps,
+  dendrograms
+  and
+  groups</span> </p></td><td class="td10" id="TBL-42-16-3" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><a href="06-visualization.html#x8-75013r2"><span class="ec-lmr-10">6.2</span><!-- tex4ht:ref: fig:viz:heatmap  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-42-19-"><td class="td01" id="TBL-42-19-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-42-20-"><td class="td01" id="TBL-42-20-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-42-21-"><td class="td01" id="TBL-42-21-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-42-11-"><td class="td01" colspan="3" id="TBL-42-11-1" style="text-align:left;"></td></tr><tr id="TBL-42-12-"><td class="td01" id="TBL-42-12-1" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-42-13-"><td class="td01" id="TBL-42-13-1" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 74 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.6   </span> <a id="x14-137000C.6"></a>Segmentation: ranking regimes and range-dependent agreement</h3>
+<!-- l. 75 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/06_segmentation/</span>. The methods are described in chapter <a href="07-segmentation.html#x9-780007">7</a>.
+                                                                     
+
+                                                                     
+</p><!-- l. 77 --><p class="indent">
+<a id="x14-137001r6"></a></p> <!-- l. 78 --><div class="longtable"> <table class="longtable" id="TBL-43"><colgroup id="TBL-43-1g"><col id="TBL-43-1"/><col id="TBL-43-2"/><col id="TBL-43-3"/></colgroup>
+<tr id="TBL-43-1-"><td class="td01" colspan="3" id="TBL-43-1-1" style="text-align:left;"></td></tr><tr id="TBL-43-2-"><td class="td01" id="TBL-43-2-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-43-2-2" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-43-2-3" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-43-3-"><td class="td01" colspan="3" id="TBL-43-3-1" style="text-align:left;"></td></tr><tr id="TBL-43-4-"><td class="td01" id="TBL-43-4-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-43-5-"><td class="td01" id="TBL-43-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-43-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-43-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-43-14-"><td class="td01" id="TBL-43-14-1" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmtt-10">plot_01_ranking_regimes.py</span> </p></td><td class="td11" id="TBL-43-14-2" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-10">Regimes
+  of
+  a
+  ranking
+  sequence</span> </p></td><td class="td10" id="TBL-43-14-3" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><a href="07-segmentation.html#x9-80013r1"><span class="ec-lmr-10">7.1</span><!-- tex4ht:ref: fig:seg:regimes  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-43-15-"><td class="td01" id="TBL-43-15-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmtt-10">plot_02_local_agreement.py</span> </p></td><td class="td11" id="TBL-43-15-2" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Where
+  does
+  a
+  method
+  fail?
+  Range-dependent
+  agreement</span> </p></td><td class="td10" id="TBL-43-15-3" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><a href="07-segmentation.html#x9-81012r2"><span class="ec-lmr-10">7.2</span><!-- tex4ht:ref: fig:seg:local  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-43-18-"><td class="td01" id="TBL-43-18-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-43-19-"><td class="td01" id="TBL-43-19-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-43-20-"><td class="td01" id="TBL-43-20-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-43-11-"><td class="td01" colspan="3" id="TBL-43-11-1" style="text-align:left;"></td></tr><tr id="TBL-43-12-"><td class="td01" id="TBL-43-12-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-43-13-"><td class="td01" id="TBL-43-13-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 85 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.7   </span> <a id="x14-138000C.7"></a>SRD as a fusion tool: model selection, outliers and GPCM</h3>
+<!-- l. 86 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/07_fusion/</span>. The methods are described in chapter <a href="08-srd-as-a-fusion-tool.html#x10-820008">8</a>.
+                                                                     
+
+                                                                     
+</p><!-- l. 88 --><p class="indent">
+<a id="x14-138001r7"></a></p> <!-- l. 89 --><div class="longtable"> <table class="longtable" id="TBL-44"><colgroup id="TBL-44-1g"><col id="TBL-44-1"/><col id="TBL-44-2"/><col id="TBL-44-3"/></colgroup>
+<tr id="TBL-44-1-"><td class="td01" colspan="3" id="TBL-44-1-1" style="text-align:left;"></td></tr><tr id="TBL-44-2-"><td class="td01" id="TBL-44-2-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-44-2-2" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-44-2-3" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-44-3-"><td class="td01" colspan="3" id="TBL-44-3-1" style="text-align:left;"></td></tr><tr id="TBL-44-4-"><td class="td01" id="TBL-44-4-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-44-5-"><td class="td01" id="TBL-44-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-44-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-44-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-44-14-"><td class="td01" id="TBL-44-14-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmtt-10">plot_01_merit_fusion.py</span> </p></td><td class="td11" id="TBL-44-14-2" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Selecting
+  a
+  calibration
+  model
+  by
+  fusing
+  merits</span> </p></td><td class="td10" id="TBL-44-14-3" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><a href="08-srd-as-a-fusion-tool.html#x10-83010r1"><span class="ec-lmr-10">8.1</span><!-- tex4ht:ref: fig:fusion:merits  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-44-15-"><td class="td01" id="TBL-44-15-1" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmtt-10">plot_02_outliers_and_roc.py</span> </p></td><td class="td11" id="TBL-44-15-2" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmr-10">Consensus
+  outliers
+  and
+  one-class
+  decisions</span> </p></td><td class="td10" id="TBL-44-15-3" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><a href="08-srd-as-a-fusion-tool.html#x10-85002r2"><span class="ec-lmr-10">8.2</span><!-- tex4ht:ref: fig:fusion:outliers  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-44-16-"><td class="td01" id="TBL-44-16-1" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmtt-10">plot_03_gpcm.py</span> </p></td><td class="td11" id="TBL-44-16-2" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">The
+  generalized
+  pair-correlation
+  method</span> </p></td><td class="td10" id="TBL-44-16-3" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-44-19-"><td class="td01" id="TBL-44-19-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-44-20-"><td class="td01" id="TBL-44-20-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-44-21-"><td class="td01" id="TBL-44-21-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-44-11-"><td class="td01" colspan="3" id="TBL-44-11-1" style="text-align:left;"></td></tr><tr id="TBL-44-12-"><td class="td01" id="TBL-44-12-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-44-13-"><td class="td01" id="TBL-44-13-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 97 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.8   </span> <a id="x14-139000C.8"></a>Diagnostics, simplification and reporting</h3>
+<!-- l. 98 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/08_diagnostics/</span>. The methods are described in chapter <a href="09-diagnostics-simplification-and-reporting.html#x11-870009">9</a>.
+</p><!-- l. 100 --><p class="indent">
+<a id="x14-139001r8"></a></p> <!-- l. 101 --><div class="longtable"> <table class="longtable" id="TBL-45"><colgroup id="TBL-45-1g"><col id="TBL-45-1"/><col id="TBL-45-2"/><col id="TBL-45-3"/></colgroup>
+<tr id="TBL-45-1-"><td class="td01" colspan="3" id="TBL-45-1-1" style="text-align:left;"></td></tr><tr id="TBL-45-2-"><td class="td01" id="TBL-45-2-1" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-45-2-2" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-45-2-3" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-45-3-"><td class="td01" colspan="3" id="TBL-45-3-1" style="text-align:left;"></td></tr><tr id="TBL-45-4-"><td class="td01" id="TBL-45-4-1" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-45-5-"><td class="td01" id="TBL-45-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-45-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-45-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-45-14-"><td class="td01" id="TBL-45-14-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmtt-10">plot_01_influence_sensitivity.py</span> </p> </td><td class="td11" id="TBL-45-14-2" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">Influence,
+  reference
+  sensitivity
+  and
+  noise
+  robustness</span> </p></td><td class="td10" id="TBL-45-14-3" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><a href="09-diagnostics-simplification-and-reporting.html#x11-91009r1"><span class="ec-lmr-10">9.1</span><!-- tex4ht:ref: fig:diag:influence  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-45-15-"><td class="td01" id="TBL-45-15-1" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmtt-10">plot_02_reduction_and_report.py</span> </p> </td><td class="td11" id="TBL-45-15-2" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmr-10">Simplification
+  and
+  the
+  one-call
+  report</span> </p></td><td class="td10" id="TBL-45-15-3" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><a href="09-diagnostics-simplification-and-reporting.html#x11-94008r2"><span class="ec-lmr-10">9.2</span><!-- tex4ht:ref: fig:diag:report  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-45-18-"><td class="td01" id="TBL-45-18-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-45-19-"><td class="td01" id="TBL-45-19-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-45-20-"><td class="td01" id="TBL-45-20-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-45-11-"><td class="td01" colspan="3" id="TBL-45-11-1" style="text-align:left;"></td></tr><tr id="TBL-45-12-"><td class="td01" id="TBL-45-12-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-45-13-"><td class="td01" id="TBL-45-13-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 40 -->
+<!-- l. 40 --><p class="indent"> <a id="tailmain_webap3.html"></a> </p>
+<nav class='pager'><a class='prev' href='b-correspondence-with-other-srd-software.html'><small>Previous</small>Correspondence with other SRD software</a><a class='next' href='bibliography.html'><small>Next</small>Bibliography</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x14-132000C.1'>C.1 First steps: computing SRD and choosing a reference</a></li><li><a href='#x14-133000C.2'>C.2 Validation: exact distributions, CRRN, cross-validation, ANOVA and
+power</a></li><li><a href='#x14-134000C.3'>C.3 The SRD family: rank distances, weights, values and soft ranks</a></li><li><a href='#x14-135000C.4'>C.4 Decision making: uSRD, Promethee, MCDM consensus, NMF, Pareto
+analysis, data-driven weights and the consensus framework</a></li><li><a href='#x14-136000C.5'>C.5 Visualization: SRD plots, parallel coordinates, maps and constellations</a></li><li><a href='#x14-137000C.6'>C.6 Segmentation: ranking regimes and range-dependent agreement</a></li><li><a href='#x14-138000C.7'>C.7 SRD as a fusion tool: model selection, outliers and GPCM</a></li><li><a href='#x14-139000C.8'>C.8 Diagnostics, simplification and reporting</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Károly Héberger, Ádám Ipkovich, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../srdkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/srdkit' target="_blank" rel="noopener">srdkit</a> (MIT) · <code>pip install srdkit</code> · <a href='https://doi.org/10.5281/zenodo.24650550' target="_blank" rel="noopener">doi:10.5281/zenodo.24650550</a></footer>
+</body>
+</html>

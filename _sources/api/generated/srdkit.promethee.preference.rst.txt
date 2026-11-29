@@ -1,0 +1,12 @@
+﻿srdkit.promethee.preference
+===========================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: preference
+
+.. include:: srdkit.promethee.preference.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

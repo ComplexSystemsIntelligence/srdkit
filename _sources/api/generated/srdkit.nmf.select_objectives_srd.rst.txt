@@ -1,0 +1,12 @@
+﻿srdkit.nmf.select\_objectives\_srd
+==================================
+
+.. currentmodule:: srdkit.nmf
+
+.. autofunction:: select_objectives_srd
+
+.. include:: srdkit.nmf.select_objectives_srd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

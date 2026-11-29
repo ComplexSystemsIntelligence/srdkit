@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>srdkit.datasets &#8212; srdkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=15c72e5e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=56dcb7b8"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/srdkit/datasets';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">srdkit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../software.html">
+    Other SRD software
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/srdkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../software.html">
+    Other SRD software
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/srdkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">srdkit.datasets</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for srdkit.datasets</h1><div class="highlight"><pre>
+<span></span><span class="sa">r</span><span class="sd">"""Bundled and generated data sets.</span>
+
+<span class="sd">* :func:`load_co2` — greenhouse gas emissions by sector and economic indicators of</span>
+<span class="sd">  146 countries in 2018 (Climate Watch CAIT, FAO, OECD/IEA and World Bank data as</span>
+<span class="sd">  compiled by Ipkovich, Héberger and Abonyi, 2021, github.com/abonyilab/parcoord);</span>
+<span class="sd">  the data of the SRD-based parallel coordinates and of the uSRD study.</span>
+<span class="sd">* :func:`small_example` — a small illustrative table (8 objects, 5 methods) used</span>
+<span class="sd">  in the first chapter of the book; the numbers are invented for teaching.</span>
+<span class="sd">* :func:`calibration_merits` — model merits of ridge-regression calibration models</span>
+<span class="sd">  along a path of the ridge parameter, computed on simulated spectra (for the</span>
+<span class="sd">  merit-fusion example of Kalivas, Héberger and Andries, 2015).</span>
+<span class="sd">* :func:`outlier_measures` — several outlier measures of simulated multivariate</span>
+<span class="sd">  samples with planted outliers (for consensus outlier detection).</span>
+<span class="sd">* :func:`load_bundesliga` — game statistics and points of the 18 Bundesliga teams</span>
+<span class="sd">  in the 2020/21 season (compiled from whoscored.com and distributed with the</span>
+<span class="sd">  rSRD package; Sziklai, Gere, Héberger and Staudacher, 2026).</span>
+<span class="sd">* :func:`load_leiden_ranking` — size-independent indicators of the 1176</span>
+<span class="sd">  universities of the CWTS Leiden Ranking 2020 (period 2015–2018, all sciences)</span>
+<span class="sd">  under full and fractional counting (the data of Abonyi, Ipkovich, Dörgő and</span>
+<span class="sd">  Héberger, 2023).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">resources</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_rng</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..simulate</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_decision_problem</span><span class="p">,</span> <span class="n">make_method_comparison</span><span class="p">,</span> <span class="n">make_ranking_sequence</span><span class="p">,</span> <span class="n">mallows</span>
+
+<span class="n">SECTORS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"AGR"</span><span class="p">:</span> <span class="s2">"Agriculture"</span><span class="p">,</span> <span class="s2">"BLD"</span><span class="p">:</span> <span class="s2">"Building"</span><span class="p">,</span> <span class="s2">"BNK"</span><span class="p">:</span> <span class="s2">"Bunker fuels"</span><span class="p">,</span> <span class="s2">"ELH"</span><span class="p">:</span> <span class="s2">"Electricity/heat"</span><span class="p">,</span> <span class="s2">"ENG"</span><span class="p">:</span> <span class="s2">"Energy"</span><span class="p">,</span>
+           <span class="s2">"IND"</span><span class="p">:</span> <span class="s2">"Industrial processes"</span><span class="p">,</span> <span class="s2">"LUCF"</span><span class="p">:</span> <span class="s2">"Land-use change and forestry"</span><span class="p">,</span> <span class="s2">"MAN"</span><span class="p">:</span> <span class="s2">"Manufacturing/construction"</span><span class="p">,</span>
+           <span class="s2">"OFC"</span><span class="p">:</span> <span class="s2">"Other fuel combustion"</span><span class="p">,</span> <span class="s2">"TOT"</span><span class="p">:</span> <span class="s2">"Total excluding LUCF"</span><span class="p">,</span> <span class="s2">"TRP"</span><span class="p">:</span> <span class="s2">"Transportation"</span><span class="p">,</span> <span class="s2">"WAS"</span><span class="p">:</span> <span class="s2">"Waste"</span><span class="p">}</span>
+
+
+<div class="viewcode-block" id="load_co2">
+<a class="viewcode-back" href="../../api/generated/srdkit.datasets.load_co2.html#srdkit.datasets.load_co2">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_co2</span><span class="p">(</span><span class="n">per_capita</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">include_world</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">return_reference</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Greenhouse gas emissions by sector and economic indicators of 146 countries (2018).</span>
+
+<span class="sd">    Emission columns are named ``&lt;sector&gt;e&lt;gas&gt;`` (``TOTeAllGHG`` is the total of</span>
+<span class="sd">    all greenhouse gases excluding land use, the gold standard of the original</span>
+<span class="sd">    study). With ``per_capita=True`` emissions are converted to tonnes CO2e per</span>
+<span class="sd">    capita and GDP to GDP per capita; the population column is dropped.</span>
+<span class="sd">    ``include_world`` keeps the aggregate row ``World`` that is present in the</span>
+<span class="sd">    original file. With ``return_reference=True`` the function returns</span>
+<span class="sd">    ``(X, y)`` where ``y`` is total emissions per capita and ``X`` the other columns.</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">__package__</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"data/co2_2018.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"CountryName"</span><span class="p">)</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"country"</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">include_world</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"World"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">per_capita</span><span class="p">:</span>
+        <span class="n">pop</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Pop"</span><span class="p">]</span>
+        <span class="n">emis</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="s2">"e"</span> <span class="ow">in</span> <span class="n">c</span> <span class="ow">and</span> <span class="n">c</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"e"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">SECTORS</span><span class="p">]</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">emis</span><span class="p">]</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="n">pop</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e6</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"GDPpc"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"GDP"</span><span class="p">]</span> <span class="o">/</span> <span class="n">pop</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"RuralPop"</span><span class="p">,</span> <span class="s2">"GDPGrowth"</span><span class="p">,</span> <span class="s2">"UrbanGrowth"</span><span class="p">):</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">out</span>
+    <span class="k">if</span> <span class="n">return_reference</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"TOTeAllGHG"</span><span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"TOTeAllGHG"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"TOTeAllGHG"</span><span class="p">]),</span> <span class="n">y</span>
+    <span class="k">return</span> <span class="n">df</span></div>
+
+
+
+<div class="viewcode-block" id="small_example">
+<a class="viewcode-back" href="../../api/generated/srdkit.datasets.small_example.html#srdkit.datasets.small_example">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">small_example</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""An illustrative table: five methods estimate a property of eight samples; the last vector is the reference.</span>
+
+<span class="sd">    The numbers are invented for teaching (no measurement behind them): M1 follows</span>
+<span class="sd">    the reference closely, M2 has two swaps, M3 is noisy, M4 is almost random and</span>
+<span class="sd">    M5 reverses the order. M2 and M3 contain ties.</span>
+<span class="sd">    """</span>
+    <span class="n">ref</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">,</span> <span class="mf">4.1</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mf">7.1</span><span class="p">,</span> <span class="mf">8.3</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"reference"</span><span class="p">,</span>
+                    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"S</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)])</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+        <span class="s2">"M1"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.2</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">8.4</span><span class="p">],</span>
+        <span class="s2">"M2"</span><span class="p">:</span> <span class="p">[</span><span class="mf">2.1</span><span class="p">,</span> <span class="mf">1.9</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">,</span> <span class="mf">6.3</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">7.2</span><span class="p">],</span>
+        <span class="s2">"M3"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">,</span> <span class="mf">6.6</span><span class="p">],</span>
+        <span class="s2">"M4"</span><span class="p">:</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">6.1</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">,</span> <span class="mf">8.2</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">],</span>
+        <span class="s2">"M5"</span><span class="p">:</span> <span class="p">[</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">7.1</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+    <span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">ref</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">X</span><span class="p">,</span> <span class="n">ref</span></div>
+
+
+
+<div class="viewcode-block" id="calibration_merits">
+<a class="viewcode-back" href="../../api/generated/srdkit.datasets.calibration_merits.html#srdkit.datasets.calibration_merits">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calibration_merits</span><span class="p">(</span><span class="n">n_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span> <span class="n">n_wavelengths</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="n">alphas</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_splits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Merits of ridge-regression calibration models along the ridge path (rows = merits, columns = models).</span>
+
+<span class="sd">    Simulated spectra: three Gaussian bands whose intensities depend on the</span>
+<span class="sd">    concentration plus an interferent and noise. For every ridge parameter the</span>
+<span class="sd">    function computes RMSEC, RMSECV (``n_splits`` random 2/3-1/3 splits, one row per</span>
+<span class="sd">    split), ``1 - R^2`` of calibration and of cross-validation, the L2 norm of the</span>
+<span class="sd">    regression vector and its jaggedness (sum of squared second differences). All</span>
+<span class="sd">    merits are to be minimized.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n_wavelengths</span><span class="p">)</span>
+    <span class="n">bands</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">((</span><span class="n">wl</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.08</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">)])</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">)</span>
+    <span class="n">interf</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">)</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">bands</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">interf</span><span class="p">,</span> <span class="n">bands</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">bands</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">n_wavelengths</span><span class="p">))</span>
+    <span class="n">alphas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span> <span class="k">if</span> <span class="n">alphas</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">alphas</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">lam</span><span class="p">):</span>
+        <span class="n">mu_a</span><span class="p">,</span> <span class="n">mu_b</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">b</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="n">Ac</span> <span class="o">=</span> <span class="n">A</span> <span class="o">-</span> <span class="n">mu_a</span>
+        <span class="n">coef</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">Ac</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">Ac</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">Ac</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">mu_b</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">coef</span><span class="p">,</span> <span class="n">mu_b</span> <span class="o">-</span> <span class="n">mu_a</span> <span class="o">@</span> <span class="n">coef</span>
+
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">splits</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">n_samples</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_splits</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">lam</span> <span class="ow">in</span> <span class="n">alphas</span><span class="p">:</span>
+        <span class="n">coef</span><span class="p">,</span> <span class="n">b0</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">lam</span><span class="p">)</span>
+        <span class="n">pred</span> <span class="o">=</span> <span class="n">S</span> <span class="o">@</span> <span class="n">coef</span> <span class="o">+</span> <span class="n">b0</span>
+        <span class="n">rmsec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">pred</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="n">r2c</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">pred</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">y</span> <span class="o">-</span> <span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">merits</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"RMSEC"</span><span class="p">:</span> <span class="n">rmsec</span><span class="p">,</span> <span class="s2">"1-R2cal"</span><span class="p">:</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">r2c</span><span class="p">,</span> <span class="s2">"norm(b)"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">coef</span><span class="p">),</span>
+                  <span class="s2">"jaggedness"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">coef</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))}</span>
+        <span class="n">press</span><span class="p">,</span> <span class="n">ss</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">perm</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">splits</span><span class="p">):</span>
+            <span class="n">tr</span><span class="p">,</span> <span class="n">te</span> <span class="o">=</span> <span class="n">perm</span><span class="p">[:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_samples</span> <span class="o">//</span> <span class="mi">3</span><span class="p">],</span> <span class="n">perm</span><span class="p">[</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n_samples</span> <span class="o">//</span> <span class="mi">3</span><span class="p">:]</span>
+            <span class="n">c</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">lam</span><span class="p">)</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="n">te</span><span class="p">]</span> <span class="o">@</span> <span class="n">c</span> <span class="o">+</span> <span class="n">b</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">te</span><span class="p">]</span>
+            <span class="n">merits</span><span class="p">[</span><span class="sa">f</span><span class="s2">"RMSECV</span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">e</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)))</span>
+            <span class="n">press</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">e</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+            <span class="n">ss</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">y</span><span class="p">[</span><span class="n">te</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">tr</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="n">merits</span><span class="p">[</span><span class="s2">"1-R2cv"</span><span class="p">]</span> <span class="o">=</span> <span class="n">press</span> <span class="o">/</span> <span class="n">ss</span>
+        <span class="n">cols</span><span class="p">[</span><span class="sa">f</span><span class="s2">"ridge </span><span class="si">{</span><span class="n">lam</span><span class="si">:</span><span class="s2">.2g</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merits</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="outlier_measures">
+<a class="viewcode-back" href="../../api/generated/srdkit.datasets.outlier_measures.html#srdkit.datasets.outlier_measures">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">outlier_measures</span><span class="p">(</span><span class="n">n_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="n">n_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">n_outliers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="nb">list</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Outlier measures (rows) of simulated samples (columns) with planted outliers.</span>
+
+<span class="sd">    Measures: Hotelling's T^2 and Q residuals of PCA models with 2, 3 and 4</span>
+<span class="sd">    components, Mahalanobis distance, distance to the median and the k-nearest</span>
+<span class="sd">    neighbour distance (k = 3, 5). Returns the measure table and the names of the</span>
+<span class="sd">    planted outliers.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">L</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_features</span><span class="p">))</span>
+    <span class="n">Z</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span> <span class="o">@</span> <span class="n">L</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">n_features</span><span class="p">))</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">n_outliers</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">Z</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">+=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="p">(</span><span class="n">n_outliers</span><span class="p">,</span> <span class="n">n_features</span><span class="p">))</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"s</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_samples</span><span class="p">)]</span>
+    <span class="n">Zc</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">-</span> <span class="n">Z</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">u</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">Zc</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">u</span><span class="p">[:,</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">s</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">rows</span><span class="p">[</span><span class="sa">f</span><span class="s2">"T2(k=</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">)"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">T</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">n_samples</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">rows</span><span class="p">[</span><span class="sa">f</span><span class="s2">"Q(k=</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">)"</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="n">Zc</span> <span class="o">-</span> <span class="n">T</span> <span class="o">@</span> <span class="n">vt</span><span class="p">[:</span><span class="n">k</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">rowvar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">[</span><span class="s2">"Mahalanobis"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ij,jk,ik-&gt;i"</span><span class="p">,</span> <span class="n">Zc</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">pinv</span><span class="p">(</span><span class="n">C</span><span class="p">),</span> <span class="n">Zc</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">[</span><span class="s2">"median distance"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">Z</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">Z</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">Z</span><span class="p">[</span><span class="kc">None</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">Ds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+        <span class="n">rows</span><span class="p">[</span><span class="sa">f</span><span class="s2">"kNN(k=</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Ds</span><span class="p">[:,</span> <span class="n">k</span><span class="p">]</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">names</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">return</span> <span class="n">M</span><span class="p">,</span> <span class="p">[</span><span class="n">names</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">idx</span><span class="p">)]</span></div>
+
+
+
+
+
+<div class="viewcode-block" id="load_bundesliga">
+<a class="viewcode-back" href="../../api/generated/srdkit.datasets.load_bundesliga.html#srdkit.datasets.load_bundesliga">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_bundesliga</span><span class="p">(</span><span class="n">return_reference</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Game statistics of the 18 Bundesliga teams in the 2020/21 season.</span>
+
+<span class="sd">    Columns: shots per game, red and yellow cards (season total), possession</span>
+<span class="sd">    (%), pass success (%), dribbles per game, offsides per game and fouls per</span>
+<span class="sd">    game; the reference is the number of points at the end of the season. The</span>
+<span class="sd">    data were compiled from whoscored.com and are distributed with the rSRD</span>
+<span class="sd">    package (file ``bundesliga20_21.csv``), where they illustrate the SRD</span>
+<span class="sd">    procedure (Sziklai, Gere, Héberger and Staudacher, *The R Journal* 18(3),</span>
+<span class="sd">    2026, doi:10.32614/RJ-2026-045). With ``return_reference=True`` the function</span>
+<span class="sd">    returns ``(X, y)``, otherwise one table with the column ``pts``.</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">__package__</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"data/bundesliga_2020_21.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">fh</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"team"</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"Shots pg"</span><span class="p">:</span> <span class="s2">"shots"</span><span class="p">,</span> <span class="s2">"RY cards"</span><span class="p">:</span> <span class="s2">"cards"</span><span class="p">,</span> <span class="s2">"Possession%"</span><span class="p">:</span> <span class="s2">"possession"</span><span class="p">,</span> <span class="s2">"Pass"</span><span class="p">:</span> <span class="s2">"passes"</span><span class="p">,</span>
+                            <span class="s2">"Dribbles pg"</span><span class="p">:</span> <span class="s2">"dribbles"</span><span class="p">,</span> <span class="s2">"Offsides pg"</span><span class="p">:</span> <span class="s2">"offsides"</span><span class="p">,</span> <span class="s2">"Fouls pg"</span><span class="p">:</span> <span class="s2">"fouls"</span><span class="p">})</span>
+    <span class="k">if</span> <span class="n">return_reference</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"pts"</span><span class="p">),</span> <span class="n">df</span><span class="p">[</span><span class="s2">"pts"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">df</span></div>
+
+
+
+<span class="n">LEIDEN_GROUPS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"impact"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"MCS"</span><span class="p">,</span> <span class="s2">"MNCS"</span><span class="p">,</span> <span class="s2">"PP_top1"</span><span class="p">,</span> <span class="s2">"PP_top5"</span><span class="p">,</span> <span class="s2">"PP_top10"</span><span class="p">,</span> <span class="s2">"PP_top50"</span><span class="p">],</span>
+    <span class="s2">"collaboration"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PP_collab"</span><span class="p">,</span> <span class="s2">"PP_int_collab"</span><span class="p">,</span> <span class="s2">"PP_industry_collab"</span><span class="p">,</span> <span class="s2">"PP_short_dist_collab"</span><span class="p">,</span> <span class="s2">"PP_long_dist_collab"</span><span class="p">],</span>
+    <span class="s2">"open access"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PP_OA"</span><span class="p">,</span> <span class="s2">"PP_gold_OA"</span><span class="p">,</span> <span class="s2">"PP_hybrid_OA"</span><span class="p">,</span> <span class="s2">"PP_bronze_OA"</span><span class="p">,</span> <span class="s2">"PP_green_OA"</span><span class="p">,</span> <span class="s2">"PP_OA_unknown"</span><span class="p">],</span>
+    <span class="s2">"gender"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PA_F_MF"</span><span class="p">],</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="load_leiden_ranking">
+<a class="viewcode-back" href="../../api/generated/srdkit.datasets.load_leiden_ranking.html#srdkit.datasets.load_leiden_ranking">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_leiden_ranking</span><span class="p">(</span><span class="n">counting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"fractional"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Indicators of the 1176 universities of the CWTS Leiden Ranking 2020.</span>
+
+<span class="sd">    Period 2015–2018, all sciences. ``counting``: ``"fractional"`` or ``"full"``</span>
+<span class="sd">    returns one table (universities x indicators, with the columns ``country``</span>
+<span class="sd">    and ``P``, the number of publications); ``"both"`` returns the long table</span>
+<span class="sd">    with a ``counting`` column. Only the impact indicators (``MCS``, ``MNCS``,</span>
+<span class="sd">    ``PP_top1``, ``PP_top5``, ``PP_top10``, ``PP_top50`` and ``P``) depend on the</span>
+<span class="sd">    counting method; the collaboration, open access and gender indicators are</span>
+<span class="sd">    the same in both. The proportions were recomputed from the published counts</span>
+<span class="sd">    (for example ``PP_top10 = P_top10 / P``), which restores the precision lost</span>
+<span class="sd">    by the rounding of the published proportions; :data:`LEIDEN_GROUPS` lists</span>
+<span class="sd">    the indicators by dimension.</span>
+
+<span class="sd">    Source: CWTS Leiden Ranking 2020, Centre for Science and Technology Studies,</span>
+<span class="sd">    Leiden University (www.leidenranking.com, doi:10.5281/zenodo.4745545), based</span>
+<span class="sd">    on Web of Science data. The data were analysed with SRD and NMF by Abonyi,</span>
+<span class="sd">    Ipkovich, Dörgő and Héberger, *PLoS ONE* 18(4), e0284078, 2023.</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">__package__</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"data/leiden_ranking_2020.csv.gz"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">fh</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s2">"gzip"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">counting</span> <span class="o">==</span> <span class="s2">"both"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">df</span>
+    <span class="k">if</span> <span class="n">counting</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"full"</span><span class="p">,</span> <span class="s2">"fractional"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"counting must be 'full', 'fractional' or 'both'"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"counting"</span><span class="p">]</span> <span class="o">==</span> <span class="n">counting</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"counting"</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"university"</span><span class="p">)</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"load_co2"</span><span class="p">,</span> <span class="s2">"small_example"</span><span class="p">,</span> <span class="s2">"calibration_merits"</span><span class="p">,</span> <span class="s2">"outlier_measures"</span><span class="p">,</span> <span class="s2">"load_bundesliga"</span><span class="p">,</span>
+           <span class="s2">"load_leiden_ranking"</span><span class="p">,</span> <span class="s2">"LEIDEN_GROUPS"</span><span class="p">,</span> <span class="s2">"make_method_comparison"</span><span class="p">,</span> <span class="s2">"make_ranking_sequence"</span><span class="p">,</span>
+           <span class="s2">"make_decision_problem"</span><span class="p">,</span> <span class="s2">"mallows"</span><span class="p">,</span> <span class="s2">"SECTORS"</span><span class="p">]</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Károly Héberger, Ádám Ipkovich, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

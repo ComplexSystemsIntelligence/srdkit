@@ -1,0 +1,12 @@
+﻿srdkit.pareto.pareto\_front
+===========================
+
+.. currentmodule:: srdkit.pareto
+
+.. autofunction:: pareto_front
+
+.. include:: srdkit.pareto.pareto_front.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

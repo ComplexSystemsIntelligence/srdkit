@@ -1,0 +1,12 @@
+﻿srdkit.utility.multiplicative\_constant
+=======================================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: multiplicative_constant
+
+.. include:: srdkit.utility.multiplicative_constant.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.distribution.cayley\_null\_exact
+=======================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: cayley_null_exact
+
+.. include:: srdkit.distribution.cayley_null_exact.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.mcda.quality\_loss
+=========================
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: quality_loss
+
+.. include:: srdkit.mcda.quality_loss.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.value.value\_null
+========================
+
+.. currentmodule:: srdkit.value
+
+.. autofunction:: value_null
+
+.. include:: srdkit.value.value_null.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

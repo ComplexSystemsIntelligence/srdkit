@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_distribution
+=============================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_distribution
+
+.. include:: srdkit.viz.plot_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

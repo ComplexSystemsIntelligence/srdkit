@@ -1,0 +1,12 @@
+﻿srdkit.pareto.post\_pareto\_srd
+===============================
+
+.. currentmodule:: srdkit.pareto
+
+.. autofunction:: post_pareto_srd
+
+.. include:: srdkit.pareto.post_pareto_srd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

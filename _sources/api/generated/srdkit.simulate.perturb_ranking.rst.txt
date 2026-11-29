@@ -1,0 +1,12 @@
+﻿srdkit.simulate.perturb\_ranking
+================================
+
+.. currentmodule:: srdkit.simulate
+
+.. autofunction:: perturb_ranking
+
+.. include:: srdkit.simulate.perturb_ranking.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

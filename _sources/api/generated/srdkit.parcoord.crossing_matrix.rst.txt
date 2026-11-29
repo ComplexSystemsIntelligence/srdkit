@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.crossing\_matrix
+================================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: crossing_matrix
+
+.. include:: srdkit.parcoord.crossing_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

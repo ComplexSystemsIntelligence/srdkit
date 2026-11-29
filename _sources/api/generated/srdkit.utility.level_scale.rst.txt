@@ -1,0 +1,12 @@
+﻿srdkit.utility.level\_scale
+===========================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: level_scale
+
+.. include:: srdkit.utility.level_scale.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

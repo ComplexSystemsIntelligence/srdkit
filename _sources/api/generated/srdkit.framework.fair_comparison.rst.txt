@@ -1,0 +1,12 @@
+﻿srdkit.framework.fair\_comparison
+=================================
+
+.. currentmodule:: srdkit.framework
+
+.. autofunction:: fair_comparison
+
+.. include:: srdkit.framework.fair_comparison.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

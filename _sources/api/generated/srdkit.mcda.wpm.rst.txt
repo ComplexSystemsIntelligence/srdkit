@@ -1,0 +1,12 @@
+﻿srdkit.mcda.wpm
+===============
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: wpm
+
+.. include:: srdkit.mcda.wpm.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

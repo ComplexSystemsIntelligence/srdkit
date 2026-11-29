@@ -1,0 +1,12 @@
+﻿srdkit.promethee.varimax
+========================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: varimax
+
+.. include:: srdkit.promethee.varimax.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

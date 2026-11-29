@@ -1,0 +1,12 @@
+﻿srdkit.datasets.load\_bundesliga
+================================
+
+.. currentmodule:: srdkit.datasets
+
+.. autofunction:: load_bundesliga
+
+.. include:: srdkit.datasets.load_bundesliga.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

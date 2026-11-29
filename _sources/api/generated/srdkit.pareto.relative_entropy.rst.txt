@@ -1,0 +1,12 @@
+﻿srdkit.pareto.relative\_entropy
+===============================
+
+.. currentmodule:: srdkit.pareto
+
+.. autofunction:: relative_entropy
+
+.. include:: srdkit.pareto.relative_entropy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

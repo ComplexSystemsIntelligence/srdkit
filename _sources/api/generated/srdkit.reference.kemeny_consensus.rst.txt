@@ -1,0 +1,12 @@
+﻿srdkit.reference.kemeny\_consensus
+==================================
+
+.. currentmodule:: srdkit.reference
+
+.. autofunction:: kemeny_consensus
+
+.. include:: srdkit.reference.kemeny_consensus.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

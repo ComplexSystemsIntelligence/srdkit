@@ -1,0 +1,12 @@
+﻿srdkit.diagnostics.reference\_sensitivity
+=========================================
+
+.. currentmodule:: srdkit.diagnostics
+
+.. autofunction:: reference_sensitivity
+
+.. include:: srdkit.diagnostics.reference_sensitivity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

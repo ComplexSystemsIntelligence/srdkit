@@ -1,0 +1,12 @@
+﻿srdkit.anova.levene
+===================
+
+.. currentmodule:: srdkit.anova
+
+.. autofunction:: levene
+
+.. include:: srdkit.anova.levene.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

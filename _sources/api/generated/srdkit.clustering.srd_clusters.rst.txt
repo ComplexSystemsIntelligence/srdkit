@@ -1,0 +1,12 @@
+﻿srdkit.clustering.srd\_clusters
+===============================
+
+.. currentmodule:: srdkit.clustering
+
+.. autofunction:: srd_clusters
+
+.. include:: srdkit.clustering.srd_clusters.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

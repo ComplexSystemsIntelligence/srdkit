@@ -1,0 +1,12 @@
+﻿srdkit.anova.multilevel\_cv
+===========================
+
+.. currentmodule:: srdkit.anova
+
+.. autofunction:: multilevel_cv
+
+.. include:: srdkit.anova.multilevel_cv.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

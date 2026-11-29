@@ -1,0 +1,12 @@
+﻿srdkit.framework.covat
+======================
+
+.. currentmodule:: srdkit.framework
+
+.. autofunction:: covat
+
+.. include:: srdkit.framework.covat.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

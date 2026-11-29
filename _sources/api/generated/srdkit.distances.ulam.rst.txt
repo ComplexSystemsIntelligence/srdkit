@@ -1,0 +1,12 @@
+﻿srdkit.distances.ulam
+=====================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: ulam
+
+.. include:: srdkit.distances.ulam.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

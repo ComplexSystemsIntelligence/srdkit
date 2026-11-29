@@ -1,0 +1,12 @@
+﻿srdkit.utility.compare\_with\_leader
+====================================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: compare_with_leader
+
+.. include:: srdkit.utility.compare_with_leader.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.utility.logistic
+=======================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: logistic
+
+.. include:: srdkit.utility.logistic.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

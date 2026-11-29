@@ -1,0 +1,174 @@
+
+
+.. _sphx_glr_auto_examples_04_decision:
+
+Decision making: uSRD, Promethee, MCDM consensus, NMF, Pareto analysis, data-driven weights and the consensus framework
+-----------------------------------------------------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ipkovich, Héberger, Sebestyén and Abonyi (2024) interpret the transformation before SRD as a single-attribute utility function and the reference as a multi-attribute utility. We use the 2018 emission indicators of 146 countries: first, total emissions per capita are the reference and SRD reveals which sectors drive the total; then emissions get Derringer desirabilities (low emission = desirable) and GDP per capita a utility (high = desirable), and the &quot;clean development utility&quot; --- the additive aggregate --- ranks the countries.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_01_usrd_emissions_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_01_usrd_emissions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Utility-based SRD on greenhouse gas emissions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi, Czvetkó, Kosztyán and Héberger (2022) showed that SRD is a special case of Promethee and proposed P-SRD, the L1 distance of every criterion&#x27;s unicriterion net flow from the global net flow. With the usual preference function the unicriterion flow is an affine function of the mid-rank, so P-SRD equals SRD against the mean rank; other preference functions let the size of the differences count. GAIA shows the criteria in the plane of the flows; sparse loadings (P-sPCA) make it readable when the criteria are many.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_02_promethee_psrd_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_02_promethee_psrd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Promethee, GAIA and P-SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Different MCDM methods rank the same alternatives differently. SRD with the mean-rank (Borda) reference measures how far each method is from the consensus of all; the CRRN test shows whether a method is better than random, and the transposed problem (methods as objects, alternatives as columns, row maximum as reference) ranks the alternatives by how consistently they are on top. The SRD consensus of eight MCDM methods was also used by Lourenço and Lebensztajn (2018).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_03_mcda_consensus_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_03_mcda_consensus`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which MCDM method agrees with the consensus?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With many objectives almost every alternative is Pareto optimal. Abonyi, Ipkovich, Dörgő and Héberger (2023) aggregate the objectives by non-negative matrix factorization --- whose non-negative loadings never mix conflicting objectives --- and rank the alternatives by the layers of non-dominated sorting of the NMF scores. SRD with the row-maximum reference removes the objectives that rank the alternatives randomly or reversely. PCA, by contrast, mixes negatively correlated objectives into the same component.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_04_nmf_srd_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_04_nmf_srd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Many-objective ranking with NMF and SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A multi-objective optimizer returns a Pareto set; the decision maker has to choose one solution. Following Lourenço and Lebensztajn (2018), the Pareto solutions are scored by several MCDM methods, SRD compares the methods with their consensus, and the transposed SRD problem points to the solution that is consistently at the top.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_05_post_pareto_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_05_post_pareto`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Post-Pareto analysis with SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With more than two hundred MCDM methods and countless weighting schemes, a desired ranking can almost always be produced by some method. Héberger (2026) proposed a standard instead: a consensus of seven complementary methods --- SRD, DnE and DnM against a gold standard; the generalized pair-correlation method with the conditional exact test (CEpW) and with Williams&#x27; t test (WtpW); the heatmap of SRD values with every alternative as the benchmark once (HM); and a benchmark-agnostic power-eigenvector ranking (DRAPE, here the power-weakness ratio). Mean ranks give the consensus, standard deviations the disagreement; Wilcoxon and Friedman tests decide what is significant.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_06_fair_comparison_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_06_fair_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A fair comparison: consensus of complementary methods</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Weighted MCDM methods depend on the weights, and &quot;objective&quot; weighting schemes (entropy, standard deviation, CRITIC...) disagree with each other, so choosing one of them is a subjective step again. SRD needs no weights, yet it can supply weights that are present in the data (Gere, Szakál and Héberger, 2022): the columns are grouped by their SRD values and the groups get reversed-rank weights (3/6, 2/6, 1/6 for three groups), which then define a weighted reference. This example uses simulated grades of 24 teams (rows) by 14 experts (columns) of different reliability, with the row maximum --- the hypothetical best expert --- as the first gold standard.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_07_data_driven_weights_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_07_data_driven_weights`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Weights taken from the data</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The CWTS Leiden Ranking 2020 describes 1176 universities with bibliometric indicators of scientific impact, collaboration, open access publishing and gender diversity (period 2015-2018). Abonyi, Ipkovich, Dörgő and Héberger (2023) used it to show how SRD and non-negative matrix factorization select and validate the objectives of a many-objective ranking. Here SRD answers two questions: which size-independent indicators order the universities like the consensus of all indicators, and does fractional counting of co-authored publications make the impact indicators agree better?">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_decision/images/thumb/sphx_glr_plot_08_leiden_ranking_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_decision/plot_08_leiden_ranking`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A worked example: the indicators of the CWTS Leiden Ranking</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/04_decision/plot_01_usrd_emissions
+   /auto_examples/04_decision/plot_02_promethee_psrd
+   /auto_examples/04_decision/plot_03_mcda_consensus
+   /auto_examples/04_decision/plot_04_nmf_srd
+   /auto_examples/04_decision/plot_05_post_pareto
+   /auto_examples/04_decision/plot_06_fair_comparison
+   /auto_examples/04_decision/plot_07_data_driven_weights
+   /auto_examples/04_decision/plot_08_leiden_ranking
+
