@@ -5,17 +5,17 @@ reference ranks. Replacing the footrule by another distance between rankings
 gives a family of SRD-like measures, all usable with :func:`srdkit.srd`
 (``distance=...``), :func:`srdkit.pairwise_srd` and :func:`srdkit.crrn`:
 
-==============  =======================================================  ======================
-name            definition                                                maximum
-==============  =======================================================  ======================
-``footrule``    :math:`\sum_i |r_i-q_i|` (SRD)                             :math:`\lfloor n^2/2\rfloor`
-``spearman``    :math:`\sum_i (r_i-q_i)^2`                                 :math:`n(n^2-1)/3`
-``kendall``     discordant pairs (+1/2 per pair tied in one ranking only)  :math:`n(n-1)/2`
-``cayley``      minimum number of transpositions, :math:`n-\#\text{cycles}`  :math:`n-1`
-``ulam``        :math:`n-` longest increasing subsequence                  :math:`n-1`
-``hamming``     number of objects with different ranks                     :math:`n`
-``chebyshev``   :math:`\max_i |r_i-q_i|`                                   :math:`n-1`
-==============  =======================================================  ======================
+==============  ===========================================================  ============================
+name            definition                                                   maximum
+==============  ===========================================================  ============================
+``footrule``    :math:`\sum_i |r_i-q_i|` (SRD)                                :math:`\lfloor n^2/2\rfloor`
+``spearman``    :math:`\sum_i (r_i-q_i)^2`                                    :math:`n(n^2-1)/3`
+``kendall``     discordant pairs (+1/2 per pair tied in one ranking only)     :math:`n(n-1)/2`
+``cayley``      minimum number of transpositions, :math:`n-\#\text{cycles}`   :math:`n-1`
+``ulam``        :math:`n-` longest increasing subsequence                     :math:`n-1`
+``hamming``     number of objects with different ranks                        :math:`n`
+``chebyshev``   :math:`\max_i |r_i-q_i|`                                      :math:`n-1`
+==============  ===========================================================  ============================
 
 Comparisons of SRD with Kendall's and Spearman's coefficients are reported by
 Héberger and Škrbić (2012) and Sipos et al. (2018); the latter also combine the

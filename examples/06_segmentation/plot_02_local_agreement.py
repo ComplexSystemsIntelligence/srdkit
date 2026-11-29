@@ -4,7 +4,7 @@ Where does a method fail? Range-dependent agreement
 
 A method may follow the reference for small values and fail for large ones
 (saturation of a sensor, a calibration valid only in a range). Sorting the
-objects by the reference turns the contributions |r - q| into a signal; its
+objects by the reference turns the contributions ``|r - q|`` into a signal; its
 optimal piecewise-constant segmentation and the sliding-window SRD show where in
 the range a method departs from the reference.
 """
