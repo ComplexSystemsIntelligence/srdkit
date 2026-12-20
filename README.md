@@ -19,6 +19,8 @@ and cross-validation. SRD needs no weights, and the classical multicriteria
 decision-making (MCDM) methods offer no such validation of their rankings
 (Héberger, [Anal. Chim. Acta 1381: 344649, 2026](https://doi.org/10.1016/j.aca.2025.344649)).
 
+How does srdkit compare with other packages for sum of ranking differences? See [choosing a package](https://complexsystemsintelligence.github.io/srdkit/choosing.html).
+
 The package implements the published SRD methods — of Héberger and co-workers,
 of the authors' group and of others — and adds new ones.
 

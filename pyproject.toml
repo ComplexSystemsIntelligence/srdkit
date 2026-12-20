@@ -60,6 +60,10 @@ Repository = "https://github.com/ComplexSystemsIntelligence/srdkit"
 Issues = "https://github.com/ComplexSystemsIntelligence/srdkit/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/srdkit/blob/main/CHANGELOG.md"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/srdkit/srdkit-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/srdkit/book/"
+Citation = "https://complexsystemsintelligence.github.io/srdkit/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.24650550"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/srdkit/choosing.html"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/srdkit"]

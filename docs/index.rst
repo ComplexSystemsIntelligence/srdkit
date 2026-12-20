@@ -110,5 +110,6 @@ Quick start
    api/index
    book
    software
+   choosing
    citing
    changelog
