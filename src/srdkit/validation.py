@@ -34,8 +34,7 @@ from scipy import stats
 
 from ._utils import as_frame, as_rng, srd_max
 from .core import SRDResult, srd
-from .distribution import PERCENTILES, SRDDistribution, null_distribution
-from .ranking import tie_blocks
+from .distribution import PERCENTILES, Ranks, SRDDistribution, null_distribution
 
 VERDICTS = ("similar", "random", "reversed")
 
@@ -109,19 +108,21 @@ def crrn(result, reference="mean", method: str = "auto", alpha: float = 0.05, pe
         result = srd(result, reference=reference, **srd_kwargs)
     if result.distance != "footrule" or result.meta.get("soft_sigma") is not None:
         per_column = False
+    soft = result.meta.get("soft_sigma") is not None  # soft ranks: only the tie pattern is used
     q = result.reference_ranks
     n = result.n
     qd = q if q.ndim == 1 else q[:, 0]
-    display = null_distribution(None, qd, n, method=method, distance=result.distance, n_sim=n_sim, random_state=random_state)
+    display = null_distribution(None, qd if soft else Ranks(qd), n, method=method, distance=result.distance,
+                                n_sim=n_sim, random_state=random_state)
     dists, rows = {}, []
     cache: dict = {}
     for j, c in enumerate(result.columns):
         if per_column:
             xr = result.ranks[c].to_numpy()
             qj = q if q.ndim == 1 else q[:, j]
-            key = (tuple(tie_blocks(xr)), tuple(tie_blocks(qj)))
+            key = (tuple(np.sort(xr)), tuple(np.sort(qj)))
             if key not in cache:
-                cache[key] = null_distribution(xr, qj, n, method=method, n_sim=n_sim, random_state=random_state)
+                cache[key] = null_distribution(Ranks(xr), Ranks(qj), n, method=method, n_sim=n_sim, random_state=random_state)
             d = cache[key]
         else:
             d = display

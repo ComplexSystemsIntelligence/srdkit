@@ -253,12 +253,31 @@ class NormalSRD(SRDDistribution):
 
 
 # --------------------------------------------------------------------------- exact DP
+class Ranks(np.ndarray):
+    """Rank vector whose values enter the null distribution as they stand.
+
+    A plain array passed to :func:`null_distribution` only defines a tie pattern, which is
+    turned into average ranks. Ranks of another ``ties`` rule (``"min"``, ``"max"``,
+    ``"dense"``) have to be wrapped in this class.
+
+    >>> null_distribution([1, 1, 3], [1, 2, 3]).values.tolist()
+    [1.0, 3.0, 4.0]
+    >>> null_distribution(Ranks([1, 1, 3]), Ranks([1, 2, 3])).values.tolist()
+    [1.0, 3.0, 5.0]
+    """
+
+    def __new__(cls, a):
+        return np.asarray(a, dtype=float).view(cls)
+
+
 def _as_multiset(spec, n: int | None = None) -> np.ndarray:
     """Mid-rank multiset from a rank vector, a value vector or ``None`` (no ties)."""
     if spec is None:
         if n is None:
             raise ValueError("n is required when no rank vector is given")
         return np.arange(1, n + 1, dtype=float)
+    if isinstance(spec, Ranks):
+        return np.sort(np.asarray(spec, dtype=float))
     return midranks_from_blocks(tie_blocks(spec))
 
 
@@ -293,7 +312,8 @@ def footrule_null_exact(x=None, y=None, n: int | None = None, exact: bool = Fals
     mxs = {int(c): int(k) for c, k in zip(*np.unique(cx, return_counts=True))}
     mys = {int(c): int(k) for c, k in zip(*np.unique(cy, return_counts=True))}
     dtype = object if exact else float
-    Hmax = n * n + 2  # half-unit distances never exceed n^2
+    # at most n open partners in any gap; for mid-ranks the total never exceeds n^2
+    Hmax = max(n * n, n * int(coords[-1] - coords[0])) + 2
     P = np.zeros((n + 1, Hmax), dtype=dtype)
     Q = np.zeros((n + 1, Hmax), dtype=dtype)
     if exact:
@@ -413,9 +433,8 @@ def footrule_null_moments(x=None, y=None, n: int | None = None) -> tuple[float, 
 
 def footrule_null_normal(x=None, y=None, n: int | None = None) -> NormalSRD:
     """Normal approximation with exact moments for the given tie patterns."""
-    xs = _as_multiset(x, n)
-    m, v = footrule_null_moments(xs, y, xs.size)
-    nn = xs.size
+    nn = _as_multiset(x, n).size
+    m, v = footrule_null_moments(x, y, nn)
     return NormalSRD(values=np.array([m]), probs=np.array([1.0]), n=nn, scale=srd_max(nn), kind="normal",
                      mu=m, sigma=math.sqrt(max(v, 1e-300)))
 
@@ -559,6 +578,9 @@ def distance_null_monte_carlo(distance, r, q, n_sim: int = 20_000, random_state=
 def null_distribution(x=None, y=None, n: int | None = None, method: str = "auto", distance: str = "footrule",
                       n_sim: int = 100_000, random_state=None, max_exact: int = 200) -> SRDDistribution:
     """Null distribution of SRD (or of another rank distance) for the given tie patterns.
+
+    ``x`` and ``y`` define tie patterns with average ranks; wrap them in
+    :class:`srdkit.distribution.Ranks` to use the rank values of another tie rule.
 
     ``method``: ``"exact"`` (dynamic programme), ``"enumerate"`` (brute force,
     ``n <= 10``), ``"monte-carlo"``, ``"normal"`` (exact moments) or ``"auto"``
