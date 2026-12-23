@@ -88,7 +88,7 @@ def similarity_groups(X, alpha: float = 0.05, ties: str = "average") -> pd.DataF
     distribution of the pair's tie patterns decides. Returns the boolean matrix of
     significantly similar pairs.
     """
-    from .distribution import null_distribution
+    from .distribution import Ranks, null_distribution
     from .ranking import rank_matrix
 
     df = as_frame(X)
@@ -97,13 +97,11 @@ def similarity_groups(X, alpha: float = 0.05, ties: str = "average") -> pd.DataF
     n = df.shape[0]
     S = pd.DataFrame(False, index=cols, columns=cols)
     cache = {}
-    from .ranking import tie_blocks
-
     for i, a in enumerate(cols):
         for b in cols[i + 1:]:
-            key = (tuple(tie_blocks(R[a])), tuple(tie_blocks(R[b])))
+            key = (tuple(np.sort(R[a])), tuple(np.sort(R[b])))
             if key not in cache:
-                cache[key] = null_distribution(R[a].to_numpy(), R[b].to_numpy(), n)
+                cache[key] = null_distribution(Ranks(R[a]), Ranks(R[b]), n)
             d = float(np.abs(R[a] - R[b]).sum())
             sig = cache[key].cdf(d) <= alpha
             S.loc[a, b] = S.loc[b, a] = bool(sig)

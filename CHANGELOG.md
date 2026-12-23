@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.2 (2026-12-23)
+
+**Fixed**
+
+- `crrn` and `similarity_groups` used the null distribution of average ranks for
+  every tie rule. With `ties="min"`, `"max"` or `"dense"` the permuted ranks are
+  now the actual ones, for the exact, enumerated, Monte Carlo and normal null
+  distributions, and the p-values equal the enumeration of all permutations.
+- The distance buffer of the exact dynamic programme is large enough for dense ranks.
+
+**Added**
+
+- `srdkit.distribution.Ranks` marks a vector whose rank values, not only its tie
+  pattern, enter `null_distribution`.
+
+**Results that may change:** p-values and verdicts of `crrn`, and
+`similarity_groups`, for tied data with `ties` other than `"average"`. The default
+`ties="average"` and every number of the book and the gallery are unchanged.
+
 ## 1.1 (2026-11-29)
 
 Revisions after the review of Károly Héberger.
