@@ -56,7 +56,7 @@ error, a correlation coefficient, an accuracy — and therefore on its assumptio
 common scale, normally distributed errors, the absence of outliers, and a single
 aspect of quality. Different merits often disagree, and many practical comparisons
 involve solutions that are not even on the same scale (a score and a rank, a
-concentration and an absorbance). Héberger [<a id="x3-6001"></a><a href="bibliography.html#cite.0@heberger:2010:srd">1</a>] proposed to compare the
+concentration and an absorbance). Héberger [<a id="x3-6001"></a><a href="#cite.0@heberger:2010:srd">1</a>] proposed to compare the
 solutions through the <span class="ec-lmri-10x-x-109">order </span>they impose on the objects instead. Ranks are
                                                                      
 
@@ -69,7 +69,7 @@ materials, certified values, measured activities, the outcome of a tournament �
 they are the natural reference. When they are not, the reference is fused from the
 data: the row average, if the solutions err randomly around the truth; the row
 median, if some of them are outliers; the row minimum for errors and the row
-maximum for accuracies [<a id="x3-6002"></a><a href="bibliography.html#cite.0@heberger:2010:srd">1</a>, <a id="x3-6003"></a><a href="bibliography.html#cite.0@heberger:2019:anova">4</a>]. The sum of ranking differences of solution
+maximum for accuracies [<a id="x3-6002"></a><a href="#cite.0@heberger:2010:srd">1</a>, <a id="x3-6003"></a><a href="#cite.0@heberger:2019:anova">4</a>]. The sum of ranking differences of solution
 <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> is
 then simply the city-block distance between its ranks and the ranks of the
 reference, </p><table class="equation"><tr><td>
@@ -89,7 +89,7 @@ zero means identical rankings, and the reversed ranking gives the maximum
 </p><!-- l. 18 --><p class="indent">   The value alone is not the end of the analysis. A value is informative only if it
 is smaller than what a random ranking would produce, and two values are
 different only if the difference survives a perturbation of the data. The SRD
-procedure therefore contains two validation steps [<a id="x3-6005"></a><a href="bibliography.html#cite.0@kollarhunek:2013:ties">2</a>, <a id="x3-6006"></a><a href="bibliography.html#cite.0@heberger:2011:crrn">15</a>]: the <span class="ec-lmri-10x-x-109">comparison of ranks
+procedure therefore contains two validation steps [<a id="x3-6005"></a><a href="#cite.0@kollarhunek:2013:ties">2</a>, <a id="x3-6006"></a><a href="#cite.0@heberger:2011:crrn">15</a>]: the <span class="ec-lmri-10x-x-109">comparison of ranks
 with random numbers </span>(CRRN), a randomization test, and <span class="ec-lmri-10x-x-109">cross-validation</span>, which
 repeats the analysis on subsets of the objects and lets paired tests decide whether
 two solutions differ.
@@ -139,80 +139,79 @@ XX19), the dotted line its median.</span> </span></figcaption><!-- tex4ht:label?
 <span class="label"><a id="x3-7014r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ax</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= viz.plot_srd(res, val)</span></span>
    </pre>
 <h3 class="sectionHead"><span class="titlemark">1.3   </span> <a id="x3-80001.3"></a>A short history of SRD</h3>
-<!-- l. 33 --><p class="noindent">SRD first appeared in analytical chemistry [<a id="x3-8001"></a><a href="bibliography.html#cite.0@heberger:2010:srd">1</a>], where comparing methods
+<!-- l. 33 --><p class="noindent">SRD first appeared in analytical chemistry [<a id="x3-8001"></a><a href="#cite.0@heberger:2010:srd">1</a>], where comparing methods
 via a reference is natural. The original paper defined the statistic, the
 data-fusion rules for the reference and the SRD plot. Héberger and
-Kollár-Hunek [<a id="x3-8002"></a><a href="bibliography.html#cite.0@heberger:2011:crrn">15</a>] worked out the randomization test: they obtained the
+Kollár-Hunek [<a id="x3-8002"></a><a href="#cite.0@heberger:2011:crrn">15</a>] worked out the randomization test: they obtained the
 distribution of SRD for random rankings by enumeration and simulation
 with random numbers for small numbers of objects and showed that
 it is approximately normal for larger ones (from about 13 objects on).
-Kollár-Hunek and Héberger [<a id="x3-8003"></a><a href="bibliography.html#cite.0@kollarhunek:2013:ties">2</a>] extended the procedure to repeated
+Kollár-Hunek and Héberger [<a id="x3-8003"></a><a href="#cite.0@kollarhunek:2013:ties">2</a>] extended the procedure to repeated
 observations and ties by fractional (mid-)ranks and introduced cross-validation,
 typically sevenfold, with Wilcoxon’s matched-pairs test. Héberger and
 Škrbić compared SRD with Kendall’s and Spearman’s rank correlations
-and found it slightly stricter [<a id="x3-8004"></a><a href="bibliography.html#cite.0@heberger:2012:qsrr">16</a>]; Sipos et al. found SRD and Kendall’s
+and found it slightly stricter [<a id="x3-8004"></a><a href="#cite.0@heberger:2012:qsrr">16</a>]; Sipos et al. found SRD and Kendall’s
 <!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>τ</mi></math>
 nearly equivalent and proposed a combination with the Cayley distance
-[<a id="x3-8005"></a><a href="bibliography.html#cite.0@sipos:2018:cayley">17</a>].
-</p><!-- l. 35 --><p class="indent">   The combination of SRD with variance analysis [<a id="x3-8006"></a><a href="bibliography.html#cite.0@heberger:2019:anova">4</a>, <a id="x3-8007"></a><a href="bibliography.html#cite.0@racz:2015:qsar">18</a>, <a id="x3-8008"></a><a href="bibliography.html#cite.0@racz:2019:ml">19</a>] turned cross-validated
+[<a id="x3-8005"></a><a href="#cite.0@sipos:2018:cayley">17</a>].
+</p><!-- l. 35 --><p class="indent">   The combination of SRD with variance analysis [<a id="x3-8006"></a><a href="#cite.0@heberger:2019:anova">4</a>, <a id="x3-8007"></a><a href="#cite.0@racz:2015:qsar">18</a>, <a id="x3-8008"></a><a href="#cite.0@racz:2019:ml">19</a>] turned cross-validated
 SRD values into the response of factorial designs: modelling method
 <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> performance metric
 <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> data split, or
 validation variant <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math>
 number of folds <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math>
-compared method. Gere et al. [<a id="x3-8009"></a><a href="bibliography.html#cite.0@gere:2021:foodchem">20</a>] presented SRD as a general multicriteria
+compared method. Gere et al. [<a id="x3-8009"></a><a href="#cite.0@gere:2021:foodchem">20</a>] presented SRD as a general multicriteria
                                                                      
 
                                                                      
-decision-making tool for food science, Kalivas, Héberger and Andries [<a id="x3-8010"></a><a href="bibliography.html#cite.0@kalivas:2015:merits">10</a>] used
+decision-making tool for food science, Kalivas, Héberger and Andries [<a id="x3-8010"></a><a href="#cite.0@kalivas:2015:merits">10</a>] used
 it to fuse calibration merits for tuning-parameter selection, and the Kalivas group
-applied the same idea to consensus outlier detection [<a id="x3-8011"></a><a href="bibliography.html#cite.0@brownfield:2017:outliers">11</a>] and to self-optimized
-one-class classification combined with ROC curves [<a id="x3-8012"></a><a href="bibliography.html#cite.0@lemos:2020:oneclass">12</a>]. Lourenço and
-Lebensztajn [<a id="x3-8013"></a><a href="bibliography.html#cite.0@lourenco:2018:postpareto">13</a>] used SRD to reach a consensus of eight MCDM methods in
-post-Pareto analysis, and Sziklai and Héberger [<a id="x3-8014"></a><a href="bibliography.html#cite.0@sziklai:2020:apportionment">21</a>] compared apportionment
+applied the same idea to consensus outlier detection [<a id="x3-8011"></a><a href="#cite.0@brownfield:2017:outliers">11</a>] and to self-optimized
+one-class classification combined with ROC curves [<a id="x3-8012"></a><a href="#cite.0@lemos:2020:oneclass">12</a>]. Lourenço and
+Lebensztajn [<a id="x3-8013"></a><a href="#cite.0@lourenco:2018:postpareto">13</a>] used SRD to reach a consensus of eight MCDM methods in
+post-Pareto analysis, and Sziklai and Héberger [<a id="x3-8014"></a><a href="#cite.0@sziklai:2020:apportionment">21</a>] compared apportionment
 and districting methods with it.
 </p><!-- l. 37 --><p class="indent">   Our group extended SRD in four directions. Ipkovich, Héberger and Abonyi
-[<a id="x3-8015"></a><a href="bibliography.html#cite.0@ipkovich:2021:parcoord">9</a>] used it to order the axes of parallel-coordinate plots, introducing the deviation
+[<a id="x3-8015"></a><a href="#cite.0@ipkovich:2021:parcoord">9</a>] used it to order the axes of parallel-coordinate plots, introducing the deviation
 angle of two variables seen from the reference. Abonyi, Czvetkó, Kosztyán
-and Héberger [<a id="x3-8016"></a><a href="bibliography.html#cite.0@abonyi:2022:promethee">7</a>] showed that SRD is a special case of the Promethee
+and Héberger [<a id="x3-8016"></a><a href="#cite.0@abonyi:2022:promethee">7</a>] showed that SRD is a special case of the Promethee
 method and proposed P-SRD together with factor-analytic and sparse-PCA
 improvements of the GAIA plane; SRD and Promethee were also combined in
-the Industry 4.0 readiness model of Czvetkó, Honti and Abonyi [<a id="x3-8017"></a><a href="bibliography.html#cite.0@czvetko:2021:i40">22</a>].
-Abonyi, Ipkovich, Dörgő and Héberger [<a id="x3-8018"></a><a href="bibliography.html#cite.0@abonyi:2023:nmf">8</a>] combined non-negative
+the Industry 4.0 readiness model of Czvetkó, Honti and Abonyi [<a id="x3-8017"></a><a href="#cite.0@czvetko:2021:i40">22</a>].
+Abonyi, Ipkovich, Dörgő and Héberger [<a id="x3-8018"></a><a href="#cite.0@abonyi:2023:nmf">8</a>] combined non-negative
 matrix factorization with SRD for many-objective ranking, and Ipkovich,
-Héberger, Sebestyén and Abonyi [<a id="x3-8019"></a><a href="bibliography.html#cite.0@ipkovich:2024:usrd">6</a>] generalized SRD to utility functions
+Héberger, Sebestyén and Abonyi [<a id="x3-8019"></a><a href="#cite.0@ipkovich:2024:usrd">6</a>] generalized SRD to utility functions
 (uSRD).
 </p><!-- l. 39 --><p class="indent">   The most recent developments concern validation and software. Sziklai,
-Baranyi and Héberger [<a id="x3-8020"></a><a href="bibliography.html#cite.0@sziklai:2025:cv">3</a>] compared eighteen variants of cross-validation
+Baranyi and Héberger [<a id="x3-8020"></a><a href="#cite.0@sziklai:2025:cv">3</a>] compared eighteen variants of cross-validation
 tests in ranking environments and found Wilcoxon’s test with eight
 folds the most effective overall, while the Dietterich and Alpaydin
 <!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>2</mn></mrow></math> tests
-excel at avoiding false positives. Héberger [<a id="x3-8021"></a><a href="bibliography.html#cite.0@heberger:2026:dne">5</a>] extended SRD to the non-ranking
+excel at avoiding false positives. Héberger [<a id="x3-8021"></a><a href="#cite.0@heberger:2026:dne">5</a>] extended SRD to the non-ranking
 environment with two value-based measures, DnE and DnM, which keep the
 randomization test and the cross-validation of SRD but discriminate more finely:
 SRD is conservative, it cannot separate solutions with equal SRD values and it
 breaks down when the gold standard cannot be ranked. In the same work
 he compared SRD with the classical MCDM methods and found none
 that discriminates from random rankings or tests the differences of its
-rankings statistically — SRD does both. Building on this, Héberger [<a id="x3-8022"></a><a href="bibliography.html#cite.0@heberger:2026:dma">23</a>]
+rankings statistically — SRD does both. Building on this, Héberger [<a id="x3-8022"></a><a href="#cite.0@heberger:2026:dma">23</a>]
 proposed a standard for multicriteria decision making: a consensus of
 seven complementary, statistically tested methods instead of the choice of
 one of the more than two hundred MCDM methods, whose weighting
 schemes can produce almost any desired ranking. Earlier, Gere, Szakál and
-Héberger [<a id="x3-8023"></a><a href="bibliography.html#cite.0@gere:2022:nfl">24</a>] had shown that SRD can supply weights that are present in
-the data. The rSRD package [<a id="x3-8024"></a><a href="bibliography.html#cite.0@sziklai:2026:rsrd">14</a>] made the procedure available in R;
+Héberger [<a id="x3-8023"></a><a href="#cite.0@gere:2022:nfl">24</a>] had shown that SRD can supply weights that are present in
+the data. The rSRD package [<a id="x3-8024"></a><a href="#cite.0@sziklai:2026:rsrd">14</a>] made the procedure available in R;
 before it, the procedure was available as an Excel macro, as MATLAB
 code by Kalivas, as a Shiny application by Gere, and as a Python script
                                                                      
 
                                                                      
-by Bajusz [<a id="x3-8025"></a><a href="bibliography.html#cite.0@bajusz:srdpy">25</a>], as surveyed in [<a href="bibliography.html#cite.0@sziklai:2026:rsrd">14</a>]. An OpenAlex query for the phrase
+by Bajusz [<a id="x3-8025"></a><a href="#cite.0@bajusz:srdpy">25</a>], as surveyed in [<a href="#cite.0@sziklai:2026:rsrd">14</a>]. An OpenAlex query for the phrase
 “sum of ranking differences” returned about 490 works in November
 2026.
 </p><!-- l. 41 --><p class="indent">   Table <a href="#x3-8026r1">1.1</a> maps these contributions to the functions of <span class="ec-lmtt-10x-x-109">srdkit</span>.
 </p><!-- l. 44 --><p class="indent">
-<a id="x3-8026r1"></a>
-</p> <!-- l. 45 --><div class="longtable"> <table class="longtable" id="TBL-2"><caption class="longtable">
+<a id="x3-8026r1"></a></p> <!-- l. 45 --><div class="longtable"> <table class="longtable" id="TBL-2"><caption class="longtable">
 <!-- l. 45 --><p class="noindent"><span class="id"><span class="ec-lmr-10">Table 1.1: </span></span><span class="content"><span class="ec-lmr-10">Published
 SRD
 methods
@@ -220,11 +219,13 @@ and
 their
 implementation
 in
-</span><span class="ec-lmtt-10">srdkit</span><span class="ec-lmr-10">.</span></span></p></caption><colgroup id="TBL-2-1g"><col id="TBL-2-1"/><col id="TBL-2-2"/><col id="TBL-2-3"/></colgroup><tr id="TBL-2-2-"><td class="td01" colspan="3" id="TBL-2-2-1" style="text-align:left;"></td></tr><tr id="TBL-2-3-"><td class="td01" id="TBL-2-3-1" style="text-align:left;">
+</span><span class="ec-lmtt-10">srdkit</span><span class="ec-lmr-10">.</span></span></p></caption><colgroup id="TBL-2-1g"><col id="TBL-2-1"/><col id="TBL-2-2"/><col id="TBL-2-3"/></colgroup><tr id="TBL-2-2-"><td class="td01" id="TBL-2-2-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-2-3-"><td class="td01" id="TBL-2-3-1" style="text-align:left;">
 <!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">Method</span> </p></td><td class="td11" id="TBL-2-3-2" style="text-align:left;">
 <!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">Source</span> </p></td><td class="td10" id="TBL-2-3-3" style="text-align:left;">
 <!-- l. 47 --><p class="noindent"><span class="ec-lmtt-10">srdkit</span> </p></td>
-</tr><tr id="TBL-2-4-"><td class="td01" colspan="3" id="TBL-2-4-1" style="text-align:left;"></td></tr><tr id="TBL-2-5-"><td class="td01" id="TBL-2-5-1" style="text-align:left;">
+</tr><tr id="TBL-2-4-"><td class="td01" id="TBL-2-4-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-2-5-"><td class="td01" id="TBL-2-5-1" style="text-align:left;">
 <!-- l. 47 --><p class="noindent"> </p></td>
 </tr><tr id="TBL-2-6-"><td class="td01" id="TBL-2-6-1" style="text-align:left;"> </td><td class="td11" id="TBL-2-6-2" style="text-align:left;"> </td><td class="td10" id="TBL-2-6-3" style="text-align:left;">
 </td></tr>
@@ -236,7 +237,7 @@ SRD
 plot</span> </p></td><td class="td11" id="TBL-2-15-2" style="text-align:left;">
 <!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">Héberger
   2010
-  [</span><a id="x3-8027"></a><a href="bibliography.html#cite.0@heberger:2010:srd"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-15-3" style="text-align:left;">
+  [</span><a id="x3-8027"></a><a href="#cite.0@heberger:2010:srd"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-15-3" style="text-align:left;">
 <!-- l. 50 --><p class="noindent"><span class="ec-lmtt-10">srd</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">make_reference</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">viz.plot_srd</span> </p></td>
@@ -248,7 +249,7 @@ test</span> </p></td><td class="td11" id="TBL-2-16-2" style="text-align:left;">
   and
   Kollár-Hunek
   2011
-  [</span><a id="x3-8028"></a><a href="bibliography.html#cite.0@heberger:2011:crrn"><span class="ec-lmr-10">15</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-16-3" style="text-align:left;">
+  [</span><a id="x3-8028"></a><a href="#cite.0@heberger:2011:crrn"><span class="ec-lmr-10">15</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-16-3" style="text-align:left;">
 <!-- l. 51 --><p class="noindent"><span class="ec-lmtt-10">crrn</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">null_distribution</span> </p></td>
 </tr><tr id="TBL-2-17-"><td class="td01" id="TBL-2-17-1" style="text-align:left;">
@@ -262,7 +263,7 @@ test</span> </p></td><td class="td11" id="TBL-2-17-2" style="text-align:left;">
   and
   Héberger
   2013
-  [</span><a id="x3-8029"></a><a href="bibliography.html#cite.0@kollarhunek:2013:ties"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-17-3" style="text-align:left;">
+  [</span><a id="x3-8029"></a><a href="#cite.0@kollarhunek:2013:ties"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-17-3" style="text-align:left;">
 <!-- l. 52 --><p class="noindent"><span class="ec-lmtt-10">rank_matrix</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">cross_validate</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">CVResult.test</span> </p></td>
@@ -274,13 +275,13 @@ variants</span> </p></td><td class="td11" id="TBL-2-18-2" style="text-align:left
   et
   al. 2015,
   2019
-  [</span><a id="x3-8030"></a><a href="bibliography.html#cite.0@racz:2015:qsar"><span class="ec-lmr-10">18</span></a><span class="ec-lmr-10">,</span>
-<a id="x3-8031"></a><a href="bibliography.html#cite.0@racz:2019:ml"><span class="ec-lmr-10">19</span></a><span class="ec-lmr-10">];
+  [</span><a id="x3-8030"></a><a href="#cite.0@racz:2015:qsar"><span class="ec-lmr-10">18</span></a><span class="ec-lmr-10">,</span>
+<a id="x3-8031"></a><a href="#cite.0@racz:2019:ml"><span class="ec-lmr-10">19</span></a><span class="ec-lmr-10">];
   Héberger
   and
   Kollár-Hunek
   2019
-  [</span><a id="x3-8032"></a><a href="bibliography.html#cite.0@heberger:2019:anova"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-18-3" style="text-align:left;">
+  [</span><a id="x3-8032"></a><a href="#cite.0@heberger:2019:anova"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-18-3" style="text-align:left;">
 <!-- l. 53 --><p class="noindent"><span class="ec-lmtt-10">srd_anova</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">anova.multilevel_cv</span> </p> </td>
 </tr><tr id="TBL-2-19-"><td class="td01" id="TBL-2-19-1" style="text-align:left;">
@@ -291,7 +292,7 @@ fusion</span> </p></td><td class="td11" id="TBL-2-19-2" style="text-align:left;"
   and
   Andries
   2015
-  [</span><a id="x3-8033"></a><a href="bibliography.html#cite.0@kalivas:2015:merits"><span class="ec-lmr-10">10</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-19-3" style="text-align:left;">
+  [</span><a id="x3-8033"></a><a href="#cite.0@kalivas:2015:merits"><span class="ec-lmr-10">10</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-19-3" style="text-align:left;">
 <!-- l. 54 --><p class="noindent"><span class="ec-lmtt-10">merit_fusion</span> </p></td>
 </tr><tr id="TBL-2-20-"><td class="td01" id="TBL-2-20-1" style="text-align:left;">
 <!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">SRD
@@ -301,7 +302,7 @@ GPCM</span> </p></td><td class="td11" id="TBL-2-20-2" style="text-align:left;">
   and
   Héberger
   2015
-  [</span><a id="x3-8034"></a><a href="bibliography.html#cite.0@andric:2015:lipophilicity"><span class="ec-lmr-10">26</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-20-3" style="text-align:left;">
+  [</span><a id="x3-8034"></a><a href="#cite.0@andric:2015:lipophilicity"><span class="ec-lmr-10">26</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-20-3" style="text-align:left;">
 <!-- l. 55 --><p class="noindent"><span class="ec-lmtt-10">gpcm_ranking</span> </p></td>
 </tr><tr id="TBL-2-21-"><td class="td01" id="TBL-2-21-1" style="text-align:left;">
 <!-- l. 56 --><p class="noindent"><span class="ec-lmr-10">Consensus
@@ -311,7 +312,7 @@ detection</span> </p></td><td class="td11" id="TBL-2-21-2" style="text-align:lef
   and
   Kalivas
   2017
-  [</span><a id="x3-8035"></a><a href="bibliography.html#cite.0@brownfield:2017:outliers"><span class="ec-lmr-10">11</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-21-3" style="text-align:left;">
+  [</span><a id="x3-8035"></a><a href="#cite.0@brownfield:2017:outliers"><span class="ec-lmr-10">11</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-21-3" style="text-align:left;">
 <!-- l. 56 --><p class="noindent"><span class="ec-lmtt-10">consensus_outliers</span> </p></td>
 </tr><tr id="TBL-2-22-"><td class="td01" id="TBL-2-22-1" style="text-align:left;">
 <!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Inversion
@@ -323,7 +324,7 @@ method
 discrimination</span> </p></td><td class="td11" id="TBL-2-22-2" style="text-align:left;">
 <!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Koziol
   2013
-  [</span><a id="x3-8036"></a><a href="bibliography.html#cite.0@koziol:2013:inversion"><span class="ec-lmr-10">27</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-22-3" style="text-align:left;">
+  [</span><a id="x3-8036"></a><a href="#cite.0@koziol:2013:inversion"><span class="ec-lmr-10">27</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-22-3" style="text-align:left;">
 <!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10">distance="kendall"</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">kendall_null_exact</span> </p></td>
 </tr><tr id="TBL-2-23-"><td class="td01" id="TBL-2-23-1" style="text-align:left;">
@@ -332,7 +333,7 @@ combination</span> </p></td><td class="td11" id="TBL-2-23-2" style="text-align:l
 <!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Sipos
   et
   al. 2018
-  [</span><a id="x3-8037"></a><a href="bibliography.html#cite.0@sipos:2018:cayley"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-23-3" style="text-align:left;">
+  [</span><a id="x3-8037"></a><a href="#cite.0@sipos:2018:cayley"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-23-3" style="text-align:left;">
 <!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10">distances.cayley_footrule</span> </p> </td>
 </tr><tr id="TBL-2-24-"><td class="td01" id="TBL-2-24-1" style="text-align:left;">
 <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Post-Pareto
@@ -341,7 +342,7 @@ analysis</span> </p></td><td class="td11" id="TBL-2-24-2" style="text-align:left
   and
   Lebensztajn
   2018
-  [</span><a id="x3-8038"></a><a href="bibliography.html#cite.0@lourenco:2018:postpareto"><span class="ec-lmr-10">13</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-24-3" style="text-align:left;">
+  [</span><a id="x3-8038"></a><a href="#cite.0@lourenco:2018:postpareto"><span class="ec-lmr-10">13</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-24-3" style="text-align:left;">
 <!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10">post_pareto_srd</span> </p></td>
 </tr><tr id="TBL-2-25-"><td class="td01" id="TBL-2-25-1" style="text-align:left;">
 <!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">One-class
@@ -352,7 +353,7 @@ ROC</span> </p></td><td class="td11" id="TBL-2-25-2" style="text-align:left;">
   and
   Kalivas
   2020
-  [</span><a id="x3-8039"></a><a href="bibliography.html#cite.0@lemos:2020:oneclass"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-25-3" style="text-align:left;">
+  [</span><a id="x3-8039"></a><a href="#cite.0@lemos:2020:oneclass"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-25-3" style="text-align:left;">
 <!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">srd_roc</span> </p></td>
 </tr><tr id="TBL-2-26-"><td class="td01" id="TBL-2-26-1" style="text-align:left;">
 <!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">SRD
@@ -365,8 +366,8 @@ problem</span> </p></td><td class="td11" id="TBL-2-26-2" style="text-align:left;
   et
   al. 2021,
   2022
-  [</span><a id="x3-8040"></a><a href="bibliography.html#cite.0@gere:2021:foodchem"><span class="ec-lmr-10">20</span></a><span class="ec-lmr-10">,</span>
-<a id="x3-8041"></a><a href="bibliography.html#cite.0@gere:2022:nfl"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-26-3" style="text-align:left;">
+  [</span><a id="x3-8040"></a><a href="#cite.0@gere:2021:foodchem"><span class="ec-lmr-10">20</span></a><span class="ec-lmr-10">,</span>
+<a id="x3-8041"></a><a href="#cite.0@gere:2022:nfl"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-26-3" style="text-align:left;">
 <!-- l. 61 --><p class="noindent"><span class="ec-lmtt-10">srd</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">mcda_scores</span> </p></td>
 </tr><tr id="TBL-2-27-"><td class="td01" id="TBL-2-27-1" style="text-align:left;">
@@ -380,7 +381,7 @@ angle</span> </p></td><td class="td11" id="TBL-2-27-2" style="text-align:left;">
   and
   Abonyi
   2021
-  [</span><a id="x3-8042"></a><a href="bibliography.html#cite.0@ipkovich:2021:parcoord"><span class="ec-lmr-10">9</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-27-3" style="text-align:left;">
+  [</span><a id="x3-8042"></a><a href="#cite.0@ipkovich:2021:parcoord"><span class="ec-lmr-10">9</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-27-3" style="text-align:left;">
 <!-- l. 62 --><p class="noindent"><span class="ec-lmtt-10">parcoord.angle_order</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">viz.plot_parallel</span> </p></td>
 </tr><tr id="TBL-2-28-"><td class="td01" id="TBL-2-28-1" style="text-align:left;">
@@ -391,7 +392,7 @@ P-sPCA
 <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Abonyi
   et
   al. 2022
-  [</span><a id="x3-8043"></a><a href="bibliography.html#cite.0@abonyi:2022:promethee"><span class="ec-lmr-10">7</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-28-3" style="text-align:left;">
+  [</span><a id="x3-8043"></a><a href="#cite.0@abonyi:2022:promethee"><span class="ec-lmr-10">7</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-28-3" style="text-align:left;">
 <!-- l. 63 --><p class="noindent"><span class="ec-lmtt-10">p_srd</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">promethee.p_pfa</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">gaia</span> </p></td>
@@ -404,7 +405,7 @@ Ranking</span> </p></td><td class="td11" id="TBL-2-29-2" style="text-align:left;
 <!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">Abonyi
   et
   al. 2023
-  [</span><a id="x3-8044"></a><a href="bibliography.html#cite.0@abonyi:2023:nmf"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-29-3" style="text-align:left;">
+  [</span><a id="x3-8044"></a><a href="#cite.0@abonyi:2023:nmf"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-29-3" style="text-align:left;">
 <!-- l. 64 --><p class="noindent"><span class="ec-lmtt-10">nmf_srd_ranking</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">datasets.load_leiden_ranking</span> </p> </td>
 </tr><tr id="TBL-2-30-"><td class="td01" id="TBL-2-30-1" style="text-align:left;">
@@ -414,7 +415,7 @@ functions)</span> </p></td><td class="td11" id="TBL-2-30-2" style="text-align:le
 <!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Ipkovich
   et
   al. 2024
-  [</span><a id="x3-8045"></a><a href="bibliography.html#cite.0@ipkovich:2024:usrd"><span class="ec-lmr-10">6</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-30-3" style="text-align:left;">
+  [</span><a id="x3-8045"></a><a href="#cite.0@ipkovich:2024:usrd"><span class="ec-lmr-10">6</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-30-3" style="text-align:left;">
 <!-- l. 65 --><p class="noindent"><span class="ec-lmtt-10">usrd</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">utility</span> </p></td>
 </tr><tr id="TBL-2-31-"><td class="td01" id="TBL-2-31-1" style="text-align:left;">
@@ -428,7 +429,7 @@ tests</span> </p></td><td class="td11" id="TBL-2-31-2" style="text-align:left;">
   and
   Héberger
   2025
-  [</span><a id="x3-8046"></a><a href="bibliography.html#cite.0@sziklai:2025:cv"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-31-3" style="text-align:left;">
+  [</span><a id="x3-8046"></a><a href="#cite.0@sziklai:2025:cv"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-31-3" style="text-align:left;">
 <!-- l. 66 --><p class="noindent"><span class="ec-lmtt-10">cross_validate(scheme="5x2")</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">CVResult.test</span> </p></td>
 </tr><tr id="TBL-2-32-"><td class="td01" id="TBL-2-32-1" style="text-align:left;">
@@ -439,7 +440,7 @@ DnM
 SRD)</span> </p></td><td class="td11" id="TBL-2-32-2" style="text-align:left;">
 <!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">Héberger
   2026
-  [</span><a id="x3-8047"></a><a href="bibliography.html#cite.0@heberger:2026:dne"><span class="ec-lmr-10">5</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-32-3" style="text-align:left;">
+  [</span><a id="x3-8047"></a><a href="#cite.0@heberger:2026:dne"><span class="ec-lmr-10">5</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-32-3" style="text-align:left;">
 <!-- l. 67 --><p class="noindent"><span class="ec-lmtt-10">dne</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">dnm</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">value_crrn</span><span class="ec-lmr-10">,
@@ -455,7 +456,7 @@ benchmark)</span> </p></td><td class="td11" id="TBL-2-33-2" style="text-align:le
   and
   Héberger
   2017
-  [</span><a id="x3-8048"></a><a href="bibliography.html#cite.0@andric:2017:covat"><span class="ec-lmr-10">28</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-33-3" style="text-align:left;">
+  [</span><a id="x3-8048"></a><a href="#cite.0@andric:2017:covat"><span class="ec-lmr-10">28</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-33-3" style="text-align:left;">
 <!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">covat</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">viz.plot_covat</span> </p></td>
 </tr><tr id="TBL-2-34-"><td class="td01" id="TBL-2-34-1" style="text-align:left;">
@@ -468,7 +469,7 @@ reference</span> </p></td><td class="td11" id="TBL-2-34-2" style="text-align:lef
   and
   Héberger
   2022
-  [</span><a href="bibliography.html#cite.0@gere:2022:nfl"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-34-3" style="text-align:left;">
+  [</span><a href="#cite.0@gere:2022:nfl"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-34-3" style="text-align:left;">
 <!-- l. 69 --><p class="noindent"><span class="ec-lmtt-10">srd_weights</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">weighted_reference_srd</span> </p> </td>
 </tr><tr id="TBL-2-35-"><td class="td01" id="TBL-2-35-1" style="text-align:left;">
@@ -479,7 +480,7 @@ seven
 methods</span> </p></td><td class="td11" id="TBL-2-35-2" style="text-align:left;">
 <!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Héberger
   2026
-  [</span><a id="x3-8049"></a><a href="bibliography.html#cite.0@heberger:2026:dma"><span class="ec-lmr-10">23</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-35-3" style="text-align:left;">
+  [</span><a id="x3-8049"></a><a href="#cite.0@heberger:2026:dma"><span class="ec-lmr-10">23</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-35-3" style="text-align:left;">
 <!-- l. 70 --><p class="noindent"><span class="ec-lmtt-10">fair_comparison</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">method_ranks</span> </p></td>
 </tr><tr id="TBL-2-36-"><td class="td01" id="TBL-2-36-1" style="text-align:left;">
@@ -493,10 +494,10 @@ Williams’</span>
   and
   Rajkó
   2002
-  [</span><a id="x3-8050"></a><a href="bibliography.html#cite.0@heberger:2002:gpcm"><span class="ec-lmr-10">29</span></a><span class="ec-lmr-10">];
+  [</span><a id="x3-8050"></a><a href="#cite.0@heberger:2002:gpcm"><span class="ec-lmr-10">29</span></a><span class="ec-lmr-10">];
   Steiger
   1980
-  [</span><a id="x3-8051"></a><a href="bibliography.html#cite.0@steiger:1980:correlations"><span class="ec-lmr-10">30</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-36-3" style="text-align:left;">
+  [</span><a id="x3-8051"></a><a href="#cite.0@steiger:1980:correlations"><span class="ec-lmr-10">30</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-36-3" style="text-align:left;">
 <!-- l. 71 --><p class="noindent"><span class="ec-lmtt-10">gpcm.williams_t</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">gpcm_ranking(test="williams")</span> </p> </td>
 </tr><tr id="TBL-2-37-"><td class="td01" id="TBL-2-37-1" style="text-align:left;">
@@ -508,11 +509,11 @@ core)</span> </p></td><td class="td11" id="TBL-2-37-2" style="text-align:left;">
 <!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Todeschini
   et
   al. 2019
-  [</span><a id="x3-8052"></a><a href="bibliography.html#cite.0@todeschini:2019:drape"><span class="ec-lmr-10">31</span></a><span class="ec-lmr-10">];
+  [</span><a id="x3-8052"></a><a href="#cite.0@todeschini:2019:drape"><span class="ec-lmr-10">31</span></a><span class="ec-lmr-10">];
   Consonni
   et
   al. 2026
-  [</span><a id="x3-8053"></a><a href="bibliography.html#cite.0@consonni:2026:spwr"><span class="ec-lmr-10">32</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-37-3" style="text-align:left;">
+  [</span><a id="x3-8053"></a><a href="#cite.0@consonni:2026:spwr"><span class="ec-lmr-10">32</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-37-3" style="text-align:left;">
 <!-- l. 72 --><p class="noindent"><span class="ec-lmtt-10">pwr</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">spwr</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">pwr_sequence</span> </p></td>
@@ -529,7 +530,7 @@ example</span> </p></td><td class="td11" id="TBL-2-38-2" style="text-align:left;
 <!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">Sziklai
   et
   al. 2026
-  [</span><a id="x3-8054"></a><a href="bibliography.html#cite.0@sziklai:2026:rsrd"><span class="ec-lmr-10">14</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-38-3" style="text-align:left;">
+  [</span><a id="x3-8054"></a><a href="#cite.0@sziklai:2026:rsrd"><span class="ec-lmr-10">14</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-38-3" style="text-align:left;">
 <!-- l. 73 --><p class="noindent"><span class="ec-lmtt-10">distribution</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">pairwise_srd</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">viz</span><span class="ec-lmr-10">,
@@ -546,7 +547,7 @@ pruning</span> </p></td><td class="td11" id="TBL-2-39-2" style="text-align:left;
   and
   Lourenço
   2026
-  [</span><a id="x3-8055"></a><a href="bibliography.html#cite.0@costa:2026:pareto"><span class="ec-lmr-10">33</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-39-3" style="text-align:left;">
+  [</span><a id="x3-8055"></a><a href="#cite.0@costa:2026:pareto"><span class="ec-lmr-10">33</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-39-3" style="text-align:left;">
 <!-- l. 74 --><p class="noindent"><span class="ec-lmtt-10">post_pareto_srd</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">mcda</span> </p></td>
 </tr><tr id="TBL-2-40-"><td class="td01" id="TBL-2-40-1" style="text-align:left;">
@@ -565,9 +566,9 @@ detection</span> </p></td><td class="td11" id="TBL-2-40-2" style="text-align:lef
   and
   Ruggeri
   2026
-  [</span><a id="x3-8056"></a><a href="bibliography.html#cite.0@zafari:2026:sard"><span class="ec-lmr-10">34</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-40-3" style="text-align:left;">
+  [</span><a id="x3-8056"></a><a href="#cite.0@zafari:2026:sard"><span class="ec-lmr-10">34</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td10" id="TBL-2-40-3" style="text-align:left;">
 <!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">outlook
-  (section </span><a href="05-srd-in-decision-making.html#x7-720005.8"><span class="ec-lmr-10">5.8</span></a><span class="ec-lmr-10">)</span> </p></td>
+  (section </span><a href="#x7-720005.8"><span class="ec-lmr-10">5.8</span></a><span class="ec-lmr-10">)</span> </p></td>
 </tr><tr id="TBL-2-43-"><td class="td01" id="TBL-2-43-1" style="text-align:left;">
 <!-- l. 76 --><p class="noindent"> </p></td>
 </tr><tr id="TBL-2-44-"><td class="td01" id="TBL-2-44-1" style="text-align:left;">
@@ -575,7 +576,8 @@ detection</span> </p></td><td class="td11" id="TBL-2-40-2" style="text-align:lef
 </tr><tr id="TBL-2-45-"><td class="td01" id="TBL-2-45-1" style="text-align:left;">
 <!-- l. 76 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-2-12-"><td class="td01" colspan="3" id="TBL-2-12-1" style="text-align:left;"></td></tr><tr id="TBL-2-13-"><td class="td01" id="TBL-2-13-1" style="text-align:left;">
+<tr id="TBL-2-12-"><td class="td01" id="TBL-2-12-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-2-13-"><td class="td01" id="TBL-2-13-1" style="text-align:left;">
 <!-- l. 49 --><p class="noindent"> </p></td>
 </tr><tr id="TBL-2-14-"><td class="td01" id="TBL-2-14-1" style="text-align:left;">
 <!-- l. 49 --><p class="noindent"> </p></td>
@@ -589,59 +591,59 @@ contribute the following; each item is marked as new where it is introduced.
 </p>
 <ul class="itemize1">
 <li class="itemize">An <span class="ec-lmbx-10x-x-109">exact null distribution of SRD for any </span><!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
-<span class="ec-lmbx-10x-x-109">and any tie pattern </span>of the solution and of the reference (section <a href="03-validation.html#x5-310003.2">3.2</a>),
+<span class="ec-lmbx-10x-x-109">and any tie pattern </span>of the solution and of the reference (section <a href="#x5-310003.2">3.2</a>),
      computed  by  a  transfer-matrix  dynamic  programme;  it  replaces
      enumeration (feasible for about a dozen objects) and simulation, and it
      yields integer counts that sum to <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo class="MathClass-punc" stretchy="false">!</mo></mrow></math>.
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Exact  moments  for  tied  data  </span>from  Hoeffding’s  combinatorial
      central  limit  theorem,  giving  a  tie-aware  normal  approximation
-     (section <a href="03-validation.html#x5-340003.3">3.3</a>).
+     (section <a href="#x5-340003.3">3.3</a>).
      </li>
 <li class="itemize">The 5% and 95% points of the discrete null distribution reported as
      the <span class="ec-lmbx-10x-x-109">pairs of attainable values that bracket them</span>, with their
      midpoint as the percentile estimate, both in tables and on SRD plots
-     (section <a href="03-validation.html#x5-300003.1">3.1</a>).
+     (section <a href="#x5-300003.1">3.1</a>).
      </li>
 <li class="itemize">A <span class="ec-lmbx-10x-x-109">brute-force check of the metric axioms </span>of rank distances and
-     of the distances derived from correlation coefficients (section <a href="04-the-srd-family.html#x6-430004.1">4.1</a>).
+     of the distances derived from correlation coefficients (section <a href="#x6-430004.1">4.1</a>).
      </li>
 <li class="itemize">New   references:   the   <span class="ec-lmbx-10x-x-109">footrule-optimal   consensus   </span>computed
      exactly  as  an  assignment  problem,  the  <span class="ec-lmbx-10x-x-109">Kemeny  consensus</span>,  and
      <span class="ec-lmbx-10x-x-109">leave-one-out references </span>that remove the self-influence of a solution
-     on a fused reference (section <a href="02-foundations.html#x4-160002.3">2.3</a>).
+     on a fused reference (section <a href="#x4-160002.3">2.3</a>).
      </li>
 <li class="itemize">The exact link between SRD and Promethee stated as a proposition
-     with proof (section <a href="05-srd-in-decision-making.html#x7-590005.2">5.2</a>).
+     with proof (section <a href="#x7-590005.2">5.2</a>).
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Soft ranks</span>, weighted SRD with <span class="ec-lmbx-10x-x-109">exact scaling </span>by a maximum-cost
      assignment,  exact  null  distributions  of  the  Kendall,  Cayley  and
      Hamming variants, a permutation null and cross-validation for DnE
-     and DnM (chapter <a href="04-the-srd-family.html#x6-420004">4</a>).
+     and DnM (chapter <a href="#x6-420004">4</a>).
      </li>
 <li class="itemize">The <span class="ec-lmbx-10x-x-109">corrected resampled </span><!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math><span class="ec-lmbx-10x-x-109">-test</span>,
      the  Friedman  test  with  the  <span class="ec-lmbx-10x-x-109">critical-difference  diagram  </span>and  a
-     <span class="ec-lmbx-10x-x-109">compact letter display </span>for cross-validated SRD values (section <a href="03-validation.html#x5-360003.4">3.4</a>);
-     a <span class="ec-lmbx-10x-x-109">power analysis </span>of CRRN (section <a href="03-validation.html#x5-400003.6">3.6</a>).
+     <span class="ec-lmbx-10x-x-109">compact letter display </span>for cross-validated SRD values (section <a href="#x5-360003.4">3.4</a>);
+     a <span class="ec-lmbx-10x-x-109">power analysis </span>of CRRN (section <a href="#x5-400003.6">3.6</a>).
      </li>
-<li class="itemize">The   <span class="ec-lmbx-10x-x-109">SRD   map  </span>and   the   <span class="ec-lmbx-10x-x-109">SRD   constellation  </span>(section <a href="06-visualization.html#x8-770006.4">6.4</a>);
+<li class="itemize">The   <span class="ec-lmbx-10x-x-109">SRD   map  </span>and   the   <span class="ec-lmbx-10x-x-109">SRD   constellation  </span>(section <a href="#x8-770006.4">6.4</a>);
      travelling-salesman orderings of parallel coordinates that minimize the
-     summed SRD or the exact number of crossings (section <a href="06-visualization.html#x8-760006.3">6.3</a>).
+     summed SRD or the exact number of crossings (section <a href="#x8-760006.3">6.3</a>).
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Segmentation                         of                         ranking
      sequences </span>into regimes and <span class="ec-lmbx-10x-x-109">range-dependent agreement </span>profiles
-     (chapter <a href="07-segmentation.html#x9-780007">7</a>).
+     (chapter <a href="#x9-780007">7</a>).
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Self-consistent data-driven weights</span>: the iteration SRD <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
      weights <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
      weighted reference <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
      SRD to a fixed point, and SRD-based criterion weights for weighted
-     MCDM methods (section <a href="05-srd-in-decision-making.html#x7-640005.6">5.6</a>); proficiency-test <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>z</mi></math>-scores
+     MCDM methods (section <a href="#x7-640005.6">5.6</a>); proficiency-test <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>z</mi></math>-scores
      and  leave-one-method-out  diagnostics  in  the  consensus  framework
-     (section <a href="05-srd-in-decision-making.html#x7-670005.7">5.7</a>).
+     (section <a href="#x7-670005.7">5.7</a>).
      </li>
 <li class="itemize">Diagnostics  (object  influence,  reference  and  tie  sensitivity,  noise
-     robustness), <span class="ec-lmbx-10x-x-109">criteria reduction </span>and one-call reports (chapter <a href="09-diagnostics-simplification-and-reporting.html#x11-870009">9</a>).</li></ul>
+     robustness), <span class="ec-lmbx-10x-x-109">criteria reduction </span>and one-call reports (chapter <a href="#x11-870009">9</a>).</li></ul>
 <!-- l. 96 --><p class="noindent">
 </p>
 <h3 class="sectionHead"><span class="titlemark">1.5   </span> <a id="x3-100001.5"></a>The toolbox</h3>
@@ -780,7 +782,7 @@ and run as notebooks.
                                                                      
 </p>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-foundations.html'><small>Next</small>Foundations</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-60001.1'>1.1 Comparing solutions without a model</a></li><li><a href='#x3-70001.2'>1.2 The method at work</a></li><li><a href='#x3-80001.3'>1.3 A short history of SRD</a></li><li><a href='#x3-90001.4'>1.4 What is new in this book</a></li><li><a href='#x3-100001.5'>1.5 The toolbox</a></li></ul></nav></aside>
