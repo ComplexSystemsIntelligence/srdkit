@@ -1,0 +1,12 @@
+﻿srdkit.weights.group\_srd\_values
+=================================
+
+.. currentmodule:: srdkit.weights
+
+.. autofunction:: group_srd_values
+
+.. include:: srdkit.weights.group_srd_values.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

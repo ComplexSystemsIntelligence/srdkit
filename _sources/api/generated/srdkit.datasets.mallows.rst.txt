@@ -1,0 +1,12 @@
+﻿srdkit.datasets.mallows
+=======================
+
+.. currentmodule:: srdkit.datasets
+
+.. autofunction:: mallows
+
+.. include:: srdkit.datasets.mallows.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

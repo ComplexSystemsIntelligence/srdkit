@@ -1,0 +1,12 @@
+﻿srdkit.datasets.make\_decision\_problem
+=======================================
+
+.. currentmodule:: srdkit.datasets
+
+.. autofunction:: make_decision_problem
+
+.. include:: srdkit.datasets.make_decision_problem.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

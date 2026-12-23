@@ -1,0 +1,12 @@
+﻿srdkit.distribution.footrule\_null\_normal
+==========================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: footrule_null_normal
+
+.. include:: srdkit.distribution.footrule_null_normal.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

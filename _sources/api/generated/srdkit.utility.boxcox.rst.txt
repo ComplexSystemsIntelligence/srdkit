@@ -1,0 +1,12 @@
+﻿srdkit.utility.boxcox
+=====================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: boxcox
+
+.. include:: srdkit.utility.boxcox.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

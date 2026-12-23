@@ -1,0 +1,12 @@
+﻿srdkit.reference.footrule\_consensus
+====================================
+
+.. currentmodule:: srdkit.reference
+
+.. autofunction:: footrule_consensus
+
+.. include:: srdkit.reference.footrule_consensus.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

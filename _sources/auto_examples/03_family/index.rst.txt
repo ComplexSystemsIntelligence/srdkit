@@ -1,0 +1,102 @@
+
+
+.. _sphx_glr_auto_examples_03_family:
+
+The SRD family: rank distances, weights, values beyond ranks and soft ranks
+---------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SRD is the footrule (L1) distance of ranks. Replacing it by Kendall&#x27;s distance (discordant pairs), the squared differences of Spearman&#x27;s rho, the Cayley, Ulam or Hamming distance gives SRD-like measures with different sensitivities: Kendall counts every inversion, the footrule weighs displacements by their size, Cayley and Ulam count moves, Hamming counts misplaced objects. Exact null distributions are available for the footrule, Kendall, Cayley and Hamming distances; the others use permutations.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_family/images/thumb/sphx_glr_plot_01_rank_distances_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_family/plot_01_rank_distances`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The generalized SRD family: other rank distances</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When the top of a ranking matters most --- the best alternatives, the first draft picks, the most active compounds --- displacements near the top should cost more. The weighted footrule of Kumar and Vassilvitskii (2010) uses position weights (here the DCG discount) and object weights; the top-k footrule of Fagin et al. (2003) ignores everything below position k. The normalization is the largest attainable value, found exactly as a maximum-cost assignment.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_family/images/thumb/sphx_glr_plot_02_weighted_and_topk_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_family/plot_02_weighted_and_topk`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Weighted and top-k SRD</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ranking discards the size of the differences. Héberger (2026) defined two value-based relatives of SRD: the sum of Euclidean distance differences (DnE) and the sum of absolute Manhattan distance differences (DnM), scaled by the largest possible deviation of every row within the range of the extended matrix. Their randomization test fills that range with uniform random numbers. They discriminate more finely than SRD but need the columns on a common scale. Here nine MCDM methods ranked five alternatives; the entries are rank positions.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_family/images/thumb/sphx_glr_plot_03_dne_dnm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_family/plot_03_dne_dnm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Leaving the ranks: DnE and DnM</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SRD is deliberately conservative. Two solutions with the same SRD value cannot be told apart, and a benchmark that cannot be ranked --- for instance a constant gold standard such as the average of the row maxima --- makes every SRD value equal. Héberger (2026) showed that the value-based DnE and DnM keep the randomization test and the cross-validation of SRD while resolving such degeneracies. The price: they are not scale-free, a value above XX19 means a rare, outlying column rather than a reversed ranking, and DnE (and to a smaller degree DnM) is sensitive to single outliers. This example walks through the three situations with a simulated table of eleven performance measures (columns) of seven learning algorithms (rows), with the row maximum as the gold standard.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_family/images/thumb/sphx_glr_plot_04_beyond_ranks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_family/plot_04_beyond_ranks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond ranks: when SRD is too conservative</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_family/plot_01_rank_distances
+   /auto_examples/03_family/plot_02_weighted_and_topk
+   /auto_examples/03_family/plot_03_dne_dnm
+   /auto_examples/03_family/plot_04_beyond_ranks
+

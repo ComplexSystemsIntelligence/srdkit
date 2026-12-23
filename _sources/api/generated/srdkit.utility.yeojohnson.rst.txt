@@ -1,0 +1,12 @@
+﻿srdkit.utility.yeojohnson
+=========================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: yeojohnson
+
+.. include:: srdkit.utility.yeojohnson.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

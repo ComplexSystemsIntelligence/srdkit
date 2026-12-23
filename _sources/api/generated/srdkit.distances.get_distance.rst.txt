@@ -1,0 +1,12 @@
+﻿srdkit.distances.get\_distance
+==============================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: get_distance
+
+.. include:: srdkit.distances.get_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

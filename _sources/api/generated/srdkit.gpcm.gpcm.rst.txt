@@ -1,0 +1,12 @@
+﻿srdkit.gpcm.gpcm
+================
+
+.. currentmodule:: srdkit.gpcm
+
+.. autofunction:: gpcm
+
+.. include:: srdkit.gpcm.gpcm.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.ranking.rank\_matrix
+===========================
+
+.. currentmodule:: srdkit.ranking
+
+.. autofunction:: rank_matrix
+
+.. include:: srdkit.ranking.rank_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

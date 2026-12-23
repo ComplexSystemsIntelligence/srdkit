@@ -1,0 +1,12 @@
+﻿srdkit.gpcm.pcm\_table
+======================
+
+.. currentmodule:: srdkit.gpcm
+
+.. autofunction:: pcm_table
+
+.. include:: srdkit.gpcm.pcm_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

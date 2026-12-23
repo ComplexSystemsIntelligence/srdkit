@@ -1,0 +1,12 @@
+﻿srdkit.utility.ecdf
+===================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: ecdf
+
+.. include:: srdkit.utility.ecdf.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

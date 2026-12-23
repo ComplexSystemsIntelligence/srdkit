@@ -1,0 +1,12 @@
+﻿srdkit.reference.reference\_name
+================================
+
+.. currentmodule:: srdkit.reference
+
+.. autofunction:: reference_name
+
+.. include:: srdkit.reference.reference_name.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

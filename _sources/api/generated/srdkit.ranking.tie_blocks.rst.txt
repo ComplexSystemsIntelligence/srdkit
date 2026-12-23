@@ -1,0 +1,12 @@
+﻿srdkit.ranking.tie\_blocks
+==========================
+
+.. currentmodule:: srdkit.ranking
+
+.. autofunction:: tie_blocks
+
+.. include:: srdkit.ranking.tie_blocks.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

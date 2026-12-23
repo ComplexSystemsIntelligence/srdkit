@@ -1,0 +1,12 @@
+﻿srdkit.distances.footrule
+=========================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: footrule
+
+.. include:: srdkit.distances.footrule.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

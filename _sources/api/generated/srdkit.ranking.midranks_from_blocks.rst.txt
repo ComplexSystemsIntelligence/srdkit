@@ -1,0 +1,12 @@
+﻿srdkit.ranking.midranks\_from\_blocks
+=====================================
+
+.. currentmodule:: srdkit.ranking
+
+.. autofunction:: midranks_from_blocks
+
+.. include:: srdkit.ranking.midranks_from_blocks.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

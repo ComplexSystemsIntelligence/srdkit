@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_local\_profile
+===============================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_local_profile
+
+.. include:: srdkit.viz.plot_local_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

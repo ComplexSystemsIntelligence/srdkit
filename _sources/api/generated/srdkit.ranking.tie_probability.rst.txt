@@ -1,0 +1,12 @@
+﻿srdkit.ranking.tie\_probability
+===============================
+
+.. currentmodule:: srdkit.ranking
+
+.. autofunction:: tie_probability
+
+.. include:: srdkit.ranking.tie_probability.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

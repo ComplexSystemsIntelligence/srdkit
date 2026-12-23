@@ -1,0 +1,12 @@
+﻿srdkit.validation.classify
+==========================
+
+.. currentmodule:: srdkit.validation
+
+.. autofunction:: classify
+
+.. include:: srdkit.validation.classify.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

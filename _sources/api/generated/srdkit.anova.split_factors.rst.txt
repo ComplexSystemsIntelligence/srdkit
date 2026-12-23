@@ -1,0 +1,12 @@
+﻿srdkit.anova.split\_factors
+===========================
+
+.. currentmodule:: srdkit.anova
+
+.. autofunction:: split_factors
+
+.. include:: srdkit.anova.split_factors.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

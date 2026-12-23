@@ -1,0 +1,12 @@
+﻿srdkit.nmf.nmf\_srd\_ranking
+============================
+
+.. currentmodule:: srdkit.nmf
+
+.. autofunction:: nmf_srd_ranking
+
+.. include:: srdkit.nmf.nmf_srd_ranking.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

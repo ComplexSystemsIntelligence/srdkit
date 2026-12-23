@@ -1,0 +1,12 @@
+﻿srdkit.distances.spearman
+=========================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: spearman
+
+.. include:: srdkit.distances.spearman.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

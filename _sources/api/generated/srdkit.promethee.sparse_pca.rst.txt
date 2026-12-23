@@ -1,0 +1,12 @@
+﻿srdkit.promethee.sparse\_pca
+============================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: sparse_pca
+
+.. include:: srdkit.promethee.sparse_pca.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

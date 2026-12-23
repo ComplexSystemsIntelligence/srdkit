@@ -1,0 +1,12 @@
+﻿srdkit.segmentation.local\_srd\_profile
+=======================================
+
+.. currentmodule:: srdkit.segmentation
+
+.. autofunction:: local_srd_profile
+
+.. include:: srdkit.segmentation.local_srd_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

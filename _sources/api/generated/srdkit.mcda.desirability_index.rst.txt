@@ -1,0 +1,12 @@
+﻿srdkit.mcda.desirability\_index
+===============================
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: desirability_index
+
+.. include:: srdkit.mcda.desirability_index.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

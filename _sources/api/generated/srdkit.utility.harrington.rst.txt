@@ -1,0 +1,12 @@
+﻿srdkit.utility.harrington
+=========================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: harrington
+
+.. include:: srdkit.utility.harrington.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

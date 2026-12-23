@@ -1,0 +1,12 @@
+﻿srdkit.ranking.orient
+=====================
+
+.. currentmodule:: srdkit.ranking
+
+.. autofunction:: orient
+
+.. include:: srdkit.ranking.orient.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

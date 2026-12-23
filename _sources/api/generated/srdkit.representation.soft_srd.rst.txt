@@ -1,0 +1,12 @@
+﻿srdkit.representation.soft\_srd
+===============================
+
+.. currentmodule:: srdkit.representation
+
+.. autofunction:: soft_srd
+
+.. include:: srdkit.representation.soft_srd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

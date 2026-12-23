@@ -1,0 +1,12 @@
+﻿srdkit.diagnostics.object\_influence
+====================================
+
+.. currentmodule:: srdkit.diagnostics
+
+.. autofunction:: object_influence
+
+.. include:: srdkit.diagnostics.object_influence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

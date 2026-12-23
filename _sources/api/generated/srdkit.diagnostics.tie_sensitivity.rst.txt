@@ -1,0 +1,12 @@
+﻿srdkit.diagnostics.tie\_sensitivity
+===================================
+
+.. currentmodule:: srdkit.diagnostics
+
+.. autofunction:: tie_sensitivity
+
+.. include:: srdkit.diagnostics.tie_sensitivity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

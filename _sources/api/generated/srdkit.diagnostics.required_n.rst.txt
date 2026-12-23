@@ -1,0 +1,12 @@
+﻿srdkit.diagnostics.required\_n
+==============================
+
+.. currentmodule:: srdkit.diagnostics
+
+.. autofunction:: required_n
+
+.. include:: srdkit.diagnostics.required_n.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

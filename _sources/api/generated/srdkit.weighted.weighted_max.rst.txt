@@ -1,0 +1,12 @@
+﻿srdkit.weighted.weighted\_max
+=============================
+
+.. currentmodule:: srdkit.weighted
+
+.. autofunction:: weighted_max
+
+.. include:: srdkit.weighted.weighted_max.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,6 @@
+﻿srdkit.validation.VERDICTS
+==========================
+
+.. currentmodule:: srdkit.validation
+
+.. autodata:: VERDICTS

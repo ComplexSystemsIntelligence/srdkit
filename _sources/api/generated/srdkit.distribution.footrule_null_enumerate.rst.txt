@@ -1,0 +1,12 @@
+﻿srdkit.distribution.footrule\_null\_enumerate
+=============================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: footrule_null_enumerate
+
+.. include:: srdkit.distribution.footrule_null_enumerate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

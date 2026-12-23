@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_displacement
+=============================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_displacement
+
+.. include:: srdkit.viz.plot_displacement.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

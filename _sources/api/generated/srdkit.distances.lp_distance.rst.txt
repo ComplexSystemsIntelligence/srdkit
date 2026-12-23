@@ -1,0 +1,12 @@
+﻿srdkit.distances.lp\_distance
+=============================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: lp_distance
+
+.. include:: srdkit.distances.lp_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

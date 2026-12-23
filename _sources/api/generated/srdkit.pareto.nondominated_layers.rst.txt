@@ -1,0 +1,12 @@
+﻿srdkit.pareto.nondominated\_layers
+==================================
+
+.. currentmodule:: srdkit.pareto
+
+.. autofunction:: nondominated_layers
+
+.. include:: srdkit.pareto.nondominated_layers.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

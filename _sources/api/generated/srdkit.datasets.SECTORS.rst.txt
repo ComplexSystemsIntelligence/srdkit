@@ -1,0 +1,6 @@
+﻿srdkit.datasets.SECTORS
+=======================
+
+.. currentmodule:: srdkit.datasets
+
+.. autodata:: SECTORS

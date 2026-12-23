@@ -1,0 +1,12 @@
+﻿srdkit.utility.is\_rank\_preserving
+===================================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: is_rank_preserving
+
+.. include:: srdkit.utility.is_rank_preserving.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

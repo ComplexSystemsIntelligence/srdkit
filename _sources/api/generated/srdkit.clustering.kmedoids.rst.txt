@@ -1,0 +1,12 @@
+﻿srdkit.clustering.kmedoids
+==========================
+
+.. currentmodule:: srdkit.clustering
+
+.. autofunction:: kmedoids
+
+.. include:: srdkit.clustering.kmedoids.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

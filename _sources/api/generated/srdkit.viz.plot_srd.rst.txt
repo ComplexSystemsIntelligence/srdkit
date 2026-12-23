@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_srd
+====================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_srd
+
+.. include:: srdkit.viz.plot_srd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

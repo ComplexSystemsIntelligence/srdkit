@@ -1,0 +1,12 @@
+﻿srdkit.distances.cayley\_footrule
+=================================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: cayley_footrule
+
+.. include:: srdkit.distances.cayley_footrule.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.distances.cayley
+=======================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: cayley
+
+.. include:: srdkit.distances.cayley.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.datasets.small\_example
+==============================
+
+.. currentmodule:: srdkit.datasets
+
+.. autofunction:: small_example
+
+.. include:: srdkit.datasets.small_example.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

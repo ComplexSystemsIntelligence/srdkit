@@ -1,0 +1,12 @@
+﻿srdkit.representation.rank\_profile
+===================================
+
+.. currentmodule:: srdkit.representation
+
+.. autofunction:: rank_profile
+
+.. include:: srdkit.representation.rank_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

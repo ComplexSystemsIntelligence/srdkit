@@ -1,0 +1,12 @@
+﻿srdkit.distribution.distance\_null\_monte\_carlo
+================================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: distance_null_monte_carlo
+
+.. include:: srdkit.distribution.distance_null_monte_carlo.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

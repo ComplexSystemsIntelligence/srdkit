@@ -1,0 +1,12 @@
+﻿srdkit.utility.derringer\_percentile
+====================================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: derringer_percentile
+
+.. include:: srdkit.utility.derringer_percentile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,6 @@
+﻿srdkit.datasets.LEIDEN\_GROUPS
+==============================
+
+.. currentmodule:: srdkit.datasets
+
+.. autodata:: LEIDEN_GROUPS

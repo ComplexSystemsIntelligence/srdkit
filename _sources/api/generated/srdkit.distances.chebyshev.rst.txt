@@ -1,0 +1,12 @@
+﻿srdkit.distances.chebyshev
+==========================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: chebyshev
+
+.. include:: srdkit.distances.chebyshev.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

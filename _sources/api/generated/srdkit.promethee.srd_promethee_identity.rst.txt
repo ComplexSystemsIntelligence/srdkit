@@ -1,0 +1,12 @@
+﻿srdkit.promethee.srd\_promethee\_identity
+=========================================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: srd_promethee_identity
+
+.. include:: srdkit.promethee.srd_promethee_identity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

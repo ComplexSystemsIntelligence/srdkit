@@ -1,0 +1,12 @@
+﻿srdkit.fusion.merits\_from\_cv
+==============================
+
+.. currentmodule:: srdkit.fusion
+
+.. autofunction:: merits_from_cv
+
+.. include:: srdkit.fusion.merits_from_cv.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.promethee.gaia
+=====================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: gaia
+
+.. include:: srdkit.promethee.gaia.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

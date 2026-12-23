@@ -1,0 +1,12 @@
+﻿srdkit.nmf.nmf
+==============
+
+.. currentmodule:: srdkit.nmf
+
+.. autofunction:: nmf
+
+.. include:: srdkit.nmf.nmf.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

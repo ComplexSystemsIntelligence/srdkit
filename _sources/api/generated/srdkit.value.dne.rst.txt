@@ -1,0 +1,12 @@
+﻿srdkit.value.dne
+================
+
+.. currentmodule:: srdkit.value
+
+.. autofunction:: dne
+
+.. include:: srdkit.value.dne.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.distribution.kendall\_null\_exact
+========================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: kendall_null_exact
+
+.. include:: srdkit.distribution.kendall_null_exact.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

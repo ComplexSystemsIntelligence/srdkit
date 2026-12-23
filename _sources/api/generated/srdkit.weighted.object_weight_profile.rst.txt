@@ -1,0 +1,12 @@
+﻿srdkit.weighted.object\_weight\_profile
+=======================================
+
+.. currentmodule:: srdkit.weighted
+
+.. autofunction:: object_weight_profile
+
+.. include:: srdkit.weighted.object_weight_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.datasets.load\_co2
+=========================
+
+.. currentmodule:: srdkit.datasets
+
+.. autofunction:: load_co2
+
+.. include:: srdkit.datasets.load_co2.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.core.pairwise\_srd
+=========================
+
+.. currentmodule:: srdkit.core
+
+.. autofunction:: pairwise_srd
+
+.. include:: srdkit.core.pairwise_srd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.promethee.promethee
+==========================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: promethee
+
+.. include:: srdkit.promethee.promethee.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

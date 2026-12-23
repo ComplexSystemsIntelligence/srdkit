@@ -1,0 +1,12 @@
+﻿srdkit.fusion.merit\_fusion
+===========================
+
+.. currentmodule:: srdkit.fusion
+
+.. autofunction:: merit_fusion
+
+.. include:: srdkit.fusion.merit_fusion.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

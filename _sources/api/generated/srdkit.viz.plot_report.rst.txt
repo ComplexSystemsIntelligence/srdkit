@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_report
+=======================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_report
+
+.. include:: srdkit.viz.plot_report.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

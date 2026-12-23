@@ -1,0 +1,12 @@
+﻿srdkit.validation.bootstrap\_srd
+================================
+
+.. currentmodule:: srdkit.validation
+
+.. autofunction:: bootstrap_srd
+
+.. include:: srdkit.validation.bootstrap_srd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

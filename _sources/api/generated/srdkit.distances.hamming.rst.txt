@@ -1,0 +1,12 @@
+﻿srdkit.distances.hamming
+========================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: hamming
+
+.. include:: srdkit.distances.hamming.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

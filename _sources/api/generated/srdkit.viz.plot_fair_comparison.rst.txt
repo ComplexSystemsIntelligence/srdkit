@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_fair\_comparison
+=================================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_fair_comparison
+
+.. include:: srdkit.viz.plot_fair_comparison.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

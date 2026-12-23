@@ -1,0 +1,12 @@
+﻿srdkit.fusion.srd\_roc
+======================
+
+.. currentmodule:: srdkit.fusion
+
+.. autofunction:: srd_roc
+
+.. include:: srdkit.fusion.srd_roc.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

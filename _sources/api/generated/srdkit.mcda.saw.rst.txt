@@ -1,0 +1,12 @@
+﻿srdkit.mcda.saw
+===============
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: saw
+
+.. include:: srdkit.mcda.saw.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

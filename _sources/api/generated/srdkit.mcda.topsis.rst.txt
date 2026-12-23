@@ -1,0 +1,12 @@
+﻿srdkit.mcda.topsis
+==================
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: topsis
+
+.. include:: srdkit.mcda.topsis.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

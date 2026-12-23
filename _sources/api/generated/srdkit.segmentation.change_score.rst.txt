@@ -1,0 +1,12 @@
+﻿srdkit.segmentation.change\_score
+=================================
+
+.. currentmodule:: srdkit.segmentation
+
+.. autofunction:: change_score
+
+.. include:: srdkit.segmentation.change_score.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
