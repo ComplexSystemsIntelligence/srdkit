@@ -7,10 +7,10 @@ date-released: 2026-12-23
 doi: 10.5281/zenodo.24650550
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24650551
-    description: "Version 1.0 (Zenodo)"
+    value: "10.5281/zenodo.25567285"
+    description: "Version 1.2 (Zenodo)"
   - type: doi
-    value: 10.5281/zenodo.24650550
+    value: "10.5281/zenodo.24650550"
     description: "All versions (Zenodo concept DOI)"
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/srdkit"

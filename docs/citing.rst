@@ -10,7 +10,7 @@ chapter of the book lists them.
    `doi:10.5281/zenodo.24650550 <https://doi.org/10.5281/zenodo.24650550>`__.
 
 This concept DOI always resolves to the latest version; every release has its own
-DOI as well (version 1.0: `10.5281/zenodo.24650551 <https://doi.org/10.5281/zenodo.24650551>`__).
+DOI as well (version 1.2: `10.5281/zenodo.25567285 <https://doi.org/10.5281/zenodo.25567285>`__).
 ``CITATION.cff`` in the repository holds the same information in machine-readable form.
 
 The sum of ranking differences and its validation:
