@@ -1,0 +1,12 @@
+﻿srdkit.weighted.position\_weights
+=================================
+
+.. currentmodule:: srdkit.weighted
+
+.. autofunction:: position_weights
+
+.. include:: srdkit.weighted.position_weights.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

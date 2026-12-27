@@ -1,0 +1,12 @@
+﻿srdkit.validation.compact\_letters
+==================================
+
+.. currentmodule:: srdkit.validation
+
+.. autofunction:: compact_letters
+
+.. include:: srdkit.validation.compact_letters.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

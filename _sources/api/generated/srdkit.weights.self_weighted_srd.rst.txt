@@ -1,0 +1,12 @@
+﻿srdkit.weights.self\_weighted\_srd
+==================================
+
+.. currentmodule:: srdkit.weights
+
+.. autofunction:: self_weighted_srd
+
+.. include:: srdkit.weights.self_weighted_srd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

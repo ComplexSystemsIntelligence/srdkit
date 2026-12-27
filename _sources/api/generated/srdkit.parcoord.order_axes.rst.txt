@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.order\_axes
+===========================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: order_axes
+
+.. include:: srdkit.parcoord.order_axes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.diagnostics.noise\_robustness
+====================================
+
+.. currentmodule:: srdkit.diagnostics
+
+.. autofunction:: noise_robustness
+
+.. include:: srdkit.diagnostics.noise_robustness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

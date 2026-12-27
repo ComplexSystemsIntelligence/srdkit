@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_08_diagnostics:
+
+Diagnostics, simplification and reporting
+-----------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before an SRD ordering is reported, three questions deserve an answer. Do a few objects drive it (leave-one-object-out influence)? Does it depend on the reference rule (Kendall&#x27;s W of the orders under several references)? Does it survive measurement noise (probability that the best solution stays best)?">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_diagnostics/images/thumb/sphx_glr_plot_01_influence_sensitivity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_diagnostics/plot_01_influence_sensitivity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Influence, reference sensitivity and noise robustness</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A decision problem with many criteria is easier to communicate when the criteria that do not change the fused reference are removed. Greedy backward elimination by SRD keeps the criteria that matter. The one-call srdkit.analyze runs SRD, the exact CRRN test, eight-fold cross-validation with Wilcoxon tests and the letter display, and exports the result as Markdown or HTML.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_diagnostics/images/thumb/sphx_glr_plot_02_reduction_and_report_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_diagnostics/plot_02_reduction_and_report`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Simplification and the one-call report</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/08_diagnostics/plot_01_influence_sensitivity
+   /auto_examples/08_diagnostics/plot_02_reduction_and_report
+

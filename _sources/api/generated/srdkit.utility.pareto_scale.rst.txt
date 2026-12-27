@@ -1,0 +1,12 @@
+﻿srdkit.utility.pareto\_scale
+============================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: pareto_scale
+
+.. include:: srdkit.utility.pareto_scale.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

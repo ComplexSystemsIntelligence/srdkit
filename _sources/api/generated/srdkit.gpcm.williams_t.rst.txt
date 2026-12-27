@@ -1,0 +1,12 @@
+﻿srdkit.gpcm.williams\_t
+=======================
+
+.. currentmodule:: srdkit.gpcm
+
+.. autofunction:: williams_t
+
+.. include:: srdkit.gpcm.williams_t.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

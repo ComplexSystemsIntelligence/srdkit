@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_01_basics:
+
+First steps: computing SRD and choosing a reference
+----------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Five methods estimate a property of eight samples, and a reference value is known for every sample. SRD ranks every column, compares the ranks with the ranks of the reference and sums the absolute differences. The smaller the sum, the closer the method to the reference. The values are scaled by the largest possible SRD, \lfloor n^2/2\rfloor, the SRD of the reversed ranking (n^2/2 for even and (n^2-1)/2 for odd n), and reported in percent.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_srd_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_srd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">First steps: the sum of ranking differences</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When no gold standard exists, the reference is fused from the data row by row: the row mean (random errors cancel), the median (robust to outliers), the minimum (for errors) or maximum (for accuracies), a different rule per row, or a rank aggregate. Here six methods measure a latent property with increasing noise; one of them (M6) measures a nonlinear and non-monotone transform. We compare the SRD values obtained with different references with those obtained with the truth.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_references_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_references`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Choosing the reference</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rounded measurements produce ties. SRD gives tied values the mean of the positions they occupy (mid-ranks; Kollár-Hunek and Héberger, 2013). Other conventions change SRD slightly; the exact null distribution of srdkit takes the tie pattern of every column into account. Soft ranks --- the expected ranks under a small Gaussian measurement error --- make SRD a continuous function of the data: equal values get half a rank each from the other, exactly the mid-rank.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_ties_and_ranks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_ties_and_ranks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Ties, rank conventions and soft ranks</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_basics/plot_01_first_srd
+   /auto_examples/01_basics/plot_02_references
+   /auto_examples/01_basics/plot_03_ties_and_ranks
+

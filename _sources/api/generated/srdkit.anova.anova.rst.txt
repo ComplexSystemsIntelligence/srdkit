@@ -1,0 +1,12 @@
+﻿srdkit.anova.anova
+==================
+
+.. currentmodule:: srdkit.anova
+
+.. autofunction:: anova
+
+.. include:: srdkit.anova.anova.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

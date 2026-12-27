@@ -1,0 +1,12 @@
+﻿srdkit.mcda.promethee\_ii
+=========================
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: promethee_ii
+
+.. include:: srdkit.mcda.promethee_ii.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

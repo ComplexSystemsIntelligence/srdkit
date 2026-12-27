@@ -1,0 +1,12 @@
+﻿srdkit.viz.plot\_pwr\_sequence
+==============================
+
+.. currentmodule:: srdkit.viz
+
+.. autofunction:: plot_pwr_sequence
+
+.. include:: srdkit.viz.plot_pwr_sequence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

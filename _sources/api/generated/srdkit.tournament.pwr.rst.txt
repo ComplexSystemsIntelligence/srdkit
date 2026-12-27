@@ -1,0 +1,12 @@
+﻿srdkit.tournament.pwr
+=====================
+
+.. currentmodule:: srdkit.tournament
+
+.. autofunction:: pwr
+
+.. include:: srdkit.tournament.pwr.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

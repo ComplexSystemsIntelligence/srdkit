@@ -1,0 +1,12 @@
+﻿srdkit.datasets.calibration\_merits
+===================================
+
+.. currentmodule:: srdkit.datasets
+
+.. autofunction:: calibration_merits
+
+.. include:: srdkit.datasets.calibration_merits.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

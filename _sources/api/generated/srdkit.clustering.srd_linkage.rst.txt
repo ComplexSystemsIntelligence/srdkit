@@ -1,0 +1,12 @@
+﻿srdkit.clustering.srd\_linkage
+==============================
+
+.. currentmodule:: srdkit.clustering
+
+.. autofunction:: srd_linkage
+
+.. include:: srdkit.clustering.srd_linkage.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

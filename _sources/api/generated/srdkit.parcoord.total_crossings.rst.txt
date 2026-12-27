@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.total\_crossings
+================================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: total_crossings
+
+.. include:: srdkit.parcoord.total_crossings.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

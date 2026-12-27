@@ -1,0 +1,12 @@
+﻿srdkit.mcda.mcda\_scores
+========================
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: mcda_scores
+
+.. include:: srdkit.mcda.mcda_scores.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

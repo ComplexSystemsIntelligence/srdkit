@@ -1,0 +1,12 @@
+﻿srdkit.distances.distance\_matrix
+=================================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: distance_matrix
+
+.. include:: srdkit.distances.distance_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

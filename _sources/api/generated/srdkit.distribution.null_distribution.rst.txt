@@ -1,0 +1,12 @@
+﻿srdkit.distribution.null\_distribution
+======================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: null_distribution
+
+.. include:: srdkit.distribution.null_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

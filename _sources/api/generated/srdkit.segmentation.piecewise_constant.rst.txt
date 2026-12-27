@@ -1,0 +1,12 @@
+﻿srdkit.segmentation.piecewise\_constant
+=======================================
+
+.. currentmodule:: srdkit.segmentation
+
+.. autofunction:: piecewise_constant
+
+.. include:: srdkit.segmentation.piecewise_constant.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

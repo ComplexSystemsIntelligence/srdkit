@@ -1,0 +1,12 @@
+﻿srdkit.distances.distance\_max
+==============================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: distance_max
+
+.. include:: srdkit.distances.distance_max.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

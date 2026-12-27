@@ -1,0 +1,12 @@
+﻿srdkit.value.value\_crrn
+========================
+
+.. currentmodule:: srdkit.value
+
+.. autofunction:: value_crrn
+
+.. include:: srdkit.value.value_crrn.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

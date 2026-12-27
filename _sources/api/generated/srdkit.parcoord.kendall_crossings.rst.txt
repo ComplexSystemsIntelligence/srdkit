@@ -1,0 +1,12 @@
+﻿srdkit.parcoord.kendall\_crossings
+==================================
+
+.. currentmodule:: srdkit.parcoord
+
+.. autofunction:: kendall_crossings
+
+.. include:: srdkit.parcoord.kendall_crossings.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

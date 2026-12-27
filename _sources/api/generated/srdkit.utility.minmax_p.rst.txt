@@ -1,0 +1,12 @@
+﻿srdkit.utility.minmax\_p
+========================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: minmax_p
+
+.. include:: srdkit.utility.minmax_p.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

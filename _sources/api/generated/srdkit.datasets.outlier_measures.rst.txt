@@ -1,0 +1,12 @@
+﻿srdkit.datasets.outlier\_measures
+=================================
+
+.. currentmodule:: srdkit.datasets
+
+.. autofunction:: outlier_measures
+
+.. include:: srdkit.datasets.outlier_measures.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

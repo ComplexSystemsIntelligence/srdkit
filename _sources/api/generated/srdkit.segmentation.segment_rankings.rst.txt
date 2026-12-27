@@ -1,0 +1,12 @@
+﻿srdkit.segmentation.segment\_rankings
+=====================================
+
+.. currentmodule:: srdkit.segmentation
+
+.. autofunction:: segment_rankings
+
+.. include:: srdkit.segmentation.segment_rankings.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

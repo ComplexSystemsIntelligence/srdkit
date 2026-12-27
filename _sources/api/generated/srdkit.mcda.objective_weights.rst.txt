@@ -1,0 +1,12 @@
+﻿srdkit.mcda.objective\_weights
+==============================
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: objective_weights
+
+.. include:: srdkit.mcda.objective_weights.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

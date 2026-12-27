@@ -1,0 +1,12 @@
+﻿srdkit.ranking.soft\_rank\_vector
+=================================
+
+.. currentmodule:: srdkit.ranking
+
+.. autofunction:: soft_rank_vector
+
+.. include:: srdkit.ranking.soft_rank_vector.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

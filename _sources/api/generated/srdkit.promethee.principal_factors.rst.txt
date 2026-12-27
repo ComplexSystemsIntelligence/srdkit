@@ -1,0 +1,12 @@
+﻿srdkit.promethee.principal\_factors
+===================================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: principal_factors
+
+.. include:: srdkit.promethee.principal_factors.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

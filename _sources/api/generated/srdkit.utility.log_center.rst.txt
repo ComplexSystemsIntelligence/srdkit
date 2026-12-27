@@ -1,0 +1,12 @@
+﻿srdkit.utility.log\_center
+==========================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: log_center
+
+.. include:: srdkit.utility.log_center.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿srdkit.pareto.hypervolume
+=========================
+
+.. currentmodule:: srdkit.pareto
+
+.. autofunction:: hypervolume
+
+.. include:: srdkit.pareto.hypervolume.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

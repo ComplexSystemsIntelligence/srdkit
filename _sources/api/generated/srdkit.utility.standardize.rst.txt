@@ -1,0 +1,12 @@
+﻿srdkit.utility.standardize
+==========================
+
+.. currentmodule:: srdkit.utility
+
+.. autofunction:: standardize
+
+.. include:: srdkit.utility.standardize.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

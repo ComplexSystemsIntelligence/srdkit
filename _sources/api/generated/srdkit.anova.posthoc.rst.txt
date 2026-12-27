@@ -1,0 +1,12 @@
+﻿srdkit.anova.posthoc
+====================
+
+.. currentmodule:: srdkit.anova
+
+.. autofunction:: posthoc
+
+.. include:: srdkit.anova.posthoc.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

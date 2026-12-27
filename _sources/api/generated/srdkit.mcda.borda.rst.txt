@@ -1,0 +1,12 @@
+﻿srdkit.mcda.borda
+=================
+
+.. currentmodule:: srdkit.mcda
+
+.. autofunction:: borda
+
+.. include:: srdkit.mcda.borda.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

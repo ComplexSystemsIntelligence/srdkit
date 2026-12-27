@@ -1,0 +1,12 @@
+﻿srdkit.distribution.footrule\_null\_moments
+===========================================
+
+.. currentmodule:: srdkit.distribution
+
+.. autofunction:: footrule_null_moments
+
+.. include:: srdkit.distribution.footrule_null_moments.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

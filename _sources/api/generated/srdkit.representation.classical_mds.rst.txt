@@ -1,0 +1,12 @@
+﻿srdkit.representation.classical\_mds
+====================================
+
+.. currentmodule:: srdkit.representation
+
+.. autofunction:: classical_mds
+
+.. include:: srdkit.representation.classical_mds.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

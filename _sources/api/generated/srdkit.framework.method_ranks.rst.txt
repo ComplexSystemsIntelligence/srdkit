@@ -1,0 +1,12 @@
+﻿srdkit.framework.method\_ranks
+==============================
+
+.. currentmodule:: srdkit.framework
+
+.. autofunction:: method_ranks
+
+.. include:: srdkit.framework.method_ranks.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

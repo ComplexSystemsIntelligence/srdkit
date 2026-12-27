@@ -1,0 +1,12 @@
+﻿srdkit.datasets.load\_leiden\_ranking
+=====================================
+
+.. currentmodule:: srdkit.datasets
+
+.. autofunction:: load_leiden_ranking
+
+.. include:: srdkit.datasets.load_leiden_ranking.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

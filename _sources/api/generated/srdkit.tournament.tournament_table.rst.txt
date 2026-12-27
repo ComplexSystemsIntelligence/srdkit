@@ -1,0 +1,12 @@
+﻿srdkit.tournament.tournament\_table
+===================================
+
+.. currentmodule:: srdkit.tournament
+
+.. autofunction:: tournament_table
+
+.. include:: srdkit.tournament.tournament_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

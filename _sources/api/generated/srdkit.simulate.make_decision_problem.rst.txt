@@ -1,0 +1,12 @@
+﻿srdkit.simulate.make\_decision\_problem
+=======================================
+
+.. currentmodule:: srdkit.simulate
+
+.. autofunction:: make_decision_problem
+
+.. include:: srdkit.simulate.make_decision_problem.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

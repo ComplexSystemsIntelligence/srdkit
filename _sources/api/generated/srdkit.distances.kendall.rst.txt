@@ -1,0 +1,12 @@
+﻿srdkit.distances.kendall
+========================
+
+.. currentmodule:: srdkit.distances
+
+.. autofunction:: kendall
+
+.. include:: srdkit.distances.kendall.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

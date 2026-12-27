@@ -1,0 +1,12 @@
+﻿srdkit.promethee.p\_pfa
+=======================
+
+.. currentmodule:: srdkit.promethee
+
+.. autofunction:: p_pfa
+
+.. include:: srdkit.promethee.p_pfa.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
